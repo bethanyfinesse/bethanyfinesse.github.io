@@ -19,6 +19,7 @@ import { WORK } from "./content";
 import { BudgetBuddy, CafeLuna, FeaturedCaseStudy, Home, NotFound } from "./pages/Pages";
 
 import "./inkPortfolio.css";
+import "./sections/cover.css";
 
 function Routes() {
   const { path } = useRoute();

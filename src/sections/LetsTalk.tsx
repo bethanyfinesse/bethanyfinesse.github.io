@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { CONTACT } from "../content";
-import { Img } from "../components/ui";
+import "./approvedEditorial.css";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -42,39 +42,40 @@ export function LetsTalk() {
   }
 
   return (
-    <section id="lets-talk" className="talk" aria-label="let's talk">
-      <div className="talk__phone" aria-hidden><Img src="/images/contact-handset.webp" className="sway" /></div>
-      <div className="talk__body">
-        <h2 className="glass glass--maroon title talk__title" data-reveal>let's talk.</h2>
-        <p className="kicker" data-reveal>a redesign, a project, or just hi ✦</p>
-        <form className="talk__form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={onSubmit} data-reveal>
+    <section id="lets-talk" className="approved-contact" aria-labelledby="contact-title">
+      <div className="approved-contact__art" aria-hidden="true"><img src="/images/portfolio-ink/5c4588d6c5c4e5f7a9be.webp" alt="" /></div>
+      <div className="approved-contact__body">
+        <h2 id="contact-title">let's <strong>talk.</strong></h2>
+        <p className="approved-contact__intro">A redesign, a project, or just hi.</p>
+        <form className="approved-contact__form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" onSubmit={onSubmit}>
+          <h3>Leave a <strong>message.</strong></h3>
           <input type="hidden" name="form-name" value="contact" />
           <p hidden><label>skip this <input name="bot-field" /></label></p>
           {topic && (
-            <p className="small talk__topic">about: <span className="chip chip--pink">{topic}</span>
+            <p className="approved-contact__topic">about: <span className="chip chip--pink">{topic}</span>
               <button type="button" className="link" onClick={() => setTopic("")}>change</button></p>
           )}
           <input type="hidden" name="topic" value={topic} />
-          <div className="talk__fields">
-            <div className="talk__email">
+          <div className="approved-contact__fields">
+            <div className="approved-contact__email">
               <label htmlFor="email">your email</label>
-              <input id="email" name="email" type="email" required className="field field--pill" autoComplete="email" />
+              <input id="email" name="email" type="email" required className="approved-contact__field" autoComplete="email" />
             </div>
-            <div className="talk__message">
+            <div className="approved-contact__message">
               <label htmlFor="message">message</label>
-              <textarea id="message" name="message" required rows={3} className="field"
+              <textarea id="message" name="message" required rows={3} className="approved-contact__field"
                 placeholder={topic ? `tell me about ${topic}…` : "a redesign, a request, or just hi…"} />
             </div>
-            <button className="btn btn--primary talk__send" disabled={status === "sending"}>{status === "sending" ? "sending…" : "send it →"}</button>
+            <button className="approved-contact__send" disabled={status === "sending"}>{status === "sending" ? "sending…" : "Send message"}</button>
           </div>
-          <p className={`small talk__status talk__status--${status}`} role="status">
+          <p className={`approved-contact__status approved-contact__status--${status}`} role="status">
             {status === "sent" ? "✓ sent — i'll get back to you soon!"
               : status === "error" ? `that didn't send — email me at ${CONTACT.email} instead.`
               : `i'll reply within ${CONTACT.replyTime} — you'll see a ✓ once it sends.`}
           </p>
         </form>
-        <p className="small talk__links" data-reveal>
-          <b>or:</b>&nbsp; <a className="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email} <span className="arr" aria-hidden>↗</span></a>
+        <p className="approved-contact__links">
+          <a className="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email} <span className="arr" aria-hidden>↗</span></a>
           <a className="link" href={CONTACT.linkedin} target="_blank" rel="noreferrer">linkedin <span className="arr" aria-hidden>↗</span></a>
           <a className="link" href={CONTACT.instagram} target="_blank" rel="noreferrer">instagram <span className="arr" aria-hidden>↗</span></a>
           <a className="link" href={CONTACT.resume} download>résumé.pdf <span className="arr" aria-hidden>↓</span></a>

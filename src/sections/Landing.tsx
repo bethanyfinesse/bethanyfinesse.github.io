@@ -1,30 +1,27 @@
-import { CONTACT, HERO } from "../content";
-import { Split, Sticker } from "../components/ui";
-import { Link } from "../router";
+/**
+ * Cover — approved design (Figma, Round 19 · "v5 · Nested tighter · audited").
+ * All four lines are Bethany's own 3x exports from that frame, placed at the frame's exact
+ * coordinates, so the ink texture matches Figma. Real text is kept for screen readers and search.
+ */
+const ART = "/images/ink-home";
 
-/** First five seconds: who (name), what (role + one-line pitch), and where to go next (two clear actions). */
 export function Landing() {
   return (
-    <section id="top" className="landing" aria-label="intro">
-      <div className="landing__stage">
-        <div className="landing__lockup">
-          <p className="landing__hey"><Split text={HERO.hey} delay={150} step={40} /></p>
-          <h1 className="landing__name glass glass--lettering" aria-label={`${HERO.first} ${HERO.last}`}>
-            <span aria-hidden><Split text={HERO.first} delay={350} step={70} wonky /></span>
-            <span aria-hidden><Split text={HERO.last} delay={750} step={70} wonky seed={3} /></span>
-          </h1>
-          <div className="landing__intro">
-            <p className="landing__role">{HERO.role}</p>
-            <p className="landing__pitch">{HERO.pitch}</p>
-            <div className="landing__ctas">
-              <Link to="/#work" className="btn btn--primary">see my work <span className="arr" aria-hidden>↓</span></Link>
-              <a href={CONTACT.resume} download className="btn btn--outline">résumé <span className="arr" aria-hidden>↓</span></a>
-            </div>
-          </div>
-        </div>
-        <a href="#about" className="landing__scroll" aria-label="scroll to about"><span /></a>
-        <Sticker name="zebra-star" className="float landing__zebra" />
-        <Sticker name="leopard-star" className="float float--slow landing__leopard" />
+    <section id="top" className="landing landing--cover" aria-label="intro">
+      <div className="cover">
+        <p className="cover__lead">
+          <span className="cover__sr">( the portfolio of )</span>
+          <img src={`${ART}/cover-lead-v4.webp`} alt="" aria-hidden width={912} height={126} decoding="async" />
+        </p>
+        <h1 className="cover__name">
+          <span className="cover__sr">bethany finesse.</span>
+          <img className="cover__first" src={`${ART}/cover-bethany-v4.webp`} alt="" aria-hidden width={2777} height={773} decoding="async" fetchPriority="high" />
+          <img className="cover__last" src={`${ART}/cover-finesse-v4.webp`} alt="" aria-hidden width={2642} height={656} decoding="async" fetchPriority="high" />
+        </h1>
+        <p className="cover__sig">
+          <span className="cover__sr">( not your average one, of course. )</span>
+          <img src={`${ART}/cover-sig-v4.webp`} alt="" aria-hidden width={764} height={134} decoding="async" />
+        </p>
       </div>
     </section>
   );

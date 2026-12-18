@@ -1,0 +1,57 @@
+/* Cover — approved "Nested tighter" design.
+   Desktop/tablet: a 1440 × 900 stage scaled to the screen (--u = one Figma pixel), with every
+   piece placed at its exact position in the Figma frame (render bounds, in Figma px).
+   Phones: the same images stacked on the left edge. */
+
+.page:has(> .route > .landing) .landing.landing--cover {
+  --u: min(100vw / 1440, 100svh / 900);
+  max-width: none;
+  padding: 0;
+  height: calc(900 * var(--u));
+  min-height: 0;
+  display: block;
+  position: relative;
+}
+
+.landing--cover .cover {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: calc(1440 * var(--u));
+  height: calc(900 * var(--u));
+  /* +15 Figma px: lines the left column up with the site's BF logo (x 79 vs 64 in Figma) */
+  transform: translateX(calc(-50% + 15 * var(--u)));
+}
+
+.landing--cover .cover > * { position: absolute; margin: 0; }
+.landing--cover .cover img { display: block; width: 100%; height: auto; }
+
+.landing--cover .cover__lead  { left: calc(62 * var(--u));  top: calc(281 * var(--u)); width: calc(304 * var(--u)); }
+.landing--cover .cover__sig   { left: calc(96.9 * var(--u));  top: calc(647.5 * var(--u)); width: calc(254.4 * var(--u)); }
+.landing--cover .cover__name  { left: 0; top: 0; width: 100%; height: 100%; }
+.landing--cover .cover__first { position: absolute; left: calc(412.7 * var(--u)); top: calc(230.6 * var(--u)); width: calc(925.5 * var(--u)) !important; }
+.landing--cover .cover__last  { position: absolute; left: calc(465.7 * var(--u)); top: calc(489.6 * var(--u)); width: calc(880.7 * var(--u)) !important; }
+
+.cover__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .page:has(> .route > .landing) .landing.landing--cover {
+    height: auto;
+    min-height: 82svh;
+    padding: 120px var(--pad) 48px;
+    display: flex;
+    align-items: center;
+  }
+  .landing--cover .cover {
+    position: static; transform: none; width: 100%; height: auto;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  }
+  .landing--cover .cover > * { position: static; }
+  .landing--cover .cover__lead { width: min(62vw, 300px); }
+  .landing--cover .cover__name { width: 100%; height: auto; }
+  .landing--cover .cover__first,
+  .landing--cover .cover__last { position: static; }
+  .landing--cover .cover__first { width: 96% !important; }
+  .landing--cover .cover__last  { width: 91.4% !important; margin: -1.2% 0 0 5.4%; }
+  .landing--cover .cover__sig { width: min(64vw, 260px); margin-top: 8px; }
+}

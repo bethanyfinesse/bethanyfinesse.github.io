@@ -1,0 +1,152 @@
+.tr-wid{box-sizing:border-box;--gutter:clamp(14px,2.6vw,44px);--ink:#282128;--accent:#69203f;color:var(--ink);font:400 16px/1.5 "Instrument Sans",Arial,sans-serif;width:100%;background:transparent}.tr-wid *{box-sizing:border-box}
+.tr-wid{max-width:1600px;margin:auto;padding:clamp(55px,7vw,110px) var(--gutter) 90px}
+.tr-wid .tr-card-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:40px;padding:0 clamp(20px,5vw,80px);margin-bottom:60px}
+.tr-wid .tr-card-heading .mast-heading{font:500 clamp(38px,4.6vw,72px)/.96 "Instrument Sans",Arial,sans-serif;letter-spacing:-.06em;margin:0}
+.tr-wid .tr-intro{font-size:clamp(17px,1.65vw,24px);line-height:1.42;max-width:36ch;margin:0}
+.tr-wid .tr-spread{display:grid;gap:clamp(48px,7vw,110px)}
+.tr-wid .tr-service-card{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;isolation:isolate;min-width:0}
+.tr-wid .tr-copy{grid-row:1;background:#fff;z-index:1;position:relative;padding:clamp(30px,4vw,64px);min-height:390px;display:flex;flex-direction:column;justify-content:center}
+.tr-wid .tr-art-window{grid-row:1;position:relative;z-index:2;min-width:0;pointer-events:none}
+.tr-wid .tr-visual{width:100%}
+.tr-wid #service-one .tr-copy{grid-column:1/8;padding-right:25%}
+.tr-wid #service-one .tr-art-window{grid-column:6/13;transform:translateX(-2%)}
+.tr-wid #service-two .tr-copy{grid-column:6/13;padding-left:25%}
+.tr-wid #service-two .tr-art-window{grid-column:1/8;transform:translateX(3%)}
+.tr-wid .tr-num,.tr-wid .tr-process{font:400 clamp(11px,.95vw,13px)/1.5 "Space Mono",monospace;color:var(--accent);letter-spacing:.08em}
+.tr-wid .tr-num{margin-bottom:18px}
+.tr-wid .tr-copy h2{font:500 clamp(32px,3.5vw,54px)/1.02 "Instrument Sans",Arial,sans-serif;letter-spacing:-.045em;margin:0 0 22px}
+.tr-wid .tr-headline-line{display:block}
+.tr-wid .tr-copy p{font-size:clamp(16px,1.25vw,19px);line-height:1.5;max-width:37ch;margin:0 0 18px}
+.tr-wid .tr-copy .tr-process{margin:0}
+.tr-wid .tr-actions{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:20px}
+.tr-wid .tr-actions a{color:var(--accent);font-size:16px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.tr-wid a:focus-visible,.tr-wid input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tr-wid .tr-laptop{position:relative;aspect-ratio:1344/756;width:100%}
+.tr-wid .tr-laptop>img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 14px #28212833)}
+.tr-wid .tr-screen{position:absolute;left:25.6%;top:14.4%;width:48.8%;height:56.5%;overflow:hidden;--pos:50%;background:#eee;container-type:inline-size;pointer-events:auto}
+.tr-wid .tr-old,.tr-wid .tr-new{position:absolute;inset:0;padding:6%;font-size:4cqw}
+.tr-wid .tr-old{background:#e9dcb6;color:#302414;font-family:Georgia,serif}
+.tr-wid .tr-old b{display:block;font-size:1.8em;background:#6b492f;color:white;padding:5%}
+.tr-wid .tr-old i{display:block;height:8%;background:#b29a74;margin:5% 0}
+.tr-wid .tr-new{background:#f5ead7;color:#52372c;clip-path:inset(0 0 0 var(--pos))}
+.tr-wid .tr-cafe-brand{font-weight:600;letter-spacing:.08em;border-bottom:1px solid #a18b74;padding-bottom:3%}
+.tr-wid .tr-cafe-brand small{display:block;font-size:.65em}
+.tr-wid .tr-cafe-feature{margin-top:5%;height:70%;background:#c7a88a;padding:5%;display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right}
+.tr-wid .tr-cafe-feature b{font:1.65em/1 Georgia,serif}
+.tr-wid .tr-cafe-feature span{font-size:.65em;margin-top:6%}
+.tr-wid .tr-line{position:absolute;left:var(--pos);top:0;bottom:0;width:1px;background:white;pointer-events:none}
+.tr-wid .tr-screen-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:5}
+.tr-wid .tr-screen:focus-within{outline:3px solid #69203f;outline-offset:2px}
+.tr-wid .tr-screen-tag{position:absolute;top:5%;font:9px "Space Mono",monospace;background:#fff;padding:3px;pointer-events:none}
+.tr-wid .tr-before-tag{left:4%}
+.tr-wid .tr-after-tag{right:4%}
+.tr-wid .tr-screen-grip{position:absolute;left:var(--pos);top:50%;transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:white;box-shadow:0 1px 5px #0004;pointer-events:none}
+.tr-wid .tr-phones{height:clamp(320px,37vw,560px);position:relative}
+.tr-wid .tr-phones img{position:absolute;object-fit:contain;filter:drop-shadow(0 12px 14px #28212833)}
+.tr-wid .tr-back{height:88%;width:55%;left:8%;top:0;transform:none}
+.tr-wid .tr-front{height:94%;width:55%;right:6%;bottom:0;transform:none}
+@media (max-width:800px){.tr-wid .tr-card-heading{grid-template-columns:1fr;gap:16px;padding:0 12px;margin-bottom:32px}
+.tr-wid .tr-service-card{display:flex;flex-direction:column;align-items:stretch}
+.tr-wid .tr-copy{min-height:0;padding:28px!important}
+.tr-wid .tr-art-window{transform:none!important;margin-top:-8px}
+.tr-wid .tr-phones{height:340px}
+.tr-wid .tr-spread{gap:30px}}
+.tr-wid{--paper:#fff;--heading:clamp(38px,4.6vw,72px);--service:clamp(35px,4vw,62px);padding-top:clamp(45px,5vw,80px)}
+.tr-wid .tr-card-heading{padding:0 clamp(20px,5vw,80px);gap:24px;margin-bottom:48px;align-items:start}
+.tr-wid .tr-card-heading .mast-heading{font-size:var(--heading)}
+.tr-wid .tr-intro{max-width:43ch}
+.tr-wid .tr-copy{background:var(--paper);justify-content:flex-start;min-height:0;padding-top:44px;padding-bottom:44px}
+.tr-wid .tr-copy h2{font-size:var(--service);line-height:.98;letter-spacing:-.055em}
+.tr-wid .tr-copy .tr-num{letter-spacing:.12em;margin-bottom:24px}
+.tr-wid .tr-copy p{max-width:32ch}
+.tr-wid .tr-copy .tr-process{font:400 12px/1.6 "Space Mono",monospace;color:var(--accent);margin-top:12px}
+.tr-wid .tr-actions{gap:4px 18px}
+.tr-wid .tr-actions .tr-cta{font-weight:600;color:var(--ink)}
+.tr-wid .tr-actions a:not(.tr-cta){font-size:14px}
+.tr-wid .tr-art-window{z-index:3}
+.tr-wid .tr-spread{gap:clamp(55px,7vw,110px)}
+.tr-wid .tr-card-heading{grid-template-columns:1fr 1fr;align-items:end}
+.tr-wid .tr-card-heading .mast-heading{font-size:clamp(44px,5.6vw,86px)}
+.tr-wid #service-one .tr-copy{grid-column:1/9;padding-right:43%;background:#ffffff}
+.tr-wid #service-one .tr-art-window{grid-column:5/13;transform:translate(3%,0)}
+.tr-wid #service-two .tr-copy{grid-column:5/13;padding-left:40%;background:#ffffff;align-self:center}
+.tr-wid #service-two .tr-art-window{grid-column:1/8;transform:translate(-1%,-3%)}
+.tr-wid .tr-copy h2{font-size:clamp(38px,4.6vw,70px)}
+.tr-wid .tr-process{color:#282128;letter-spacing:.02em}
+@media (max-width:900px){.tr-wid .tr-card-heading{grid-template-columns:1fr;padding:20px;gap:12px}
+.tr-wid .tr-mast-title{padding:0;background:transparent}
+.tr-wid .tr-service-card{display:flex;flex-direction:column;align-items:stretch}
+.tr-wid .tr-service-card .tr-copy{padding:28px!important;min-height:0!important;margin:0!important;align-self:stretch!important}
+.tr-wid .tr-service-card .tr-art-window{transform:none!important;margin-top:-12px;align-self:stretch}
+.tr-wid .tr-phones{height:clamp(300px,65vw,450px)}}
+.tr-wid{max-width:1800px;padding-top:clamp(40px,4vw,72px);padding-bottom:80px;overflow:hidden}
+.tr-wid .tr-card-heading{padding-inline:clamp(12px,3vw,48px);margin-bottom:32px}
+.tr-wid .tr-spread{gap:clamp(30px,4vw,64px)}
+.tr-wid .tr-copy{padding-top:clamp(40px,5vw,76px);padding-bottom:clamp(40px,5vw,76px)}
+@media (min-width:901px){.tr-wid #service-one .tr-copy{grid-column:1/8;padding-right:clamp(70px,12vw,190px);min-height:460px}
+.tr-wid #service-one .tr-art-window{grid-column:5/13;transform:none}
+.tr-wid #service-one .tr-laptop{width:122%;margin-left:-11%}
+.tr-wid #service-two .tr-copy{grid-column:6/13;padding-left:clamp(80px,14vw,220px);min-height:440px}
+.tr-wid #service-two .tr-art-window{grid-column:1/8;transform:none}
+.tr-wid .tr-phones{height:clamp(420px,45vw,690px);width:112%;margin-left:-6%}
+.tr-wid .tr-phones .tr-back{left:6%;width:58%}
+.tr-wid .tr-phones .tr-front{right:2%;width:58%}}
+@media (max-width:900px){.tr-wid .tr-card-heading{margin-bottom:24px}
+.tr-wid .tr-laptop{width:112%;margin-left:-6%}
+.tr-wid .tr-phones{height:clamp(330px,78vw,520px)}
+.tr-wid .tr-service-card .tr-art-window{margin-top:-20px}}
+.tr-wid .mast-heading,.tr-wid .tr-copy h2{text-transform:none}.tr-wid .mast-heading{ text-transform:uppercase}.tr-wid .tr-screen-range{touch-action:pan-y}.tr-wid .tr-actions a{text-decoration:underline}.tr-wid .tr-screen-grip{display:grid;place-items:center;font:12px Arial;color:#282128}.tr-wid .tr-copy{min-width:0}.tr-wid .tr-headline-line{overflow-wrap:normal}
+
+/* Home service laptop: match the rose device aperture, retaining the interactive comparison. */
+.tr-wid #service-one .tr-laptop{aspect-ratio:1344/756}
+.tr-wid #service-one .tr-screen{left:25.6%;top:14.4%;width:48.8%;height:56.5%}
+.tr-wid #service-one .tr-laptop>img{z-index:2;pointer-events:none}
+.tr-wid #service-one .tr-screen{z-index:3}
+
+/* Keep the rose laptop within the original service artwork column. */
+.tr-wid #service-one .tr-laptop{width:122%;margin-left:-11%;margin-right:0}
+@media(max-width:850px){.tr-wid #service-one .tr-laptop{width:112%;margin-left:-6%;margin-right:0}}
+
+/* Service-only device arrangement: upright center, inward-facing side views. */
+.tr-wid #service-two .tr-phones{width:100%;margin-left:0;isolation:isolate}
+.tr-wid #service-two .tr-phones img{transform:none;object-fit:contain;width:36%;height:80%;top:10%;bottom:auto}
+.tr-wid #service-two .tr-phones .tr-back{left:0;right:auto;z-index:1}
+.tr-wid #service-two .tr-phones .tr-side{right:0;left:auto;z-index:1}
+.tr-wid #service-two .tr-phones .tr-front{left:31%;right:auto;width:38%;height:94%;top:3%;z-index:2}
+
+/* Match the Featured Work trio geometry, scoped to the service. */
+.tr-wid #service-two .tr-phones img{top:3%;bottom:auto;width:42%;height:94%;filter:drop-shadow(3px 9px 7px #28212824)}
+.tr-wid #service-two .tr-phones .tr-back{left:2%;right:auto;transform:rotate(-11deg) translateY(5%);z-index:1}
+.tr-wid #service-two .tr-phones .tr-front{left:29%;right:auto;width:42%;height:94%;top:3%;transform:none;z-index:2}
+.tr-wid #service-two .tr-phones .tr-side{right:2%;left:auto;transform:rotate(11deg) translateY(5%);z-index:1}
+
+/* Two distinct apps, with a dedicated artwork column and no card overlap. */
+@media(min-width:901px){
+.tr-wid #service-two .tr-art-window{grid-column:1/6;transform:none;padding-inline:clamp(12px,2vw,30px)}
+.tr-wid #service-two .tr-copy{grid-column:6/13;padding-left:clamp(30px,4vw,64px)}
+}
+.tr-wid #service-two .tr-phones{width:100%;margin:0;display:flex;align-items:center;justify-content:center;gap:0;height:clamp(300px,36vw,500px);overflow:visible}
+.tr-wid #service-two .tr-phones img{position:relative;inset:auto;flex:none;object-fit:contain;transform:none;max-width:50%;filter:drop-shadow(3px 8px 7px #28212824)}
+.tr-wid #service-two .tr-phones .tr-back{inset:auto;width:46%;height:83%;transform:translateY(4%);z-index:1}
+.tr-wid #service-two .tr-phones .tr-front{inset:auto;width:50%;height:94%;margin-left:-3%;transform:none;z-index:2}
+@media(max-width:900px){.tr-wid #service-two .tr-art-window{margin-top:12px;padding-inline:20px}.tr-wid #service-two .tr-phones{height:clamp(280px,65vw,430px)}}
+
+/* Green app pairing: controlled overlap. */
+@media(min-width:901px){
+.tr-wid #service-two .tr-art-window{grid-column:1/8;padding:0;transform:none}
+.tr-wid #service-two .tr-copy{grid-column:6/13;padding-left:32%}
+}
+.tr-wid #service-two .tr-phones{position:relative;display:block;width:100%;height:clamp(320px,39vw,540px);margin:0;overflow:visible}
+.tr-wid #service-two .tr-phones img{position:absolute;max-width:none;object-fit:contain;margin:0;transform:none}
+.tr-wid #service-two .tr-phones .tr-back{inset:auto;left:12%;top:-3%;width:49%;height:96%;z-index:1;filter:drop-shadow(9px 13px 11px #28212835)}
+.tr-wid #service-two .tr-phones .tr-front{inset:auto;left:40%;top:5%;width:51%;height:102%;z-index:2;filter:drop-shadow(12px 18px 13px #28212845)}
+@media(max-width:900px){.tr-wid #service-two .tr-art-window{margin-top:-24px;padding:0}.tr-wid #service-two .tr-phones{height:clamp(280px,66vw,430px)}.tr-wid #service-two .tr-phones .tr-back{left:12%}.tr-wid #service-two .tr-phones .tr-front{left:42%}}
+
+/* Compact editorial composition: devices extend into the paper, not the copy. */
+@media(min-width:901px){
+.tr-wid #service-two .tr-copy{grid-column:6/13;padding-left:25%;padding-top:clamp(32px,3.2vw,48px);padding-bottom:clamp(32px,3.2vw,48px);min-height:0}
+.tr-wid #service-two .tr-art-window{grid-column:1/8;transform:translateX(9%)}
+.tr-wid #service-two .tr-phones{height:clamp(340px,41vw,565px)}
+.tr-wid #service-two .tr-phones .tr-back{left:12%;width:52%;height:98%;top:-2%}
+.tr-wid #service-two .tr-phones .tr-front{left:43%;width:54%;height:104%;top:4%}
+}

@@ -1,0 +1,8 @@
+.approved-work .editorial-aimend-transparent .project-mockup { background: transparent !important; border-radius: 0; aspect-ratio: 1.55; }
+
+.approved-work .home-rose-laptop { display:block; width:100%; height:auto; max-height:100%; object-fit:contain; }
+
+/* Keep the original dashboard as a separate high-resolution image. */
+.approved-work .home-rose-laptop-live{position:relative;width:100%;aspect-ratio:926/598;overflow:hidden}
+.approved-work .home-rose-laptop-live .home-rose-laptop-shell{position:absolute;max-width:none;width:145.1404%;height:126.4214%;left:-22.5702%;top:-14.3813%;object-fit:contain}
+.approved-work .home-rose-laptop-live .home-rose-laptop-screen{position:absolute;left:14.6583%;top:3.6338%;width:70.6834%;height:71.6177%;object-fit:cover;border-radius:1% 1% 0 0;clip-path:polygon(0 0,44.5% 0,44.5% 3%,55.5% 3%,55.5% 0,100% 0,100% 100%,0 100%)}

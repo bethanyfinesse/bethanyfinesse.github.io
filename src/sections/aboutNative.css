@@ -1,4 +1,4 @@
-.an-about#about{--ink:#282128;--accent:#69203f;--gutter:clamp(24px,6vw,112px);width:100%;max-width:none;margin:0;padding:0;background:#faf6ef;color:var(--ink);font:16px/1.5 'Instrument Sans',Arial,sans-serif;overflow:clip;scroll-margin-top:80px;min-height:calc(100svh - 80px)}
+.an-about#about{--ink:#282128;--accent:#69203f;--gutter:clamp(24px,6vw,112px);width:100%;max-width:none;margin:0;padding:0;background:#ffffff;color:var(--ink);font:16px/1.5 'Instrument Sans',Arial,sans-serif;overflow:clip;scroll-margin-top:80px;min-height:calc(100svh - 80px)}
 .an-about *{box-sizing:border-box}.an-about :is(h2,h3,p){margin:0}.an-about :is(button,a){font:inherit;color:inherit}.an-about button{border:0;background:none;cursor:pointer;padding:0}.an-about :is(button,a,summary):focus-visible{outline:2px solid #922853;outline-offset:4px}.an-header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px var(--gutter);max-width:1600px;margin:auto}.an-header>strong{font:28px 'Bagel Fat One',Georgia,serif}.an-header nav{display:flex;gap:22px;flex-wrap:wrap}.an-header button{min-height:44px}.an-header button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-color:var(--accent)}
 .an-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);gap:clamp(24px,4vw,72px);padding:12px var(--gutter) 32px;max-width:1600px;margin:auto;min-height:max(650px,calc(100svh - 168px));align-items:start}.an-copy{min-width:0}.an-about .an-kicker,.an-about small{font:12px/1.5 'Space Mono',monospace;color:var(--accent)}.an-about .an-kicker{text-transform:uppercase;letter-spacing:.12em}.an-about .an-copy h2{font:500 clamp(38px,4.6vw,72px)/.96 'Instrument Sans',Arial,sans-serif;letter-spacing:-.06em;text-transform:uppercase;margin:14px 0 28px}.an-about .an-copy h3,.an-about .an-org{font:600 clamp(22px,2.55vw,39px)/1.05 'Instrument Sans',Arial,sans-serif;letter-spacing:-.045em;text-transform:uppercase}.an-about .an-copy .an-intro{font-size:clamp(22px,2.1vw,32px);text-transform:none;margin-bottom:18px}.an-about .an-bio{font-size:clamp(17px,1.65vw,24px);max-width:43ch;line-height:1.55}.an-current{margin-top:30px}.an-current small{display:block;max-width:42ch;margin-top:8px}.an-links{display:flex;gap:24px;margin-top:24px}.an-links a{text-decoration:underline}.an-group+.an-group{margin-top:22px}.an-about details{margin-top:9px}.an-about summary{display:flex;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;min-height:44px}.an-about summary::-webkit-details-marker{display:none}.an-about summary:after{content:'+';color:var(--accent)}.an-about details[open]>summary:after{content:'−'}.an-about summary strong{font-size:17px;font-weight:500}.an-about summary small,.an-awards small{display:block;margin-top:3px}.an-about details p,.an-awards p{font-size:15px;max-width:48ch;margin:8px 0}.an-about .an-org,.an-awards button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;gap:12px;min-height:44px}.an-org>span,.an-awards button>span:last-child{font:20px 'Instrument Sans',sans-serif;color:var(--accent)}.an-education{margin-top:22px;font-size:14px}.an-education strong{display:block;text-transform:uppercase;font-size:12px;letter-spacing:.1em}.an-awards>div+div{margin-top:15px}.an-awards button strong{font:600 clamp(21px,2.35vw,35px)/1.12 'Instrument Sans',Arial,sans-serif;letter-spacing:-.045em}.an-awards button[aria-pressed=true] strong{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:5px;text-decoration-thickness:1px}
 .an-art{min-width:0;align-self:start;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(420px,43vw,650px)}.an-object{position:relative;flex:none;isolation:isolate;filter:drop-shadow(0 10px 12px #28212820)}.an-shell{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}.an-object-0{width:100%;aspect-ratio:3/2;transform:rotate(-3deg)}.an-hi-photo{position:absolute;left:9.6%;top:20%;width:58.4%;height:63%;object-fit:cover;object-position:center 35%}.an-object-1{width:min(100%,490px);aspect-ratio:3/4;margin:auto;container-type:inline-size}.an-badge-print{position:absolute;left:27%;top:37%;width:46%;height:47%;display:flex;flex-direction:column;gap:3%;overflow:hidden}.an-badge-print img{width:100%;height:68%;object-fit:cover;object-position:center 25%;filter:grayscale(1)}.an-badge-print strong{font:600 6cqw/.94 'Instrument Sans',sans-serif;text-transform:uppercase;letter-spacing:-.065em}.an-about .an-badge-print small{font-size:1.6cqw}.an-object-2{width:138%;aspect-ratio:4/3;margin-left:-43%}.an-object-3{width:120%;aspect-ratio:722/650;margin-left:-25%}.an-aperture{position:absolute;overflow:hidden;background:#e5dfd8}.an-object-2 .an-aperture{left:43.92%;top:31.71%;width:44.62%;height:41.09%}.an-object-3 .an-aperture{left:29.50%;top:22.92%;width:58.59%;height:41.08%}.an-aperture img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);display:block}.an-doable{display:grid;place-content:center;height:100%;text-align:center;font-size:clamp(20px,4vw,48px);font-weight:700}.an-doable small{display:block}.an-gallery{display:flex;align-items:center;justify-content:space-between;width:62%;margin:0 4% 0 auto;font:12px 'Space Mono',monospace}.an-gallery button{min-width:44px;min-height:44px;font-size:20px}
@@ -137,4 +137,80 @@
 .an-stage[data-page="3"] .an-aperture > img {
   position:absolute;inset:0;display:block;width:100%;height:100%;
   max-width:none;max-height:none;object-fit:cover;filter:none;
+}
+
+/* Approved About sheet: preserve the wallpaper frame on every chapter. */
+.an-about#about {
+  --sheet-gutter: clamp(14px, 2.6vw, 44px);
+  width: calc(100% - 2 * var(--sheet-gutter));
+  max-width: 1600px;
+  margin: var(--sheet-gutter) auto 0;
+}
+.an-about#about .an-stage:is([data-page="2"],[data-page="3"]) .an-art {
+  --edge: var(--gutter);
+}
+@media (max-width:850px) {
+  .an-about#about .an-stage:is([data-page="2"],[data-page="3"]) .an-art {
+    --edge: max(var(--gutter), calc((100vw - 2 * var(--sheet-gutter) - 480px) / 2));
+  }
+}
+
+/* Leadership player and mirrored Awards camcorder. Coordinates relative to frame. */
+.an-about#about .an-stage:is([data-page="2"],[data-page="3"]) .an-art {
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  overflow:visible;
+}
+.an-about#about .an-stage:is([data-page="2"],[data-page="3"]) .an-object {
+  position:relative;left:auto;top:auto;width:116%;height:auto;aspect-ratio:4/3;
+  max-width:none;margin:0;transform:none;
+}
+.an-about#about .an-stage:is([data-page="2"],[data-page="3"]) .an-shell {
+  clip-path:none;z-index:2;
+}
+.an-about#about .an-stage[data-page="2"] .an-aperture {
+  left:13.4%;top:13.5%;width:73.2%;height:68.0%;z-index:1;border-radius:0;
+}
+.an-about#about .an-stage[data-page="3"] .an-shell {transform:none;}
+.an-about#about .an-stage[data-page="3"] .an-aperture {
+  left:48.8%;top:32.2%;width:44.4%;height:39.7%;z-index:1;border-radius:0;
+  clip-path:none;
+}
+.an-about#about .an-stage:is([data-page="2"],[data-page="3"]) .an-gallery {
+  position:relative;left:auto;top:auto;width:80%;margin:0 auto;
+}
+@media(max-width:850px){
+  .an-about#about .an-stage:is([data-page="2"],[data-page="3"]) .an-art {aspect-ratio:auto;height:auto;}
+  .an-about#about .an-stage:is([data-page="2"],[data-page="3"]) .an-object {width:108%;}
+}
+
+/* Awards: crop the camera body at the paper edge, not the LCD. */
+.an-about#about .an-stage[data-page="3"] .an-art {
+  --camera-edge:var(--edge);
+  --camera-width:calc((100cqw + var(--camera-edge) - 12px) / .51);
+  --camera-left:calc(-1 * var(--camera-edge) - .45 * var(--camera-width));
+  --camera-top:calc(50% - .39 * var(--camera-width) - 22px);
+}
+.an-about#about .an-stage[data-page="3"] .an-object {
+  position:absolute;left:var(--camera-left);top:var(--camera-top);
+  width:var(--camera-width);height:auto;aspect-ratio:4/3;margin:0;
+}
+.an-about#about .an-stage[data-page="3"] .an-gallery {
+  position:absolute;left:calc(var(--camera-left) + .488 * var(--camera-width));
+  top:calc(var(--camera-top) + .75 * .75 * var(--camera-width) + 16px);
+  width:calc(.444 * var(--camera-width));margin:0;
+}
+@media(max-width:850px){
+  .an-about#about .an-stage[data-page="3"] .an-art {aspect-ratio:1.1;min-height:0;}
+}
+
+/* Awards: uninterrupted photograph above the decorative viewfinder marks. */
+.an-about#about .an-stage[data-page="3"] .an-aperture {
+  left:48.9%;top:32.4%;width:44.1%;height:39.3%;
+  z-index:3;overflow:hidden;border-radius:2px;clip-path:none;
+  background:#211b20;
+}
+.an-about#about .an-stage[data-page="3"] .an-aperture > img {
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  max-width:none;max-height:none;object-fit:cover;transform:none;
+  margin:0;padding:0;
 }

@@ -19,6 +19,11 @@
   }
   .m-tabs a { position: relative; z-index: 1; }
   .m-tabs a.is-on { color: #7a2f52; }
+  /* slides away while you scroll down to read, comes back when you scroll up */
+  .m-tabs { transition: transform .28s cubic-bezier(.3, .8, .3, 1); }
+  .m-tabs.is-away { transform: translateY(calc(100% + 24px)); }
+  /* the phone homepage's cover already says the name */
+  #root .rd-home .nav .nav__logo { display: none !important; }
   /* the white highlight slides to the tab you're on */
   .m-tabs__pill { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px - 12px) / 4); border-radius: 14px; background: #fff; transition: transform .28s cubic-bezier(.3, 1.2, .5, 1), opacity .2s; }
   /* the top bar keeps only the name; the tab bar does the navigating */

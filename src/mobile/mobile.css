@@ -98,7 +98,7 @@
 }
 #root .m-home .m-proj__art { height: 236px; display: flex; justify-content: center; align-items: flex-end; overflow: hidden; background: rgba(255, 255, 255, .06); padding-top: 16px; }
 #root .m-home .m-proj__art img { height: 222px; width: auto; margin: 0 -13px; }
-#root .m-home .m-proj__art img:nth-child(2) { height: 240px; position: relative; z-index: 1; }
+#root .m-home .m-proj__art img:nth-of-type(2) { height: 214px; position: relative; z-index: 1; }
 #root .m-home .m-proj__art--aimend { align-items: center; padding: 18px; }
 #root .m-home .m-proj__art--aimend img { width: 100%; height: auto; margin: 0; border-radius: 10px; }
 #root .m-home .m-proj__t { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
@@ -179,4 +179,29 @@
 @media (max-width: 700px) {
   #root .page main .bridge-feature-index { min-height: 44px !important; }
   #root .page main :is(.bridge-announcement__quote, .bridge-story-github, .bridge-evidence-extra) { display: inline-flex !important; align-items: center; min-height: 44px; }
+}
+@media (max-width: 700px) {
+  /* Doable "Designed around real life": each pair of app screens side by side (nothing hidden, half the scroll) */
+  #root .doable-case .doable-tour-inline .doable-decision-screens { flex-wrap: nowrap !important; gap: 10px !important; justify-content: center; align-items: flex-start; }
+  #root .doable-case .doable-tour-inline .doable-decision-screen { width: calc(50% - 5px) !important; flex: none; transform: none !important; }
+  #root .doable-case .doable-tour-inline .doable-decision-screens.is-single .doable-decision-screen { width: 62% !important; }
+  #root .doable-case .doable-tour-inline .doable-decision-screen img { border-radius: 12px !important; }
+}
+
+/* NN/g pass: chapter tabs all fit on screen (no cut-off labels); projects stacked (nothing hidden behind a swipe) */
+#root .m-home .m-pills { overflow: visible; gap: 0; margin: 0 20px 14px; padding: 4px; border-radius: 16px; background: rgba(40, 8, 24, .28); }
+#root .m-home .m-pills button { flex: 1 1 0; min-width: 0; padding: 0 4px; min-height: 44px; border: 0; border-radius: 12px; font-size: 15px; }
+#root .m-home .m-stack { display: grid; gap: 16px; padding: 0 20px; }
+#root .m-home .m-stack .m-proj { width: auto; }
+#root .m-home .m-proj__art { position: relative; height: 210px; }
+#root .m-home .m-proj__art img { height: 196px; }
+#root .m-home .m-proj__art--aimend img { height: auto !important; }
+#root .m-home .m-proj__num { position: absolute; top: 12px; left: 14px; z-index: 2; font: 400 13px "Space Mono", monospace; }
+@media (max-width: 700px) {
+  #root .m-home .m-pills button { font-size: clamp(13px, 3.75vw, 15px); padding: 0 2px; }
+  #root .m-home .m-seg button { min-height: 44px; }
+  #root .page .nav__logo { min-height: 44px; display: inline-flex; align-items: center; }
+  #root .page main .bridge-feature-index > * { min-height: 44px; }
+  #root .page main .doable-reflection-credit a, #root .page main a[href*="linkedin.com"] { display: inline-flex; align-items: center; min-height: 44px; }
+  #root .page .footer__links a { min-width: 44px; justify-content: center; }
 }

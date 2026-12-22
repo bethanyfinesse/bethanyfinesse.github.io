@@ -155,23 +155,18 @@ function Tagline({ slug, text }: { slug: string; text: string }) {
   return i < 0 ? <>{text}</> : <>{text.slice(0, i)}<b>{b}</b>{text.slice(i + b.length)}</>;
 }
 function Work() {
-  const track = useRef<HTMLDivElement>(null);
-  const [at, setAt] = useState(0);
   const projects = ["bridgemind", "doable", "aimend"].map((s) => WORK.find((p) => p.slug === s)!).filter(Boolean);
-  const onScroll = () => {
-    const t = track.current, card = t?.firstElementChild as HTMLElement | null;
-    if (t && card) setAt(Math.max(0, Math.min(projects.length - 1, Math.round(t.scrollLeft / (card.offsetWidth + 12)))));
-  };
   return (
     <section id="work" className="m-sec" aria-labelledby="m-work">
       <div className="m-pad">
         <p className="m-paren">( three projects )</p>
         <h2 id="m-work" className="m-hd">featured <b>work.</b></h2>
       </div>
-      <div className="m-track m-track--work" ref={track} onScroll={onScroll}>
-        {projects.map((p) => (
+      <div className="m-stack">
+        {projects.map((p, i) => (
           <Link key={p.slug} to={`/work/${p.slug}`} className="m-proj" aria-label={`${p.name} case study`}>
             <div className={`m-proj__art m-proj__art--${p.slug}`}>
+              <span className="m-proj__num">({i + 1})</span>
               {p.slug === "aimend"
                 ? <img src="/images/projects/aimend-clean-dashboard.webp" alt="" loading="lazy" />
                 : (p.slug === "doable" ? ["discovery", "welcome", "garden"] : ["community", "welcome", "matches"]).map((s) => <img key={s} src={`${R}/silver-${p.slug}-${s}.webp`} alt="" loading="lazy" />)}
@@ -185,7 +180,6 @@ function Work() {
           </Link>
         ))}
       </div>
-      <div className="m-dots" aria-hidden="true">{projects.map((p, i) => <i key={p.slug} className={at === i ? "is-on" : undefined} />)}</div>
     </section>
   );
 }

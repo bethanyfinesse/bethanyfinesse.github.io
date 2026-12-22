@@ -1,131 +1,11 @@
-/* ───────── Phone design (≤ 700px). Desktop never loads these layouts. ───────── */
-#root .m-home { --mw: #7a2f52; --line: rgba(255, 255, 255, .26); position: relative; z-index: 1; padding-bottom: 110px; }
-#root .m-home section { max-width: none; margin: 0; padding-left: 0; padding-right: 0; }
-#root .m-home :is(p, h1, h2, h3) { margin: 0; }
-#root .m-home b, #root .m-home strong { font-weight: 700; }
-#root .m-home .m-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-#root .m-home .m-pad { padding: 0 20px; }
-#root .m-home .m-sec { padding: 54px 0 0; scroll-margin-top: 12px; }
-#root .m-home .m-keep { text-transform: none; }
-.m-ar { width: 15px; height: 15px; flex: none; margin-left: 7px; vertical-align: -2px; }
+/* ───────── Phones (≤ 700px): the same site, made easy to use with a thumb. Desktop is untouched. ───────── */
 
-/* type */
-#root .m-home .m-paren { font: 500 20px/1 "Instrument Sans", sans-serif; letter-spacing: -.02em; }
-#root .m-home .m-hd { font: 500 54px/.9 "Instrument Sans", sans-serif; letter-spacing: -.055em; margin: 6px 0 16px 16px; filter: url(#ink-lg); }
-#root .m-home .m-lead { font-size: 18px; line-height: 1.38; letter-spacing: -.02em; }
-#root .m-home .m-meta { font: 700 12px/1.4 "Instrument Sans", sans-serif; letter-spacing: .06em; text-transform: uppercase; margin: 2px 0 10px; opacity: .92; }
-#root .m-home .m-mono { font: 400 13px/1.5 "Space Mono", monospace; opacity: .88; }
+/* before/after switch: phones only (desktop keeps the drag slider) */
+#root .rd-home .rd-ba, #root .rd-home .rd-cap--tap { display: none; }
 
-/* cover */
-#root .m-home .m-cover { padding: 84px 20px 0; }
-#root .m-home .m-cover img { display: block; width: 100%; height: auto; }
-#root .m-home .m-cover__lead img { width: 64%; margin-bottom: 6px; }
-#root .m-home .m-cover__last { width: 92% !important; margin: -2px 0 0 8%; }
-#root .m-home .m-cover__sig img { width: 58%; margin-top: 18px; }
-
-/* buttons */
-#root .m-home .m-btn {
-  display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 16px; margin-top: 10px;
-  border-radius: 14px; border: 1.5px solid currentColor; color: inherit; background: none;
-  font: 700 16px/1 "Instrument Sans", sans-serif; letter-spacing: -.02em; text-decoration: none; text-align: center;
-  -webkit-tap-highlight-color: transparent; transition: transform .15s, background .15s;
-}
-#root .m-home .m-btn:active { transform: scale(.97); }
-#root .m-home .m-btn--fill { background: #fff; color: var(--mw); border-color: #fff; }
-#root .m-home .m-btn--big { min-height: 60px; font-size: 19px; margin: 4px 0 12px; }
-#root .m-home .m-row2 { display: flex; gap: 10px; }
-#root .m-home .m-row2 > * { flex: 1; }
-
-/* about */
-#root .m-home .m-about { padding-top: 44px; }
-#root .m-home .m-pills { display: flex; gap: 8px; overflow-x: auto; padding: 0 20px 14px; scrollbar-width: none; }
-#root .m-home .m-pills::-webkit-scrollbar, #root .m-home .m-track::-webkit-scrollbar { display: none; }
-#root .m-home .m-pills button {
-  flex: none; min-height: 44px; padding: 0 18px; border-radius: 22px; border: 1.5px solid rgba(255, 255, 255, .55);
-  color: #fff; background: none; font: 500 16px/1 "Instrument Sans", sans-serif; -webkit-tap-highlight-color: transparent;
-}
-#root .m-home .m-pills button.is-on { background: #fff; color: var(--mw); border-color: #fff; }
-#root .m-home .m-track {
-  display: flex; align-items: flex-start; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-  padding: 0 20px; scroll-padding: 0 20px; scrollbar-width: none; overscroll-behavior-x: contain;
-}
-#root .m-home .m-card {
-  flex: none; width: calc(100% - 26px); scroll-snap-align: start; scroll-snap-stop: always;
-  background: #fff; color: #2a1520; border-radius: 22px; padding: 18px 18px 22px;
-}
-#root .m-home .m-card > p { font-size: 15.5px; line-height: 1.45; }
-#root .m-home .m-card__k { font: 500 16px/1 "Instrument Sans", sans-serif !important; opacity: .7; margin-bottom: 6px !important; }
-#root .m-home .m-card__h { font: 500 31px/1 "Instrument Sans", sans-serif; letter-spacing: -.05em; margin: 0 0 12px !important; filter: url(#ink-md); }
-#root .m-home .m-caps { font: 700 11.5px/1.45 "Instrument Sans", sans-serif !important; letter-spacing: .06em; text-transform: uppercase; margin: 14px 0 6px !important; }
-#root .m-home .m-cam { position: relative; margin: -2px -4px 12px; }
-#root .m-home .m-cam__shell { display: block; width: 100%; height: auto; }
-#root .m-home .m-cam__photo { position: absolute; left: 7.4%; top: 17.4%; width: 62.8%; height: 68.4%; object-fit: cover; object-position: 50% 35%; border-radius: 3px; }
-#root .m-home .m-group { border-top: 1px solid rgba(42, 21, 32, .14); padding-top: 14px; margin-top: 14px; }
-#root .m-home .m-group h3 { font: 700 19px/1.1 "Instrument Sans", sans-serif; letter-spacing: -.03em; margin-bottom: 8px; }
-#root .m-home .m-role { margin-bottom: 12px; }
-#root .m-home .m-role p { font-size: 15px; line-height: 1.42; }
-#root .m-home .m-role__t { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 3px !important; }
-#root .m-home .m-role__t strong { font-size: 15.5px; }
-#root .m-home .m-role__t span { flex: none; font: 400 11.5px "Space Mono", monospace; opacity: .7; }
-#root .m-home .m-role small, #root .m-home .m-award small { display: block; font: 400 12px/1.4 "Space Mono", monospace; opacity: .7; margin-top: 3px; }
-#root .m-home .m-edu { font-size: 15px; line-height: 1.42; margin-bottom: 4px !important; }
-#root .m-home .m-strip { display: flex; gap: 8px; overflow-x: auto; margin: 0 -18px 12px; padding: 0 18px; scrollbar-width: none; scroll-snap-type: x mandatory; }
-#root .m-home .m-strip img { flex: none; width: 70%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; scroll-snap-align: start; }
-#root .m-home .m-award { border-top: 1px solid rgba(42, 21, 32, .14); padding-top: 14px; margin-top: 14px; }
-#root .m-home .m-award img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
-#root .m-home .m-award p { font-size: 15px; line-height: 1.42; margin-top: 6px !important; }
-#root .m-home .m-dots { display: flex; justify-content: center; gap: 7px; margin-top: 14px; }
-#root .m-home .m-dots i { width: 7px; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, .45); transition: width .25s, background .25s; }
-#root .m-home .m-dots i.is-on { width: 20px; background: #fff; }
-
-/* services */
-#root .m-home .m-svc { position: relative; margin: 18px 20px 0; padding: 20px; border-radius: 22px; background: rgba(40, 8, 24, .22); border: 1px solid rgba(255, 255, 255, .14); }
-#root .m-home .m-svc__n { position: absolute; top: 22px; right: 20px; font: 500 17px/1 "Instrument Sans", sans-serif; }
-#root .m-home .m-svc h3 { font: 500 32px/1 "Instrument Sans", sans-serif; letter-spacing: -.05em; margin: 0 56px 8px 0; filter: url(#ink-md); }
-#root .m-home .m-svc > p:not(.m-meta) { font-size: 16px; line-height: 1.42; margin-bottom: 14px; }
-#root .m-home .m-ba { position: relative; aspect-ratio: 1400 / 876; border-radius: 14px; overflow: hidden; background: #111; margin: 4px 0 10px; }
-#root .m-home .m-ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .3s; }
-#root .m-home .m-ba img.is-on { opacity: 1; }
-#root .m-home .m-seg { display: flex; padding: 4px; border-radius: 12px; background: rgba(0, 0, 0, .25); margin-bottom: 4px; }
-#root .m-home .m-seg button { flex: 1; min-height: 42px; border-radius: 9px; border: 0; background: none; color: #fff; font: 600 15px/1 "Instrument Sans", sans-serif; -webkit-tap-highlight-color: transparent; }
-#root .m-home .m-seg button[aria-pressed="true"] { background: #fff; color: var(--mw); }
-
-/* featured work */
-#root .m-home .m-track--work { align-items: stretch; }
-#root .m-home .m-proj {
-  flex: none; width: 82%; scroll-snap-align: start; display: flex; flex-direction: column; color: #fff; text-decoration: none;
-  border-radius: 22px; overflow: hidden; background: rgba(40, 8, 24, .25); border: 1px solid rgba(255, 255, 255, .14);
-}
-#root .m-home .m-proj__art { height: 236px; display: flex; justify-content: center; align-items: flex-end; overflow: hidden; background: rgba(255, 255, 255, .06); padding-top: 16px; }
-#root .m-home .m-proj__art img { height: 222px; width: auto; margin: 0 -13px; }
-#root .m-home .m-proj__art img:nth-of-type(2) { height: 214px; position: relative; z-index: 1; }
-#root .m-home .m-proj__art--aimend { align-items: center; padding: 18px; }
-#root .m-home .m-proj__art--aimend img { width: 100%; height: auto; margin: 0; border-radius: 10px; }
-#root .m-home .m-proj__t { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
-#root .m-home .m-proj h3 { display: flex; justify-content: space-between; align-items: baseline; font: 500 30px/1 "Instrument Sans", sans-serif; letter-spacing: -.05em; margin-bottom: 10px; }
-#root .m-home .m-proj h3 span { font: 500 15px/1 "Instrument Sans", sans-serif; letter-spacing: -.01em; }
-#root .m-home .m-proj__t > p:not(.m-meta) { font-size: 15px; line-height: 1.38; margin-bottom: 6px; flex: 1; }
-#root .m-home .m-proj .m-btn--fill { margin-top: 8px; }
-
-/* let's talk */
-#root .m-home .m-talk .m-mono { margin-bottom: 26px; }
-#root .m-home .m-topic { margin: 0 0 6px !important; }
-#root .m-home .m-topic button { color: inherit; background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; }
-#root .m-home .m-list > * {
-  display: flex; width: 100%; justify-content: space-between; align-items: center; min-height: 58px; padding: 0;
-  border: 0; border-bottom: 1px solid var(--line); background: none; color: #fff; text-decoration: none;
-  font: 600 17px/1 "Instrument Sans", sans-serif; letter-spacing: -.02em; -webkit-tap-highlight-color: transparent;
-}
-#root .m-home .m-list > :first-child { border-top: 1px solid var(--line); }
-#root .m-home .m-list .m-mono { margin: 0; font-size: 12px; }
-#root .m-home .m-foot { display: flex; justify-content: space-between; align-items: center; padding: 26px 20px 6px; }
-#root .m-home .m-foot a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; }
-#root .m-home .m-sign { padding: 0 20px; }
-#root .m-home .m-sign img { display: block; width: 100%; height: auto; }
-
-/* ── bottom tab bar (every page, phones only) ── */
 .m-tabs { display: none; }
 @media (max-width: 700px) {
+  /* ── bottom tab bar (every page) ── */
   .m-tabs {
     position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60;
     display: flex; gap: 4px; height: 62px; padding: 6px; border-radius: 20px;
@@ -141,28 +21,52 @@
   /* the top bar keeps only the name; the tab bar does the navigating */
   #root .page .nav { position: absolute; }
   #root .page .nav :is(.nav__burger, .nav__cta, .nav__sheet, .nav__links) { display: none !important; }
+  #root .page .nav__logo { min-height: 44px; display: inline-flex; align-items: center; }
   #root .page { padding-bottom: 88px; }
   #root .rd-home { padding-bottom: 0; }
-  /* phones: no moving wallpaper or blended film layers (they cost a lot to draw); the grain stays in the background */
-  #root .rd-home .rd-sky { display: none; }
+  #root .rd-home .rd-signoff { padding-bottom: 96px; }
+
+  /* ── speed: no blended film layers (costly to draw on phones); the grain stays, baked into the background ── */
   #root .rd-home > main::before, #root .rd-home > main::after { display: none; }
-  #root .rd-home { background: url(/images/redesign/grain-strong.png) 0 0 / 200px, url(/images/redesign/grain-soft.png) 0 0 / 300px, url(/images/redesign/wallpaper-wine.svg) center top / 900px auto repeat, var(--wine); background-blend-mode: soft-light, multiply, normal, normal; }
-}
+  #root .rd-home { background: url(/images/redesign/grain-strong.png) 0 0 / 200px, url(/images/redesign/grain-soft.png) 0 0 / 300px, var(--wine); background-blend-mode: soft-light, multiply, normal; }
+  /* the ink texture stays on the headings, brackets and big words; small text is drawn plain (far fewer filters) */
+  #root .rd-home :is(.rd-body, .rd-links > *, .rd-alt a, .an-bio, .an-links a, .an-header button, .rd-send__t, .rd-pos, .rd-meta,
+    .rd-num, .rd-cap, .rd-mono, .rd-corner, .rd-kick, .an-kick2, .an-gallery span, .rd-link, .an-current small, .an-next button, .an-next span) { filter: none !important; }
 
-/* body copy is Instrument Sans on phones too (the site-wide paragraph rule sets mono) */
-#root .m-home :is(p, button, a, h3, strong) { font-family: "Instrument Sans", sans-serif; }
-#root .m-home :is(.m-mono, .m-role__t span, .m-role small, .m-award small) { font-family: "Space Mono", monospace; }
-#root .m-home .m-svc__n { position: static; display: block; margin-bottom: 8px; opacity: .85; }
-#root .m-home .m-svc h3 { margin-right: 0; }
+  /* ── tighter gaps ── */
+  #root .rd-home .landing--cover { min-height: 0 !important; padding-bottom: 64px !important; }
+  #root .rd-home .rd-grid { row-gap: 56px !important; }
+  #root .rd-home .rd-wid { padding-top: 72px !important; }
+  #root .rd-home .rd-talk { padding-top: 150px !important; }
 
-@media (max-width: 700px) {
-  #root .m-home .m-sec { scroll-margin-top: 0 !important; }
-  #root .m-home .m-award img { aspect-ratio: 16 / 9; }
+  #root .rd-home .an-about { overflow-anchor: none; }  /* switching chapters never makes the page jump */
+  /* ── about: chapters spread across the sheet, every control is a real tap target, swipe to turn the page ── */
+  #root .rd-home .an-header nav { display: flex; justify-content: space-between; width: 100%; gap: 0; flex-wrap: nowrap; }
+  #root .rd-home .an-header button { min-height: 48px; min-width: 48px; padding: 0 4px; }
+  #root .rd-home .rd-send { min-height: 56px; }
+  #root .rd-home .an-links a, #root .rd-home .an-next button { display: inline-flex; align-items: center; min-height: 48px; }
+  #root .rd-home .an-next { row-gap: 0; }
+  #root .rd-home .an-org, #root .rd-home .an-awards button, #root .rd-home .an-about summary { min-height: 48px; }
 
-  /* ── case studies on phones: same layouts, bigger things to tap ── */
-  /* "← featured work" at the top: a real 44px tap target */
+  /* ── links become roomy bracket buttons (same look, bigger target) ── */
+  #root .rd-home .rd-links { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  #root .rd-home .rd-links > a { display: inline-flex; align-items: center; min-height: 48px; font-size: 18px; }
+  #root .rd-home .rd-alt { row-gap: 0; }
+  #root .rd-home .rd-alt a, #root .rd-home .rd-corner :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* ── before / after: tap instead of drag ── */
+  #root .rd-home .rd-scr__range { pointer-events: none; }
+  #root .rd-home .rd-scr__knob, #root .rd-home .rd-cap--drag { display: none; }
+  #root .rd-home .rd-cap--tap { display: inline; }
+  #root .rd-home .rd-ba { display: flex; justify-content: center; gap: 18px; margin: 14px 0 2px; }
+  #root .rd-home .rd-ba button {
+    min-height: 48px; padding: 0 16px; border: 0; border-radius: 12px; background: none; color: #fff; cursor: pointer;
+    font: 700 18px/1 "Instrument Sans", sans-serif; letter-spacing: -.02em; -webkit-tap-highlight-color: transparent;
+  }
+  #root .rd-home .rd-ba button[aria-pressed="true"] { background: #fff; color: #7a2f52; }
+
+  /* ── case studies: same layouts, bigger things to tap ── */
   #root .page main :is(.doable-back, .am-back, a.link[href="/#work"]:first-child) { display: inline-flex; align-items: center; min-height: 44px; }
-  /* the links at the end of each case study become full buttons */
   #root .page main :is(.doable-inner, .bridge-story, .am-actions, .am-section) > a:is([href="/#work"], [href^="/work/"]),
   #root .page main a.link:is([href="/#work"], [href^="/work/"]):not(:first-child) {
     display: flex !important; align-items: center; justify-content: center; min-height: 52px; margin: 10px 0 0;
@@ -170,38 +74,15 @@
   }
   #root .page main .am-actions a { display: inline-flex; align-items: center; min-height: 48px; }
   #root .page main .am-section summary { display: flex; align-items: center; min-height: 44px; }
-  #root .page main .bridge-feature-index { min-height: 44px; }
-  #root .page .footer__links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-  #root .page .footer__links a { display: inline-flex; align-items: center; min-height: 44px; }
-  /* portfolio case study: keep the ink on the big headings only (small text is faster without it) */
-  #root .page :is(.pf-label, .pf-sub, .pf-stat, .pf-h3, .pf-type__is, .pf-type__sm) { filter: none !important; }
-}
-@media (max-width: 700px) {
-  #root .page main .bridge-feature-index { min-height: 44px !important; }
+  #root .page main .bridge-feature-index, #root .page main .bridge-feature-index > * { min-height: 44px !important; }
   #root .page main :is(.bridge-announcement__quote, .bridge-story-github, .bridge-evidence-extra) { display: inline-flex !important; align-items: center; min-height: 44px; }
-}
-@media (max-width: 700px) {
+  #root .page main .doable-reflection-credit a, #root .page main a[href*="linkedin.com"] { display: inline-flex; align-items: center; min-height: 44px; }
+  #root .page .footer__links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  #root .page .footer__links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+  #root .page :is(.pf-label, .pf-sub, .pf-stat, .pf-h3, .pf-type__is, .pf-type__sm) { filter: none !important; }
   /* Doable "Designed around real life": each pair of app screens side by side (nothing hidden, half the scroll) */
   #root .doable-case .doable-tour-inline .doable-decision-screens { flex-wrap: nowrap !important; gap: 10px !important; justify-content: center; align-items: flex-start; }
   #root .doable-case .doable-tour-inline .doable-decision-screen { width: calc(50% - 5px) !important; flex: none; transform: none !important; }
   #root .doable-case .doable-tour-inline .doable-decision-screens.is-single .doable-decision-screen { width: 62% !important; }
   #root .doable-case .doable-tour-inline .doable-decision-screen img { border-radius: 12px !important; }
-}
-
-/* NN/g pass: chapter tabs all fit on screen (no cut-off labels); projects stacked (nothing hidden behind a swipe) */
-#root .m-home .m-pills { overflow: visible; gap: 0; margin: 0 20px 14px; padding: 4px; border-radius: 16px; background: rgba(40, 8, 24, .28); }
-#root .m-home .m-pills button { flex: 1 1 0; min-width: 0; padding: 0 4px; min-height: 44px; border: 0; border-radius: 12px; font-size: 15px; }
-#root .m-home .m-stack { display: grid; gap: 16px; padding: 0 20px; }
-#root .m-home .m-stack .m-proj { width: auto; }
-#root .m-home .m-proj__art { position: relative; height: 210px; }
-#root .m-home .m-proj__art img { height: 196px; }
-#root .m-home .m-proj__art--aimend img { height: auto !important; }
-#root .m-home .m-proj__num { position: absolute; top: 12px; left: 14px; z-index: 2; font: 400 13px "Space Mono", monospace; }
-@media (max-width: 700px) {
-  #root .m-home .m-pills button { font-size: clamp(13px, 3.75vw, 15px); padding: 0 2px; }
-  #root .m-home .m-seg button { min-height: 44px; }
-  #root .page .nav__logo { min-height: 44px; display: inline-flex; align-items: center; }
-  #root .page main .bridge-feature-index > * { min-height: 44px; }
-  #root .page main .doable-reflection-credit a, #root .page main a[href*="linkedin.com"] { display: inline-flex; align-items: center; min-height: 44px; }
-  #root .page .footer__links a { min-width: 44px; justify-content: center; }
 }

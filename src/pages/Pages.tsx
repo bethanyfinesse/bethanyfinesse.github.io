@@ -1,5 +1,3 @@
-import { usePhone } from "../hooks/usePhone";
-import { MobileHome } from "../mobile/MobileHome";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Motion } from "../redesign/Motion";
 import { BUDGET_BUDDY, CAFE_LUNA, CONTACT, WORK, type WorkProject } from "../content";
@@ -20,11 +18,6 @@ const setTitle = (t: string) => { document.title = t; };
 
 export function Home() {
   useEffect(() => setTitle("Bethany Finesse — designer + developer"), []);
-  const phone = usePhone();
-  return phone ? <MobileHome /> : <DesktopHome />;
-}
-
-function DesktopHome() {
   useReveal();
   return (
     <>

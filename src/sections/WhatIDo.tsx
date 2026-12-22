@@ -65,7 +65,11 @@ export function WhatIDo() {
               <span aria-hidden="true" className="rd-scr__tag rd-scr__tag--after">After</span>
             </div>
           </div>
-          <figcaption className="rd-card__cap"><span>( my portfolio )</span><span>( drag me · before → after )</span></figcaption>
+          <div className="rd-ba" role="group" aria-label="My portfolio: before or after">
+            <button type="button" aria-pressed={pos === 100} onClick={() => { touched.current = true; setPos(100); }}>[ before ]</button>
+            <button type="button" aria-pressed={pos === 0} onClick={() => { touched.current = true; setPos(0); }}>[ after ]</button>
+          </div>
+          <figcaption className="rd-card__cap"><span>( my portfolio )</span><span className="rd-cap--drag">( drag me · before → after )</span><span className="rd-cap--tap">( tap to compare )</span></figcaption>
         </figure>
       </div>
 

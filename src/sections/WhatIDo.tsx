@@ -36,20 +36,20 @@ export function WhatIDo() {
     <section aria-labelledby="wid-title" className="rd-wid" id="what-i-do">
       <div className="rd-wrap rd-two rd-wid__head">
         <div className="rd-lockup" data-rd>
-          <p className="rd-paren">( services )</p>
-          <h2 id="wid-title" className="rd-hd"><Rise text="what i" /> <b><Rise text="do." start={2} /></b></h2>
+          <p className="rd-paren">( Services )</p>
+          <h2 id="wid-title" className="rd-hd"><Rise text="What I" /> <b><Rise text="do." start={2} /></b></h2>
         </div>
         <p className="rd-body" data-rd="up">Website redesigns, digital experiences, and just about anything else you can picture.</p>
       </div>
 
       <div className="rd-crow rd-crow--one">
         <article className="rd-svc" id="service-one" data-rd="up">
-          <div className="rd-entry"><h3 className="rd-sub">website <b>redesigns.</b></h3><p className="rd-pos">( 01 )</p></div>
-          <p className="rd-meta">web design &amp; development</p>
-          <p className="rd-body">Your website should be <b className="rd-nw">easy to use</b> and look like your brand. I redesign it — and I can build it, too.</p>
+          <div className="rd-entry"><h3 className="rd-sub">Website <b>redesigns.</b></h3><p className="rd-pos">( 01 )</p></div>
+          <p className="rd-meta">Web design &amp; development</p>
+          <p className="rd-body">Your website should be <b className="rd-nw">easy to use</b> and look like your brand. I redesign it, and I can build it, too.</p>
           <div className="rd-links">
-            <Link onClick={() => sessionStorage.setItem("topic", "a website redesign")} to="/?topic=a%20website%20redesign#lets-talk">[ start a redesign → ]</Link>
-            <Link to="/work/portfolio-redesign">[ see my portfolio redesign → ]</Link>
+            <Link onClick={() => sessionStorage.setItem("topic", "a website redesign")} to="/?topic=a%20website%20redesign#lets-talk">[ Start a redesign → ]</Link>
+            <Link to="/work/portfolio-redesign">[ See my portfolio redesign → ]</Link>
           </div>
         </article>
         <figure className="rd-card rd-card--lap">
@@ -67,25 +67,25 @@ export function WhatIDo() {
             </div>
           </div>
           <div className="rd-ba" role="group" aria-label="My portfolio: before or after">
-            <button type="button" aria-pressed={pos === 100} onClick={() => { touched.current = true; setPos(100); }}>[ before ]</button>
-            <button type="button" aria-pressed={pos === 0} onClick={() => { touched.current = true; setPos(0); }}>[ after ]</button>
+            <button type="button" aria-pressed={pos === 100} onClick={() => { touched.current = true; setPos(100); }}>[ Before ]</button>
+            <button type="button" aria-pressed={pos === 0} onClick={() => { touched.current = true; setPos(0); }}>[ After ]</button>
           </div>
-          <figcaption className="rd-card__cap"><span>( my portfolio )</span><span className="rd-cap--drag">( drag me · before → after )</span><span className="rd-cap--tap">( tap to compare )</span></figcaption>
+          <figcaption className="rd-card__cap"><span>( My portfolio )</span><span className="rd-cap--drag">( Drag me · Before → After )</span><span className="rd-cap--tap">( Tap to compare )</span></figcaption>
         </figure>
       </div>
 
       <div className="rd-crow rd-crow--two">
         <div className="rd-card rd-card--phones"><div className="rd-phones rd-dev" data-rd="fan">
-          <figure><figcaption className="rd-cap">( doable )</figcaption><img src={ph(`${R}/silver-doable-garden.webp`)} alt="Doable community garden screen" draggable={false} /></figure>
-          <figure><figcaption className="rd-cap">( bridgemind )</figcaption><img src={ph(`${R}/silver-bridgemind-matches.webp`)} alt="BridgeMind counselor matches screen" draggable={false} /></figure>
+          <figure><figcaption className="rd-cap">( Doable )</figcaption><img src={ph(`${R}/silver-doable-garden.webp`)} alt="Doable community garden screen" draggable={false} /></figure>
+          <figure><figcaption className="rd-cap">( BridgeMind )</figcaption><img src={ph(`${R}/silver-bridgemind-matches.webp`)} alt="BridgeMind counselor matches screen" draggable={false} /></figure>
         </div></div>
         <article className="rd-svc" id="service-two" data-rd="up">
-          <div className="rd-entry"><h3 className="rd-sub">anything you can <b>picture.</b></h3><p className="rd-pos">( 02 )</p></div>
-          <p className="rd-meta">design &amp; creative work</p>
-          <p className="rd-body">Apps, flyers, social posts, and event graphics. If it isn’t a website redesign, <b className="rd-nw">ask anyway</b> — I probably can.</p>
+          <div className="rd-entry"><h3 className="rd-sub">Anything you can <b>picture.</b></h3><p className="rd-pos">( 02 )</p></div>
+          <p className="rd-meta">Design &amp; creative work</p>
+          <p className="rd-body">Apps, flyers, social posts, and event graphics. If it isn’t a website redesign, <b className="rd-nw">ask anyway</b>. I probably can.</p>
           <div className="rd-links">
-            <Link onClick={() => sessionStorage.setItem("topic", "a request")} to="/?topic=a%20request#lets-talk">[ send a request → ]</Link>
-            <Link to="/#work">[ explore my work → ]</Link>
+            <Link onClick={() => sessionStorage.setItem("topic", "a request")} to="/?topic=a%20request#lets-talk">[ Send a request → ]</Link>
+            <Link to="/#work">[ Explore my work → ]</Link>
           </div>
         </article>
       </div>

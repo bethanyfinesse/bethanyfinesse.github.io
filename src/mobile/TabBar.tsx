@@ -4,10 +4,10 @@ import { useActiveSection } from "../hooks/useReveal";
 import { PHONE } from "../phone";
 
 const TABS = [
-  { id: "about", label: "about" },
-  { id: "what-i-do", label: "what i do" },
-  { id: "work", label: "work" },
-  { id: "lets-talk", label: "talk" },
+  { id: "about", label: "About" },
+  { id: "what-i-do", label: "What I do" },
+  { id: "work", label: "Work" },
+  { id: "lets-talk", label: "Talk" },
 ];
 
 /** Phone only: the site's navigation, pinned at the bottom where a thumb can reach it. */

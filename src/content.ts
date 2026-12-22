@@ -16,13 +16,13 @@ export const CONTACT = {
   instagram: "https://www.instagram.com/bethanyfinesse",
   github: "https://github.com/bethanyfinesse",
   resume: "/resume.pdf",
-  replyTime: "2–3 days",
+  replyTime: "2 to 3 days",
 };
 
 export const NAV = [
-  { id: "about", label: "about" },
-  { id: "what-i-do", label: "what i do" },
-  { id: "work", label: "featured work" },
+  { id: "about", label: "About" },
+  { id: "what-i-do", label: "What I do" },
+  { id: "work", label: "Featured work" },
 ] as const;
 
 export const HERO = {
@@ -191,7 +191,7 @@ export const WORK: WorkProject[] = [
   {
     slug: "bridgemind",
     name: "BridgeMind",
-    kind: "student wellness app",
+    kind: "Student wellness app",
     tagline: "Mental health support for international students.",
     description: "helps international students find culturally aware counselors and connect with peers who understand their experience.",
     tags: ["react native", "expo"],
@@ -223,7 +223,7 @@ export const WORK: WorkProject[] = [
   {
     slug: "aimend",
     name: "AiMEND",
-    kind: "browser extension prototype",
+    kind: "Water-use web app",
     tagline: "Water-use estimates for everyday AI prompts.",
     description: "makes the estimated water use of AI requests visible and suggests shorter prompts or a small local model when it can.",
     tags: ["react", "vite", "transformers.js"],
@@ -281,7 +281,7 @@ export const WORK: WorkProject[] = [
   {
     slug: "doable",
     name: "Doable",
-    kind: "volunteering app",
+    kind: "Volunteering app",
     tagline: "Volunteer opportunities that fit the time you have.",
     description: "matches people with volunteer opportunities based on the time they have, the causes they care about, and the skills they can offer.",
     contribution: "team lead · Hackathon 404",

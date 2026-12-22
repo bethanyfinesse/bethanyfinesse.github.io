@@ -30,13 +30,15 @@ function Br({ children }: { children: ReactNode }) {
 }
 
 /** tap a row to read more — one open at a time */
-function Rows({ rows }: { rows: { title: ReactNode; sub?: string; meta: string; desc: string }[] }) {
-  const [open, setOpen] = useState(-1);
+function Rows({ rows, open: openProp, onOpen }: { rows: { title: ReactNode; sub?: string; meta: string; desc: string }[]; open?: number; onOpen?: (i: number) => void }) {
+  const [own, setOwn] = useState(-1);
+  const open = openProp ?? own;
+  const set = (i: number) => { buzz(); if (onOpen) onOpen(i); else setOwn(i); };
   return (
     <div className="d-rows">
       {rows.map((r, i) => (
         <div className={`d-row${open === i ? " is-open" : ""}`} key={i}>
-          <button type="button" aria-expanded={open === i} onClick={() => { buzz(); setOpen(open === i ? -1 : i); }}>
+          <button type="button" aria-expanded={open === i} onClick={() => set(open === i ? -1 : i)}>
             <span><span className="d-row__t">{r.title}</span>{r.sub && <span className="d-row__s">{r.sub}</span>}</span>
             <span className="d-row__c" aria-hidden="true">+</span>
           </button>
@@ -75,60 +77,79 @@ function Badge() {
     </button>
   );
 }
-function Player() {
-  const groups = assets.data[1].groups as Group[];
-  const all = groups.flatMap(([org], i) => (assets.leadGallery[i] ?? []).map((p) => ({ p, org })));
-  const [n, setN] = useState(0);
-  const cur = all[n % all.length];
+/** a screen object with ‹ › and a counter under it; the photos follow what you tap in the list below */
+function Stepper({ label, n, total, go }: { label: ReactNode; n: number; total: number; go: (d: number) => void }) {
   return (
-    <button type="button" className="d-player" onClick={() => { buzz(); setN((v) => v + 1); }} aria-label={`${cur.org} photograph ${n % all.length + 1} of ${all.length}. Tap for the next one.`}>
-      <span className="d-player__scr"><img loading="lazy" key={cur.p} {...photo(cur.p)} alt="" /></span>
-      <img loading="lazy" className="d-sh" src={ph(`${R}/silver-awards-media-player.webp`)} alt="" />
-      <span className="d-objcap d-mono">{cur.org === "herScript" ? <span className="d-keep">herScript</span> : cur.org} · {n % all.length + 1} / {all.length}</span>
-    </button>
+    <span className="d-stepper">
+      <button type="button" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Previous photo" disabled={total < 2}>‹</button>
+      <span className="d-mono" aria-live="polite">{label} · {n + 1} / {total}</span>
+      <button type="button" onClick={(e) => { e.stopPropagation(); go(1); }} aria-label="Next photo" disabled={total < 2}>›</button>
+    </span>
   );
 }
-function CamcorderScreen() {
-  const photos = assets.awardGallery.flatMap((g) => g);
-  const [n, setN] = useState(0);
+function Player({ photos, n, org, go }: { photos: string[]; n: number; org: string; go: (d: number) => void }) {
+  const cur = photos[n % Math.max(1, photos.length)];
   return (
-    <button type="button" className="d-ccs" onClick={() => { buzz(); setN((v) => v + 1); }} aria-label="Next award photograph">
-      <span className="d-ccs__in">
-        <img loading="lazy" className="d-sh" src={ph(`${R}/silver-leadership-camcorder.webp`)} alt="" />
-        <span className="d-ccs__scr"><img loading="lazy" key={n} className="d-flicker" {...photo(photos[n % photos.length])} alt="" /></span>
-      </span>
-    </button>
+    <div className="d-objcol">
+      <button type="button" className="d-player" onClick={() => go(1)} aria-label={`${org} photograph ${n + 1} of ${photos.length}. Tap for the next one.`}>
+        <span className="d-player__scr">{cur && <img loading="lazy" key={cur} {...photo(cur)} alt="" />}<span key={`p${n}${org}`} className="d-play" aria-hidden="true">▶</span></span>
+        <img loading="lazy" className="d-sh" src={ph(`${R}/silver-awards-media-player.webp`)} alt="" />
+      </button>
+      <Stepper label={org === "herScript" ? <span className="d-keep">herScript</span> : org} n={n} total={photos.length} go={go} />
+    </div>
   );
 }
+function CamcorderScreen({ photos, n, label, go }: { photos: string[]; n: number; label: string; go: (d: number) => void }) {
+  const cur = photos[n % Math.max(1, photos.length)];
+  return (
+    <div className="d-objcol">
+      <button type="button" className="d-ccs" onClick={() => go(1)} aria-label={`${label} photograph. Tap for the next one.`}>
+        <span className="d-ccs__in">
+          <img loading="lazy" className="d-sh" src={ph(`${R}/silver-leadership-camcorder.webp`)} alt="" />
+          <span className="d-ccs__scr">{cur && <img loading="lazy" key={cur} className="d-flicker" {...photo(cur)} alt="" />}<span key={`r${n}${label}`} className="d-rec" aria-hidden="true">● REC</span></span>
+        </span>
+      </button>
+      <Stepper label={label} n={n} total={photos.length} go={go} />
+    </div>
+  );
+}
+const AIMEND = ["dashboard", "wallet", "prompt", "developer", "local"].map((x) => `/images/projects/aimend-clean-${x}.webp`);
 function Laptop({ shot = "redesign" }: { shot?: "redesign" | "aimend" }) {
   const [before, setBefore] = useState(false);
+  const [am, setAm] = useState(0);
   const hold = shot === "redesign" ? {
     onPointerDown: (e: PointerEvent) => { if (e.pointerType !== "mouse" || e.button === 0) { buzz(); setBefore(true); } },
     onPointerUp: () => setBefore(false), onPointerCancel: () => setBefore(false), onPointerLeave: () => setBefore(false),
     onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
-  } : {};
+  } : { onClick: () => { buzz(); setAm((v) => (v + 1) % AIMEND.length); }, role: "button", tabIndex: 0, "aria-label": "Show the next AiMEND screen" };
   return (
     <div className={`d-lap${shot === "aimend" ? " d-lap--am" : ""}`} {...hold}>
       <img loading="lazy" className="d-sh" src={ph(`${R}/silver-service-laptop.webp`)} alt="" draggable={false} />
       <span className="d-lap__scr">
         {shot === "aimend"
-          ? <img loading="lazy" src={ph("/images/projects/aimend-clean-dashboard.webp")} alt="AiMEND savings dashboard" />
+          ? <img loading="lazy" key={am} className="d-flicker" src={ph(AIMEND[am])} alt="An AiMEND screen" />
           : <><img loading="lazy" src={ph(`${R}/portfolio-new.webp`)} alt={before ? "" : "My redesigned portfolio"} draggable={false} />
              <img loading="lazy" className={`d-lap__old${before ? " is-on" : ""}`} src={ph(`${R}/portfolio-old.webp`)} alt={before ? "My old portfolio" : ""} draggable={false} /></>}
       </span>
-      {shot === "redesign" && <span className="d-objcap d-mono">{before ? "( before )" : "( hold the screen: before )"}</span>}
+      <span className="d-objcap d-mono">{shot === "aimend" ? `( Tap the screen · ${am + 1} / ${AIMEND.length} )` : before ? "( Before )" : "( Hold the screen to see before )"}</span>
     </div>
   );
 }
-function Phones({ slug }: { slug: "bridgemind" | "doable" }) {
-  const s = slug === "doable" ? ["discovery", "welcome", "garden"] : ["community", "welcome", "matches"];
-  return <div className="d-trio">{s.map((x) => <img loading="lazy" key={x} src={ph(`${R}/silver-${slug}-${x}.webp`)} alt="" />)}</div>;
+function Phones({ slug, shots }: { slug: string; shots: string[] }) {
+  const [front, setFront] = useState(1);
+  const order = [0, 1, 2].map((k) => (k + front + 2) % 3);
+  return (
+    <button type="button" className="d-trio" onClick={() => { buzz(); setFront((f) => (f + 1) % 3); }} aria-label="Shuffle the phones">
+      {order.map((k, pos) => <img loading="lazy" key={shots[k]} className={`d-trio__${pos}`} src={ph(`${R}/silver-${slug}-${shots[k]}.webp`)} alt="" />)}
+      <span className="d-objcap d-mono">( Tap the phones )</span>
+    </button>
+  );
 }
 
 /* ───────── the stops ───────── */
-type Stop = { id?: string; chap: number; label: string; obj: ReactNode; copy: ReactNode; paper?: boolean };
-const TABS = ["about", "what i do", "work", "talk"];
-const TAG: Record<string, string> = { bridgemind: "( app )", doable: "( app )", aimend: "( prototype )" };
+type Stop = { id?: string; chap: number; label: string; obj: ReactNode; copy: ReactNode; paper?: boolean; size?: "big" | "badge" | "talk" };
+const TABS = ["About", "What I do", "Work", "Talk"];
+const TAG: Record<string, string> = { bridgemind: "( app )", doable: "( app )", aimend: "( web app )" };
 const BOLD: Record<string, string> = { bridgemind: "international students", doable: "fit the time you have", aimend: "Water-use estimates" };
 function Tagline({ slug, text }: { slug: string; text: string }) {
   const b = BOLD[slug], i = b ? text.indexOf(b) : -1;
@@ -145,13 +166,13 @@ function Talk() {
   const copy = async () => { buzz(); try { await navigator.clipboard.writeText(CONTACT.email); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* shown below anyway */ } };
   return (
     <>
-      <h2 className="d-t">let’s <b>talk.</b></h2>
-      <a className="d-send" href={gmail(topic)} target="_blank" rel="noreferrer" onClick={buzz}><Br>email me →</Br></a>
-      <p className="d-mono d-note">{topic ? <>( about: {topic} · </> : "( "}opens gmail · i reply within {CONTACT.replyTime} )</p>
+      <h2 className="d-t d-t--xl">Let’s <b>talk.</b></h2>
+      <a className="d-send" href={gmail(topic)} target="_blank" rel="noreferrer" onClick={() => { buzz(); dispatchEvent(new Event("d-ring")); }}><Br>Email me →</Br></a>
+      <p className="d-mono d-note">{topic ? <>( About: {topic}. </> : "( "}Opens Gmail. I reply within {CONTACT.replyTime}. )</p>
       <div className="d-find">
-        <button type="button" onClick={copy}><span aria-live="polite">{copied ? "copied ✓" : "copy my email"}</span><span className="d-mono">{CONTACT.email}</span></button>
-        <a href={CONTACT.linkedin} target="_blank" rel="noreferrer"><span>linkedin</span><span aria-hidden="true">↗︎</span></a>
-        <a href={CONTACT.resume} download="Bethany_Finesse_Resume.pdf"><span>résumé.pdf</span><span aria-hidden="true">↓</span></a>
+        <button type="button" onClick={copy}><span aria-live="polite">{copied ? "Copied ✓" : "Copy my email"}</span><span className="d-mono">{CONTACT.email}</span></button>
+        <a href={CONTACT.linkedin} target="_blank" rel="noreferrer"><span>LinkedIn</span><span aria-hidden="true">↗︎</span></a>
+        <a href={CONTACT.resume} download="Bethany_Finesse_Resume.pdf"><span>Résumé.pdf</span><span aria-hidden="true">↓</span></a>
       </div>
       <div className="d-sign" role="img" aria-label="bethany finesse."><img src={ph(`${R}/sign-bethany-v9.webp`)} alt="" loading="lazy" /><img src={ph(`${R}/sign-finesse-v9.webp`)} alt="" loading="lazy" /></div>
     </>
@@ -163,52 +184,83 @@ function useStops(): Stop[] {
   const lead = assets.data[1].groups as Group[];
   const awards = assets.data[2].groups[0][1] as Role[];
   const work = ["bridgemind", "doable", "aimend"].map((s) => WORK.find((p) => p.slug === s)!).filter(Boolean);
+
+  // leadership: the open role decides whose photos play on the media player
+  const leadRows = roleRows(lead);
+  const [leadOpen, setLeadOpen] = useState(-1);
+  const [leadOrg, setLeadOrg] = useState(0);
+  const [leadN, setLeadN] = useState(0);
+  const leadPhotos = assets.leadGallery[leadOrg] ?? [];
+  const openLead = (i: number) => {
+    setLeadOpen(i);
+    if (i < 0) return;
+    const org = lead.findIndex(([o]) => o === leadRows[i].sub);
+    if (org >= 0 && org !== leadOrg) { setLeadOrg(org); setLeadN(0); }
+  };
+  // awards: the open award plays on the camcorder screen
+  const [awOpen, setAwOpen] = useState(0);
+  const [awN, setAwN] = useState(0);
+  const awPhotos = assets.awardGallery[Math.max(0, awOpen)] ?? [];
+  const step = (n: number, len: number, d: number) => (n + d + len) % Math.max(1, len);
+
   return [
-    { id: "about", chap: 0, label: "hi", paper: true, obj: <Camera />, copy: <>
-      <p className="d-k2">( hi, i’m bethany )</p>
-      <h2 className="d-t">designer, developer &amp; <b>creative.</b></h2>
-      <p className="d-p">I study <b>computer engineering at the University of North Texas</b> and have been designing since 8th grade. I’m <b>creative and technical</b>. I design websites, flyers, logos — just about anything you can picture. And because I code, I can build the websites and apps I design, too.</p>
-      <p className="d-now">currently · software engineering co-op @ givelify · pr chair @ nsbe · president @ <span className="d-keep">herScript</span></p>
-      <div className="d-links"><a href={CONTACT.linkedin} target="_blank" rel="noreferrer"><Br>linkedin ↗︎</Br></a><a href={gmail("")} target="_blank" rel="noreferrer"><Br>email ↗︎</Br></a></div>
+    { id: "about", chap: 0, label: "Hi", paper: true, obj: <Camera />, copy: <>
+      <p className="d-k2">( Hi, I’m Bethany )</p>
+      <h2 className="d-t">Designer, developer &amp; <b>creative.</b></h2>
+      <p className="d-p">I study <b>computer engineering at the University of North Texas</b> and have been designing since 8th grade. I’m <b>creative and technical</b>. I design websites, flyers, logos, and just about anything you can picture. And because I code, I can build the websites and apps I design, too.</p>
+      <p className="d-now">Currently · Software engineering co-op @ Givelify · PR chair @ NSBE · President @ <span className="d-keep">herScript</span></p>
+      <div className="d-links"><a href={CONTACT.linkedin} target="_blank" rel="noreferrer"><Br>LinkedIn ↗︎</Br></a><a href={gmail("")} target="_blank" rel="noreferrer"><Br>Email ↗︎</Br></a></div>
     </> },
-    { chap: 0, label: "experience", paper: true, obj: <Badge />, copy: <>
+    { chap: 0, label: "Experience", paper: true, size: "badge", obj: <Badge />, copy: <>
       <h2 className="d-t">Engineering meets <b>design.</b></h2>
-      <Rows rows={[...roleRows(exp), { title: "education", sub: "UNT · Collin College", meta: "degrees", desc: "University of North Texas · B.S. computer engineering. Collin College · A.S. computer science." }]} />
-      <p className="d-mono d-hint">( tap the badge to flip it )</p>
+      <Rows rows={[...roleRows(exp), { title: "Education", sub: "UNT · Collin College", meta: "Degrees", desc: "University of North Texas · B.S. computer engineering. Collin College · A.S. computer science." }]} />
     </> },
-    { chap: 0, label: "leadership", paper: true, obj: <Player />, copy: <>
+    { chap: 0, label: "Leadership", paper: true, obj: <Player photos={leadPhotos} n={leadN} org={lead[leadOrg][0]} go={(d) => { buzz(); setLeadN((n) => step(n, leadPhotos.length, d)); }} />, copy: <>
       <h2 className="d-t">Creating <b>community.</b></h2>
-      <Rows rows={roleRows(lead).map((r) => ({ ...r, sub: r.sub }))} />
+      <Rows rows={leadRows} open={leadOpen} onOpen={openLead} />
     </> },
-    { chap: 0, label: "awards", paper: true, obj: <CamcorderScreen />, copy: <>
+    { chap: 0, label: "Awards", paper: true, obj: <CamcorderScreen photos={awPhotos} n={awN} label={String(awards[Math.max(0, awOpen)][0])} go={(d) => { buzz(); setAwN((n) => step(n, awPhotos.length, d)); }} />, copy: <>
       <h2 className="d-t">Making things <b>happen.</b></h2>
-      <Rows rows={awards.map((a) => ({ title: String(a[0]), meta: String(a[1]), desc: String(a[2]) }))} />
+      <Rows rows={awards.map((a) => ({ title: String(a[0]), meta: String(a[1]), desc: String(a[2]) }))} open={awOpen} onOpen={(i) => { setAwOpen(i); if (i >= 0) setAwN(0); }} />
     </> },
-    { id: "what-i-do", chap: 1, label: "what i do · 01", obj: <Laptop />, copy: <>
-      <h2 className="d-t">website <b>redesigns.</b></h2>
-      <p className="d-p">Your website should be <b>easy to use</b> and look like your brand. I redesign it — and I can build it, too.</p>
+    { id: "what-i-do", chap: 1, label: "What I do · 01", size: "big", obj: <Laptop />, copy: <>
+      <h2 className="d-t">Website <b>redesigns.</b></h2>
+      <p className="d-p">Your website should be <b>easy to use</b> and look like your brand. I redesign it, and I can build it, too.</p>
       <div className="d-links">
-        <Link to="/?topic=a%20website%20redesign#lets-talk" onClick={() => sessionStorage.setItem("topic", "a website redesign")}><Br>start a redesign →</Br></Link>
-        <Link to="/work/portfolio-redesign"><Br>see my redesign →</Br></Link>
+        <Link to="/?topic=a%20website%20redesign#lets-talk" onClick={() => sessionStorage.setItem("topic", "a website redesign")}><Br>Start a redesign →</Br></Link>
+        <Link to="/work/portfolio-redesign"><Br>See my redesign →</Br></Link>
       </div>
     </> },
-    { chap: 1, label: "what i do · 02", obj: <div className="d-fan"><img loading="lazy" src={ph(`${R}/silver-doable-garden.webp`)} alt="" /><img loading="lazy" src={ph(`${R}/silver-bridgemind-matches.webp`)} alt="" /></div>, copy: <>
-      <h2 className="d-t">anything you can <b>picture.</b></h2>
-      <p className="d-p">Apps, flyers, social posts, and event graphics. If it isn’t a website redesign, <b>ask anyway</b> — I probably can.</p>
-      <div className="d-links"><Link to="/?topic=a%20request#lets-talk" onClick={() => sessionStorage.setItem("topic", "a request")}><Br>send a request →</Br></Link></div>
+    { chap: 1, label: "What I do · 02", size: "big", obj: <Phones slug="doable" shots={["garden", "welcome", "discovery"]} />, copy: <>
+      <h2 className="d-t">Anything you can <b>picture.</b></h2>
+      <p className="d-p">Apps, flyers, social posts, and event graphics. If it isn’t a website redesign, <b>ask anyway</b>. I probably can.</p>
+      <div className="d-links"><Link to="/?topic=a%20request#lets-talk" onClick={() => sessionStorage.setItem("topic", "a request")}><Br>Send a request →</Br></Link></div>
     </> },
     ...work.map((p, i): Stop => ({
-      id: i === 0 ? "work" : undefined, chap: 2, label: `featured work · ${i + 1}`,
-      obj: <Link to={`/work/${p.slug}`} className="d-objlink" aria-label={`${p.name} case study`}>{p.slug === "aimend" ? <Laptop shot="aimend" /> : <Phones slug={p.slug as "bridgemind" | "doable"} />}</Link>,
+      id: i === 0 ? "work" : undefined, chap: 2, label: `Featured work · ${i + 1}`, size: "big",
+      obj: p.slug === "aimend" ? <Laptop shot="aimend" /> : <Phones slug={p.slug} shots={p.slug === "doable" ? ["discovery", "welcome", "garden"] : ["community", "welcome", "matches"]} />,
       copy: <>
         <div className="d-entry"><h2 className="d-t">{p.name}</h2><span>{TAG[p.slug]}</span></div>
         <p className="d-meta">{p.kind}</p>
         <p className="d-p"><Tagline slug={p.slug} text={p.tagline} /></p>
-        <div className="d-links"><Link to={`/work/${p.slug}`}><Br>view case study →</Br></Link></div>
+        <div className="d-links"><Link to={`/work/${p.slug}`}><Br>View case study →</Br></Link></div>
       </>,
     })),
-    { id: "lets-talk", chap: 3, label: "say hi", obj: <img loading="lazy" className="d-hand" src={ph(`${R}/matte-handset-m.webp`)} alt="" />, copy: <Talk /> },
+    { id: "lets-talk", chap: 3, label: "Say hi", size: "talk", obj: <Handset />, copy: <Talk /> },
   ];
+}
+
+function Handset() {
+  const [ring, setRing] = useState(0);
+  useEffect(() => {
+    const on = () => setRing((n) => n + 1);
+    addEventListener("d-ring", on); return () => removeEventListener("d-ring", on);
+  }, []);
+  return (
+    <button type="button" className={`d-hand${ring ? " is-ring" : ""}`} key={ring} onClick={() => { buzz(); setRing((n) => n + 1); }} aria-label="Ring the phone">
+      <img loading="lazy" src={ph(`${R}/matte-handset-m.webp`)} alt="" />
+    </button>
+  );
 }
 
 export function PhoneHome() {
@@ -231,19 +283,19 @@ export function PhoneHome() {
     <div className="d-home">
       <section id="top" className="d-cover" aria-label="intro">
         <h1>
-          <span className="d-sr">( the portfolio of ) bethany finesse.</span>
+          <span className="d-sr">( The portfolio of ) Bethany Finesse.</span>
           <img className="d-cover__lead" src={ph(`${INK}/cover-lead-v9.webp`)} alt="" width={912} height={126} />
           <img className="d-cover__first" src={ph(`${INK}/cover-bethany-v9.webp`)} alt="" width={2777} height={773} fetchPriority="high" />
           <img className="d-cover__last" src={ph(`${INK}/cover-finesse-v9.webp`)} alt="" width={2642} height={656} fetchPriority="high" />
         </h1>
-        <img className="d-cover__sig" src={ph(`${INK}/cover-sig-v9.webp`)} alt="( not your average one, of course. )" width={764} height={134} />
-        <button type="button" className="d-cover__go d-mono" onClick={() => document.getElementById("d-desk")?.scrollIntoView({ behavior: "smooth" })}>( scroll ↓ )</button>
+        <img className="d-cover__sig" src={ph(`${INK}/cover-sig-v9.webp`)} alt="( Not your average one, of course. )" width={764} height={134} />
+        <button type="button" className="d-cover__go d-mono" onClick={() => document.getElementById("d-desk")?.scrollIntoView({ behavior: "smooth" })}>( Scroll ↓ )</button>
       </section>
 
       <section id="d-desk" className="d-deskwrap" aria-label="Bethany's desk">
         <div className="d-desk" ref={desk} onScroll={onScroll}>
           {stops.map((s, i) => (
-            <article key={i} id={s.id} className={`d-stop${s.paper ? " is-paper" : ""}`} aria-label={`${s.label}, ${i + 1} of ${stops.length}`}>
+            <article key={i} id={s.id} className={`d-stop${s.paper ? " is-paper" : ""}${s.size ? ` is-${s.size}` : ""}`} aria-label={`${s.label}, ${i + 1} of ${stops.length}`}>
               <header className="d-chip">
                 <span className="d-tag">( {s.label} )</span>
                 <span className="d-step">

@@ -11,16 +11,16 @@ export function Landing() {
     <section id="top" className="landing landing--cover" aria-label="intro">
       <div className="cover">
         <p className="cover__lead">
-          <span className="cover__sr">( the portfolio of )</span>
+          <span className="cover__sr">( The portfolio of )</span>
           <img src={ph(`${ART}/cover-lead-v9.webp`)} alt="" aria-hidden width={912} height={126} decoding="async" />
         </p>
         <h1 className="cover__name">
-          <span className="cover__sr">bethany finesse.</span>
+          <span className="cover__sr">Bethany Finesse.</span>
           <img className="cover__first" src={ph(`${ART}/cover-bethany-v9.webp`)} alt="" aria-hidden width={2777} height={773} decoding="async" fetchPriority="high" />
           <img className="cover__last" src={ph(`${ART}/cover-finesse-v9.webp`)} alt="" aria-hidden width={2642} height={656} decoding="async" fetchPriority="high" />
         </h1>
         <p className="cover__sig">
-          <span className="cover__sr">( not your average one, of course. )</span>
+          <span className="cover__sr">( Not your average one, of course. )</span>
           <img src={ph(`${ART}/cover-sig-v9.webp`)} alt="" aria-hidden width={764} height={134} decoding="async" />
         </p>
       </div>

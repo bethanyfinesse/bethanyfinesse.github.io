@@ -38,7 +38,7 @@ function DecisionScreens({screens}:{screens:string[]}){
 export function DoableEditorial(){
  const root=useRef<HTMLElement>(null),cover=useRef<HTMLDivElement>(null);
  const [selected,setSelected]=useState(0),[copied,setCopied]=useState(''),[copyError,setCopyError]=useState('');
- useEffect(()=>{document.title='Doable — case study · Bethany Finesse'},[]);
+ useEffect(()=>{document.title='Doable | Case study | Bethany Finesse'},[]);
  useEffect(()=>{
   const tour=root.current?.querySelector('#doable-tour');if(!tour)return;
   const preloader=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){
@@ -77,7 +77,7 @@ export function DoableEditorial(){
  return <article ref={root} className="doable-case" aria-labelledby="doable-title">
   <header className="doable-chapter doable-hero"><div className="doable-inner">
    <div className="doable-intro" data-doable-reveal>
-    <Link to="/#work" className="doable-back">← featured work</Link>
+    <Link to="/#work" className="doable-back">← Featured work</Link>
     <p className="doable-kicker">Product design · 2026 Givelify Intern Hackathon</p>
     <h1 id="doable-title">doable.</h1><p className="doable-tagline">Small time. <em>Big impact.</em></p>
     <p className="doable-body">Volunteering, as easy as giving. An app that helps you find volunteer shifts that fit your life.</p>
@@ -171,6 +171,6 @@ export function DoableEditorial(){
     </div>
    </div>
   </div></section>
-  <footer className="doable-chapter doable-footer"><div className="doable-inner" data-doable-motion><Link to="/#work">← all featured work</Link><Link to="/work/aimend">next · AiMEND →</Link></div></footer>
+  <footer className="doable-chapter doable-footer"><div className="doable-inner" data-doable-motion><Link to="/#work">← All featured work</Link><Link to="/work/aimend">Next: AiMEND →</Link></div></footer>
  </article>
 }

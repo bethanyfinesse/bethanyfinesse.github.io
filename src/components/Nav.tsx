@@ -33,7 +33,7 @@ export function Nav() {
 
   return (
     <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
-      <Link to="/#top" className="nav__logo" aria-label="Bethany Finesse — home"><span className="nav__bf">BF</span><span className="nav__word">bethany finesse.</span></Link>
+      <Link to="/#top" className="nav__logo" aria-label="Bethany Finesse, home"><span className="nav__bf">BF</span><span className="nav__word">bethany finesse.</span></Link>
 
       <div className="nav__links" ref={wrap}>
         {NAV.map((n) => (
@@ -47,16 +47,16 @@ export function Nav() {
         </span>
       </div>
 
-      <Link to="/#lets-talk" className={`btn btn--primary nav__cta ${current === "lets-talk" ? "is-on" : ""}`}>let's talk <span className="arr" aria-hidden>→</span></Link>
+      <Link to="/#lets-talk" className={`btn btn--primary nav__cta ${current === "lets-talk" ? "is-on" : ""}`}>Let's talk <span className="arr" aria-hidden>→</span></Link>
 
       <button className="nav__burger" aria-label={open ? "close menu" : "open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span /><span /><em className="nav__menuword">[ menu ]</em>
+        <span /><span /><em className="nav__menuword">[ Menu ]</em>
       </button>
       <div className={`nav__sheet ${open ? "is-open" : ""}`} onClick={() => setOpen(false)}>
         {NAV.map((n, i) => (
           <Link key={n.id} to={`/#${n.id}`} style={{ transitionDelay: `${open ? 80 + i * 60 : 0}ms` }}>{n.label}</Link>
         ))}
-        <Link to="/#lets-talk" className="btn btn--primary" style={{ transitionDelay: `${open ? 340 : 0}ms` }}>let's talk <span className="arr" aria-hidden>→</span></Link>
+        <Link to="/#lets-talk" className="btn btn--primary" style={{ transitionDelay: `${open ? 340 : 0}ms` }}>Let's talk <span className="arr" aria-hidden>→</span></Link>
       </div>
     </header>
   );

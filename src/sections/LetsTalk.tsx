@@ -9,7 +9,7 @@ const R = "/images/redesign";
 /** Opens a Gmail draft addressed to Bethany (subject filled in when a topic was picked). */
 export const gmail = (topic: string) =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT.email)}` +
-  (topic ? `&su=${encodeURIComponent(`about ${topic}`)}` : "");
+  (topic ? `&su=${encodeURIComponent(`About ${topic}`)}` : "");
 
 /** Let's talk — one big "email me" link that opens a Gmail draft (wine theme). */
 export function LetsTalk() {
@@ -37,30 +37,30 @@ export function LetsTalk() {
       <img ref={phone} className="rd-phone" loading="lazy" src={ph(`${R}/matte-handset-m.webp`)} alt="" aria-hidden="true" />
       <div className="rd-wrap">
         <div className="rd-lockup" data-rd>
-          <p className="rd-paren">( say hi )</p>
-          <h2 id="contact-title" className="rd-hd"><Rise text="let's" /> <b><Rise text="talk." start={1} /></b></h2>
+          <p className="rd-paren">( Say hi )</p>
+          <h2 id="contact-title" className="rd-hd"><Rise text="Let's" /> <b><Rise text="talk." start={1} /></b></h2>
         </div>
 
         <div data-rd="up" className="rd-form">
           <a className="rd-send rd-send--mail" href={gmail(topic)} target="_blank" rel="noreferrer" onMouseEnter={ring} onFocus={ring}>
             <span className="rd-k" aria-hidden="true">[</span>
-            <span className="rd-send__t">email me →</span>
+            <span className="rd-send__t">Email me →</span>
             <span className="rd-k" aria-hidden="true">]</span>
           </a>
-          {topic && <p className="rd-mono rd-topic">( about: {topic} · <button type="button" onClick={() => setTopic("")}>change</button> )</p>}
-          <p className="rd-mono rd-note">( opens gmail with my email filled in · i reply within {CONTACT.replyTime} )</p>
+          {topic && <p className="rd-mono rd-topic">( About: {topic} · <button type="button" onClick={() => setTopic("")}>Change</button> )</p>}
+          <p className="rd-mono rd-note">( Opens Gmail with my email filled in. I reply within {CONTACT.replyTime}. )</p>
         </div>
 
         <div className="rd-alt" data-rd="up">
-          <p className="rd-kick">or find me</p>
+          <p className="rd-kick">Or find me</p>
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email} ↗︎</a>
-          <a href={CONTACT.linkedin} target="_blank" rel="noreferrer">[ linkedin ↗︎ ]</a>
-          <a href={CONTACT.resume} download="Bethany_Finesse_Resume.pdf">[ résumé.pdf ↓ ]</a>
+          <a href={CONTACT.linkedin} target="_blank" rel="noreferrer">[ LinkedIn ↗︎ ]</a>
+          <a href={CONTACT.resume} download="Bethany_Finesse_Resume.pdf">[ Résumé.pdf ↓ ]</a>
         </div>
       </div>
 
       <div className="rd-signoff">
-        <div className="rd-wrap rd-corner"><span>© {new Date().getFullYear()}</span><Link to="/#top">[ back to top ↑ ]</Link><button type="button" className="rd-pause" aria-pressed={still} onClick={() => setStill((v) => !v)}>[ {still ? "play motion" : "pause motion"} ]</button></div>
+        <div className="rd-wrap rd-corner"><span>© {new Date().getFullYear()}</span><Link to="/#top">[ Back to top ↑ ]</Link><button type="button" className="rd-pause" aria-pressed={still} onClick={() => setStill((v) => !v)}>[ {still ? "Play motion" : "Pause motion"} ]</button></div>
         <div className="rd-wm" data-rd="wm" role="img" aria-label="bethany finesse.">
           <img className="rd-wm__b" loading="lazy" src={ph(`${R}/sign-bethany-v9.webp`)} alt="" />
           <img className="rd-wm__f" loading="lazy" src={ph(`${R}/sign-finesse-v9.webp`)} alt="" />

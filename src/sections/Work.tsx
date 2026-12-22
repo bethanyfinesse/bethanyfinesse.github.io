@@ -5,7 +5,7 @@ import { Rise } from "../redesign/Rise";
 
 const R = "/images/redesign";
 /** the short tag pushed to the right of each name, and the phrase set in bold inside each tagline */
-const TAG: Record<string, string> = { bridgemind: "( app )", doable: "( app )", aimend: "( prototype )" };
+const TAG: Record<string, string> = { bridgemind: "( app )", doable: "( app )", aimend: "( web app )" };
 const BOLD: Record<string, string> = { bridgemind: "international students", doable: "fit the time you have", aimend: "Water-use estimates" };
 
 function Tagline({ slug, text }: { slug: string; text: string }) {
@@ -36,7 +36,7 @@ function Text({ project }: { project: WorkProject }) {
       <div className="rd-entry"><h3 className="rd-sub">{project.name}</h3><p className="rd-pos">{TAG[project.slug]}</p></div>
       <p className="rd-meta">{project.kind}</p>
       <p className="rd-body rd-body--sm"><Tagline slug={project.slug} text={project.tagline} /></p>
-      <span className="rd-links"><span className="rd-link">[ view case study <span className="rd-arr">→</span> ]</span></span>
+      <span className="rd-links"><span className="rd-link">[ View case study <span className="rd-arr">→</span> ]</span></span>
     </div>
   );
 }
@@ -49,8 +49,8 @@ export function Work() {
     <section id="work" className="rd-feat" aria-labelledby="work-title">
       <div className="rd-wrap">
         <div className="rd-lockup" data-rd>
-          <p className="rd-paren">( three projects )</p>
-          <h2 id="work-title" className="rd-hd"><Rise text="featured" /> <b><Rise text="work." start={1} /></b></h2>
+          <p className="rd-paren">( Three projects )</p>
+          <h2 id="work-title" className="rd-hd"><Rise text="Featured" /> <b><Rise text="work." start={1} /></b></h2>
         </div>
         <div className="rd-grid">
           {[bm, dv].map((p, i) => p && (

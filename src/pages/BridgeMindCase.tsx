@@ -109,7 +109,7 @@ function CommunityDemo() {
 }
 
 export function BridgeMindCase({ project }: { project: WorkProject }) {
-  useEffect(() => { document.title = "BridgeMind — case study · Bethany Finesse"; }, []);
+  useEffect(() => { document.title = "BridgeMind | Case study | Bethany Finesse"; }, []);
   const [activeChapter, setActiveChapter] = useState<string>(chapters[0].id);
   const opening = useRef<HTMLDivElement>(null);
   const heroName = useRef<HTMLSpanElement>(null);

@@ -19,7 +19,7 @@ import { LetsTalk } from "../sections/LetsTalk";
 const setTitle = (t: string) => { document.title = t; };
 
 export function Home() {
-  useEffect(() => setTitle("Bethany Finesse — designer + developer"), []);
+  useEffect(() => setTitle("Bethany Finesse | Designer + developer"), []);
   useReveal();
   if (PHONE) return <PhoneHome />;
   return (
@@ -72,7 +72,7 @@ export function FeaturedCaseStudy({ project }: { project: WorkProject }) {
     if (!el) return;
     el.scrollBy({ left: direction * el.clientWidth * 0.75, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
-  useEffect(() => setTitle(`${name} — case study · Bethany Finesse`), [name]);
+  useEffect(() => setTitle(`${name} | Case study | Bethany Finesse`), [name]);
   useReveal([project.slug]);
 
   return (

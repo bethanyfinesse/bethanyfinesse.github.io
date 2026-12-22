@@ -6,17 +6,17 @@ import "./bridgeMindEditorial.css";
 
 const base = "/images/projects/bridge-editorial/";
 const features = [
-  { number: "01", title: "Start with how you feel.", text: "A short check-in gives students a starting point for finding relevant support.", metric: "35%", evidence: "pooled estimate for not knowing where to seek help among college students with mental health concerns.", source: "Help-seeking meta-analysis, 2025", url: "https://doi.org/10.1111/jcpp.14145", extra: "https://pubmed.ncbi.nlm.nih.gov/17576282/", extraLabel: "Research on naming emotions", screens: [["home", "Mood check-in"], ["needs", "Support preferences"]] },
-  { number: "02", title: "Find someone who understands.", text: "Students can see a counselor’s languages, background, and specialties before booking. Visible availability and direct booking make the next step clear.", metric: "2×", evidence: "effectiveness reported for native-language versus English-language interventions in a meta-analysis of culturally adapted care.", source: "Griner & Smith, 2006", url: "https://pubmed.ncbi.nlm.nih.gov/22122142/", extra: "", extraLabel: "", screens: [["matches", "Counselor matches"], ["booking", "Counselor profile and booking"]] },
-  { number: "03", title: "Find your people.", text: "Students can find peers who share their background.", metric: "60–65%", evidence: "loneliness or isolation reported in studies of international students in Australia.", source: "Maharaj et al., 2024", url: "https://pubmed.ncbi.nlm.nih.gov/39150335/", extra: "", extraLabel: "", screens: [["students", "Student discovery"], ["student", "Student profile"]] },
-  { number: "04", title: "Speak without fear of judgment.", text: "Anonymous posts and replies are designed to reduce the pressure of sharing personal experiences.", metric: "28%", evidence: "estimated prevalence of stigma as a help-seeking barrier among college students; privacy concerns were also 28%.", source: "Help-seeking meta-analysis, 2025", url: "https://doi.org/10.1111/jcpp.14145", extra: "", extraLabel: "", screens: [["community", "Community discussions"], ["thread", "Anonymous post and replies"]] },
+  { number: "01", title: "Start with how you feel.", text: "A short check-in gives students a starting point for finding relevant support.", metric: "35%", evidence: "Pooled estimate for not knowing where to seek help among college students with mental health concerns.", source: "Help-seeking meta-analysis, 2025", url: "https://doi.org/10.1111/jcpp.14145", extra: "https://pubmed.ncbi.nlm.nih.gov/17576282/", extraLabel: "Research on naming emotions", screens: [["home", "Mood check-in"], ["needs", "Support preferences"]] },
+  { number: "02", title: "Find someone who understands.", text: "Students can see a counselor’s languages, background, and specialties before booking. Visible availability and direct booking make the next step clear.", metric: "2×", evidence: "Effectiveness reported for native-language versus English-language interventions in a meta-analysis of culturally adapted care.", source: "Griner & Smith, 2006", url: "https://pubmed.ncbi.nlm.nih.gov/22122142/", extra: "", extraLabel: "", screens: [["matches", "Counselor matches"], ["booking", "Counselor profile and booking"]] },
+  { number: "03", title: "Find your people.", text: "Students can find peers who share their background.", metric: "60–65%", evidence: "Loneliness or isolation reported in studies of international students in Australia.", source: "Maharaj et al., 2024", url: "https://pubmed.ncbi.nlm.nih.gov/39150335/", extra: "", extraLabel: "", screens: [["students", "Student discovery"], ["student", "Student profile"]] },
+  { number: "04", title: "Speak without fear of judgment.", text: "Anonymous posts and replies are designed to reduce the pressure of sharing personal experiences.", metric: "28%", evidence: "Estimated prevalence of stigma as a help-seeking barrier among college students; privacy concerns were also 28%.", source: "Help-seeking meta-analysis, 2025", url: "https://doi.org/10.1111/jcpp.14145", extra: "", extraLabel: "", screens: [["community", "Community discussions"], ["thread", "Anonymous post and replies"]] },
 ];
 function RevealWords({ text }: { text: string }) {
   return <span className="bridge-word-line" aria-label={text}>{text.split(" ").map((word, i) => <span aria-hidden="true" className="bridge-word" key={i} style={{ animationDelay: `${i * 55}ms` }}>{word}{" "}</span>)}</span>;
 }
 
 export function BridgeMindEditorial({ project }: { project: WorkProject }) {
-  useEffect(() => { document.title = `${project.name} — case study · Bethany Finesse`; }, [project.name]);
+  useEffect(() => { document.title = `${project.name} | Case study | Bethany Finesse`; }, [project.name]);
   const root = useRef<HTMLElement>(null);
   const cover = useRef<HTMLElement>(null);
   const [selected, setSelected] = useState(0);
@@ -66,7 +66,7 @@ export function BridgeMindEditorial({ project }: { project: WorkProject }) {
     <article ref={root} className="bridge-app-case bridge-editorial" aria-labelledby="bridge-title">
       <header className="bridge-editorial__hero">
         <div className="bridge-editorial__intro bridge-entrance">
-          <Link to="/#work" className="link">← featured work</Link>
+          <Link to="/#work" className="link">← Featured work</Link>
           <p className="bridge-editorial__label">01 / product design</p>
           <h1 id="bridge-title" className="bridge-app-title"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="21" stroke="currentColor" strokeWidth="3.5"/><path d="M5 31h38M12 31a12 12 0 0 1 24 0M19 31v-6m10 6v-6" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round"/></svg><span>bridge<span>mind</span></span></h1>
           <p className="bridge-editorial__headline">Support that speaks <span className="bridge-hero-blue">your language.</span></p>
@@ -159,7 +159,7 @@ export function BridgeMindEditorial({ project }: { project: WorkProject }) {
         </aside>
         <a className="link bridge-story-github" href="https://github.com/bethanyfinesse/bridgemindapp" target="_blank" rel="noopener noreferrer">Explore the project on GitHub ↗︎</a>
       </section>
-      <footer className="featured-case__next"><Link to="/#work" className="link">← all featured work</Link><Link to="/work/aimend" className="link">next · AiMEND →</Link></footer>
+      <footer className="featured-case__next"><Link to="/#work" className="link">← All featured work</Link><Link to="/work/aimend" className="link">Next: AiMEND →</Link></footer>
     </article>
   );
 }

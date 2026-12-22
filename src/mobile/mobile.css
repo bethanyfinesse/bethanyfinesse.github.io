@@ -6,26 +6,16 @@
 .m-tabs { display: none; }
 @media (max-width: 700px) {
   /* ── bottom tab bar (every page) ── */
+  /* same look as the phone homepage's chapter tabs: text, the current one in ( ) */
   .m-tabs {
     position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60;
-    display: flex; gap: 4px; height: 62px; padding: 6px; border-radius: 20px;
-    background: #3a0e24; /* solid: a blur behind a pinned bar is redrawn on every scroll frame */
-    box-shadow: 0 10px 30px rgba(30, 4, 16, .35);
+    display: flex; justify-content: space-between; height: 58px; padding: 0 10px; border-radius: 18px;
+    background: #3a0e24; box-shadow: 0 10px 26px rgba(30, 4, 16, .3); transition: transform .28s cubic-bezier(.3, .8, .3, 1);
   }
-  .m-tabs a {
-    flex: 1; display: flex; align-items: center; justify-content: center; border-radius: 14px; text-decoration: none;
-    color: rgba(255, 255, 255, .78); font: 600 15px/1 "Instrument Sans", sans-serif; letter-spacing: -.02em;
-    -webkit-tap-highlight-color: transparent; transition: background .2s, color .2s;
-  }
-  .m-tabs a { position: relative; z-index: 1; }
-  .m-tabs a.is-on { color: #7a2f52; }
-  /* slides away while you scroll down to read, comes back when you scroll up */
-  .m-tabs { transition: transform .28s cubic-bezier(.3, .8, .3, 1); }
+  .m-tabs a { flex: 1; display: flex; align-items: center; justify-content: center; text-decoration: none; color: rgba(255, 255, 255, .62);
+    font: 500 15px/1 "Instrument Sans", sans-serif; letter-spacing: -.02em; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+  .m-tabs a.is-on { color: #fff; font-weight: 700; }
   .m-tabs.is-away { transform: translateY(calc(100% + 24px)); }
-  /* the phone homepage's cover already says the name */
-  #root .rd-home .nav .nav__logo { display: none !important; }
-  /* the white highlight slides to the tab you're on */
-  .m-tabs__pill { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px - 12px) / 4); border-radius: 14px; background: #fff; transition: transform .28s cubic-bezier(.3, 1.2, .5, 1), opacity .2s; }
   /* the top bar keeps only the name; the tab bar does the navigating */
   #root .page .nav { position: absolute; }
   #root .page .nav :is(.nav__burger, .nav__cta, .nav__sheet, .nav__links) { display: none !important; }
@@ -120,4 +110,8 @@
     .am-trio-side figcaption, .am-trio-center figcaption, .am-guided-step .am-label, .am-case button code) { font-size: 12px !important; }
   /* the tiny "Before / After" tags on the laptop screen: the switch under it says it, bigger */
   #root .rd-home .rd-scr__tag { display: none; }
+}
+@media (max-width: 700px) {
+  /* the phone homepage's cover already says the name */
+  #root .rd-home .nav .nav__logo { display: none !important; }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent, type TouchEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { CONTACT, WORK } from "../content";
 import { Link } from "../router";
 import { ph } from "../phone";
@@ -7,7 +7,8 @@ import assets from "../sections/aboutData.json";
 import "./phoneHome.css";
 
 /**
- * The phone homepage: same look and voice as desktop, one idea per screen.
+ * Phone homepage — "the desk": the cover, then one sideways desk of Bethany's objects.
+ * Each stop = one object on top, its words underneath, the chapter tabs at the bottom.
  * Things react to a tap, swipe or hold; nothing moves on its own.
  */
 
@@ -16,9 +17,7 @@ const INK = "/images/ink-home";
 type Role = (string | number)[];
 type Group = [string, Role[]];
 
-/** a tiny buzz where the phone supports it (Android); nothing elsewhere */
 const buzz = () => { try { navigator.vibrate?.(8); } catch { /* not supported */ } };
-/** where each photo is centered (same as the desktop about section) */
 const FOCUS: Record<string, string> = {
   "about-art/leadGallery-0-0.webp": "50% 19%", "about-art/leadGallery-0-1.webp": "50% 40%", "about-art/leadGallery-0-3.webp": "70% 50%",
   "about-art/leadGallery-1-0.webp": "50% 55%", "about-art/leadGallery-1-1.webp": "50% 38%", "about-art/leadGallery-1-2.webp": "50% 22%",
@@ -26,349 +25,246 @@ const FOCUS: Record<string, string> = {
 };
 const photo = (p: string) => ({ src: ph(`/${p}`), style: { objectPosition: FOCUS[p] || "50% 50%" } });
 
-/** [ bracket ] link text, the same as desktop; the brackets squeeze in when pressed */
-function Br({ children }: { children: React.ReactNode }) {
-  return <><span className="p-k" aria-hidden="true">[</span><span className="p-bl">{children}</span><span className="p-k" aria-hidden="true">]</span></>;
+function Br({ children }: { children: ReactNode }) {
+  return <><span className="d-k" aria-hidden="true">[</span><span className="d-bl">{children}</span><span className="d-k" aria-hidden="true">]</span></>;
 }
 
-/** horizontal swipe: calls back with +1 (swiped left) or -1 (swiped right) */
-function useSwipe(onSwipe: (dir: number) => void) {
-  const start = useRef<[number, number] | null>(null);
-  return {
-    onTouchStart: (e: TouchEvent) => { const t = e.touches[0]; start.current = [t.clientX, t.clientY]; },
-    onTouchEnd: (e: TouchEvent) => {
-      const s = start.current; start.current = null; if (!s) return;
-      const t = e.changedTouches[0], dx = t.clientX - s[0], dy = t.clientY - s[1];
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.6) { e.stopPropagation(); onSwipe(dx < 0 ? 1 : -1); }
-    },
-  };
-}
-
-/* ───────── 1 · cover: just the name, like desktop ───────── */
-function Cover() {
+/** tap a row to read more — one open at a time */
+function Rows({ rows }: { rows: { title: ReactNode; sub?: string; meta: string; desc: string }[] }) {
+  const [open, setOpen] = useState(-1);
   return (
-    <section id="top" className="p-cover" aria-label="intro">
-      <h1>
-        <span className="p-sr">( the portfolio of ) bethany finesse.</span>
-        <img className="p-cover__lead" src={ph(`${INK}/cover-lead-v9.webp`)} alt="" width={912} height={126} />
-        <img className="p-cover__first" src={ph(`${INK}/cover-bethany-v9.webp`)} alt="" width={2777} height={773} fetchPriority="high" />
-        <img className="p-cover__last" src={ph(`${INK}/cover-finesse-v9.webp`)} alt="" width={2642} height={656} fetchPriority="high" />
-      </h1>
-      <img className="p-cover__sig" src={ph(`${INK}/cover-sig-v9.webp`)} alt="( not your average one, of course. )" width={764} height={134} />
-    </section>
-  );
-}
-
-/* ───────── 2 · about: four chapters on one sheet ───────── */
-const CHAPTERS = ["Hi", "Experience", "Leadership", "Awards"];
-
-function Role1({ r }: { r: Role }) {
-  return (
-    <div className="p-role">
-      <p className="p-role__t"><strong>{r[0]}</strong><span>{r[1]}</span></p>
-      <p>{r[2]}</p>
+    <div className="d-rows">
+      {rows.map((r, i) => (
+        <div className={`d-row${open === i ? " is-open" : ""}`} key={i}>
+          <button type="button" aria-expanded={open === i} onClick={() => { buzz(); setOpen(open === i ? -1 : i); }}>
+            <span><span className="d-row__t">{r.title}</span>{r.sub && <span className="d-row__s">{r.sub}</span>}</span>
+            <span className="d-row__c" aria-hidden="true">+</span>
+          </button>
+          {open === i && <div className="d-row__p"><p className="d-mono">{r.meta}</p><p>{r.desc}</p></div>}
+        </div>
+      ))}
     </div>
   );
 }
+const roleRows = (groups: Group[]) => groups.flatMap(([org, roles]) => roles.map((r) => ({ title: String(r[0]), sub: org, meta: String(r[1]), desc: String(r[2]) })));
 
-function HiCard() {
+/* ───────── the objects ───────── */
+function Camera() {
   const [snap, setSnap] = useState(0);
   return (
-    <>
-      <button type="button" className={`p-cam${snap ? " is-snap" : ""}`} key={snap} onClick={() => { buzz(); setSnap((n) => n + 1); }} aria-label="Take a picture">
-        <img className="p-cam__shell" src={ph(`${R}/silver-extra-1.webp`)} alt="" />
-        <img className="p-cam__photo" src={ph("/about-art/hi-landscape.webp")} alt="Bethany Finesse" />
-        <span className="p-cam__flash" aria-hidden="true" />
-      </button>
-      <p className="p-story__k">( hi, i’m bethany )</p>
-      <h2 className="p-story__h">designer, developer &amp; <b>creative.</b></h2>
-      <p className="p-story__p">I study <b>computer engineering at the University of North Texas</b> and have been designing since 8th grade. I’m <b>creative and technical</b>. I design websites, flyers, logos — just about anything you can picture. And because I code, I can build the websites and apps I design, too.</p>
-      <p className="p-now"><span>currently</span>software engineering co-op @ givelify · pr chair @ nsbe · president @ <span className="p-keep">herScript</span></p>
-      <div className="p-links">
-        <a href={CONTACT.linkedin} target="_blank" rel="noreferrer"><Br>linkedin ↗︎</Br></a>
-        <a href={gmail("")} target="_blank" rel="noreferrer"><Br>email ↗︎</Br></a>
-      </div>
-    </>
+    <button type="button" className={`d-cam${snap ? " is-snap" : ""}`} key={snap} onClick={() => { buzz(); setSnap((n) => n + 1); }} aria-label="Take a picture">
+      <img className="d-sh" src={ph(`${R}/silver-extra-1.webp`)} alt="" />
+      <img className="d-cam__ph" src={ph("/about-art/hi-landscape.webp")} alt="Bethany Finesse" />
+      <span className="d-cam__fl" aria-hidden="true" />
+    </button>
   );
 }
-
-function ExperienceCard() {
+function Badge() {
   const [flip, setFlip] = useState(false);
-  const [open, setOpen] = useState(0);
-  const groups = assets.data[0].groups as Group[];
   return (
-    <>
-      <button type="button" className={`p-badge${flip ? " is-flipped" : ""}`} aria-pressed={flip}
-        aria-label={flip ? "Flip the badge back" : "Flip the badge to see education"} onClick={() => { buzz(); setFlip((f) => !f); }}>
-        <span className="p-badge__face">
-          <img className="p-badge__shell" src={ph(`${R}/silver-badgeShell.webp`)} alt="" />
-          <span className="p-badge__print">
-            <img src={ph(`/${assets.extra[2]}`)} alt="" />
-            <strong>Bethany<br />Finesse.</strong>
-            <small>design + engineering</small>
-          </span>
-        </span>
-        <span className="p-badge__face p-badge__back" aria-hidden={!flip}>
-          <img className="p-badge__shell" src={ph(`${R}/silver-badgeShell.webp`)} alt="" />
-          <span className="p-badge__print p-badge__edu">
-            <strong>Education</strong>
-            <span>University of North Texas</span><small>B.S. computer engineering</small>
-            <span>Collin College</span><small>A.S. computer science</small>
-          </span>
-        </span>
-      </button>
-      <p className="p-mono p-cap">( tap the badge to flip it )</p>
-      <p className="p-story__k">( experience )</p>
-      <h2 className="p-story__h">Engineering meets <b>design.</b></h2>
-      {groups.map(([org, roles], i) => (
-        <div className="p-acc" key={org}>
-          <button type="button" aria-expanded={open === i} onClick={() => { buzz(); setOpen(open === i ? -1 : i); }}>
-            <span>{org}</span><span className="p-acc__cue" aria-hidden="true">{open === i ? "−" : "+"}</span>
-          </button>
-          {open === i && <div className="p-acc__body">{roles.map((r) => <Role1 key={String(r[0])} r={r} />)}</div>}
-        </div>
-      ))}
-    </>
+    <button type="button" className={`d-badge${flip ? " is-flipped" : ""}`} aria-pressed={flip}
+      aria-label={flip ? "Flip the badge back" : "Flip the badge to see education"} onClick={() => { buzz(); setFlip((f) => !f); }}>
+      <span className="d-badge__f">
+        <img loading="lazy" className="d-sh" src={ph(`${R}/silver-badgeShell.webp`)} alt="" />
+        <span className="d-badge__pr"><img loading="lazy" src={ph(`/${assets.extra[2]}`)} alt="" /><strong>Bethany<br />Finesse.</strong><small>design + engineering</small></span>
+      </span>
+      <span className="d-badge__f d-badge__back" aria-hidden={!flip}>
+        <img loading="lazy" className="d-sh" src={ph(`${R}/silver-badgeShell.webp`)} alt="" />
+        <span className="d-badge__pr d-badge__edu"><strong>Education</strong><span>University of North Texas</span><small>B.S. computer engineering</small><span>Collin College</span><small>A.S. computer science</small></span>
+      </span>
+    </button>
   );
 }
-
-function LeadershipCard() {
+function Player() {
   const groups = assets.data[1].groups as Group[];
-  const [org, setOrg] = useState(0);
-  const [shot, setShot] = useState(0);
-  const photos = assets.leadGallery[org] ?? [];
-  const go = (d: number) => { if (photos.length < 2) return; buzz(); setShot((s) => (s + d + photos.length) % photos.length); };
-  const swipe = useSwipe(go);
+  const all = groups.flatMap(([org], i) => (assets.leadGallery[i] ?? []).map((p) => ({ p, org })));
+  const [n, setN] = useState(0);
+  const cur = all[n % all.length];
   return (
-    <>
-      <div className="p-player" {...swipe}>
-        <div className="p-player__scr">
-          {photos[shot] && <img key={photos[shot]} {...photo(photos[shot])} alt={`${groups[org][0]} photograph ${shot + 1} of ${photos.length}`} />}
-        </div>
-        <img className="p-player__shell" src={ph(`${R}/silver-awards-media-player.webp`)} alt="" />
-      </div>
-      <div className="p-gallery">
-        <button type="button" onClick={() => go(-1)} aria-label="Previous photograph"><Br>←</Br></button>
-        <span className="p-mono" aria-live="polite">{shot + 1} / {photos.length}</span>
-        <button type="button" onClick={() => go(1)} aria-label="Next photograph"><Br>→</Br></button>
-      </div>
-      <p className="p-story__k">( leadership )</p>
-      <h2 className="p-story__h">Creating <b>community.</b></h2>
-      <div className="p-switch" role="group" aria-label="Organization">
-        {groups.map(([name], i) => (
-          <button type="button" key={name} aria-pressed={org === i} onClick={() => { buzz(); setOrg(i); setShot(0); }}>
-            <span className={name === "herScript" ? "p-keep" : undefined}>{org === i ? `( ${name} )` : name}</span>
-          </button>
-        ))}
-      </div>
-      {groups[org][1].map((r) => <Role1 key={String(r[0])} r={r} />)}
-    </>
+    <button type="button" className="d-player" onClick={() => { buzz(); setN((v) => v + 1); }} aria-label={`${cur.org} photograph ${n % all.length + 1} of ${all.length}. Tap for the next one.`}>
+      <span className="d-player__scr"><img loading="lazy" key={cur.p} {...photo(cur.p)} alt="" /></span>
+      <img loading="lazy" className="d-sh" src={ph(`${R}/silver-awards-media-player.webp`)} alt="" />
+      <span className="d-objcap d-mono">{cur.org === "herScript" ? <span className="d-keep">herScript</span> : cur.org} · {n % all.length + 1} / {all.length}</span>
+    </button>
   );
 }
-
-function AwardsCard() {
-  const awards = assets.data[2].groups[0][1] as Role[];
-  const [pick, setPick] = useState(0);
-  const [shot, setShot] = useState(0);
-  const photos = assets.awardGallery[pick] ?? [];
-  const cur = photos[shot % Math.max(1, photos.length)];
-  const next = () => { if (photos.length > 1) { buzz(); setShot((s) => (s + 1) % photos.length); } };
+function CamcorderScreen() {
+  const photos = assets.awardGallery.flatMap((g) => g);
+  const [n, setN] = useState(0);
   return (
-    <>
-      <div className="p-cc">
-        <div className="p-cc__in">
-          <img className="p-cc__shell" src={ph(`${R}/silver-leadership-camcorder.webp`)} alt="" />
-          <button type="button" className="p-cc__scr" onClick={next} aria-label={photos.length > 1 ? "Next photograph" : `${awards[pick][0]} photograph`}>
-            {cur && <img key={cur} className="p-flicker" {...photo(cur)} alt={`${awards[pick][0]} photograph`} />}
-          </button>
-        </div>
-      </div>
-      {photos.length > 1 && <p className="p-mono p-cap">( {shot + 1} / {photos.length} · tap the screen )</p>}
-      <p className="p-story__k">( awards )</p>
-      <h2 className="p-story__h">Making things <b>happen.</b></h2>
-      {awards.map((a, i) => (
-        <div className="p-acc" key={String(a[0])}>
-          <button type="button" aria-expanded={pick === i} onClick={() => { buzz(); setPick(i); setShot(0); }}>
-            <span>{a[0]}</span><span className="p-acc__cue p-mono" aria-hidden="true">{pick === i ? "( showing )" : "( see → )"}</span>
-          </button>
-          {pick === i && <div className="p-acc__body"><p className="p-mono p-sub">{a[1]}</p>{a[2] ? <p>{a[2]}</p> : null}</div>}
-        </div>
-      ))}
-    </>
+    <button type="button" className="d-ccs" onClick={() => { buzz(); setN((v) => v + 1); }} aria-label="Next award photograph">
+      <span className="d-ccs__in">
+        <img loading="lazy" className="d-sh" src={ph(`${R}/silver-leadership-camcorder.webp`)} alt="" />
+        <span className="d-ccs__scr"><img loading="lazy" key={n} className="d-flicker" {...photo(photos[n % photos.length])} alt="" /></span>
+      </span>
+    </button>
   );
 }
-
-function About() {
-  const [at, setAt] = useState(0);
-  const card = useRef<HTMLDivElement>(null);
-  const show = (i: number) => {
-    const n = Math.max(0, Math.min(CHAPTERS.length - 1, i));
-    if (n === at) return;
-    buzz(); setAt(n);
-    const el = card.current;
-    if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  };
-  const swipe = useSwipe((d) => show(at + d));
-  const body = [<HiCard key="hi" />, <ExperienceCard key="ex" />, <LeadershipCard key="le" />, <AwardsCard key="aw" />][at];
-  return (
-    <section id="about" className="p-about" aria-label="About Bethany Finesse">
-      <div className="p-story" ref={card} {...swipe}>
-        <div className="p-story__bar" role="tablist" aria-label="About chapters">
-          {CHAPTERS.map((c, i) => (
-            <button key={c} role="tab" aria-selected={at === i} aria-controls="p-story-panel" onClick={() => show(i)}>
-              {at === i ? `( ${c} )` : c}
-            </button>
-          ))}
-        </div>
-        <div id="p-story-panel" role="tabpanel" className="p-story__body" key={at}>{body}</div>
-        <div className="p-story__nav">
-          {at > 0 ? <button type="button" onClick={() => show(at - 1)}><Br>← {CHAPTERS[at - 1].toLowerCase()}</Br></button> : <span />}
-          <span className="p-mono">( {at + 1} / {CHAPTERS.length} )</span>
-          {at < CHAPTERS.length - 1
-            ? <button type="button" onClick={() => show(at + 1)}><Br>{CHAPTERS[at + 1].toLowerCase()} →</Br></button>
-            : <span />}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── 3 · what i do ───────── */
-function Services() {
+function Laptop({ shot = "redesign" }: { shot?: "redesign" | "aimend" }) {
   const [before, setBefore] = useState(false);
-  const hold = {
+  const hold = shot === "redesign" ? {
     onPointerDown: (e: PointerEvent) => { if (e.pointerType !== "mouse" || e.button === 0) { buzz(); setBefore(true); } },
     onPointerUp: () => setBefore(false), onPointerCancel: () => setBefore(false), onPointerLeave: () => setBefore(false),
     onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
-  };
+  } : {};
   return (
-    <section id="what-i-do" className="p-sec" aria-labelledby="p-wid">
-      <p className="p-paren">( services )</p>
-      <h2 id="p-wid" className="p-hd">what i <b>do.</b></h2>
-
-      <article className="p-svc">
-        <div className="p-entry"><h3>website <b>redesigns.</b></h3><span>( 01 )</span></div>
-        <p className="p-body">Your website should be <b>easy to use</b> and look like your brand. I redesign it — and I can build it, too.</p>
-        <div className="p-lap" {...hold} role="img" aria-label={before ? "My old portfolio homepage" : "My redesigned portfolio homepage"}>
-          <img className="p-lap__shell" src={ph(`${R}/silver-service-laptop.webp`)} alt="" draggable={false} />
-          <div className="p-lap__scr">
-            <img src={ph(`${R}/portfolio-new.webp`)} alt="" draggable={false} />
-            <img className={`p-lap__old${before ? " is-on" : ""}`} src={ph(`${R}/portfolio-old.webp`)} alt="" draggable={false} />
-          </div>
-        </div>
-        <p className="p-mono p-cap">
-          ( hold the screen to see the <button type="button" className={before ? "is-on" : undefined} onClick={() => setBefore(!before)}>{before ? "after" : "before"}</button> )
-        </p>
-        <div className="p-links">
-          <Link to="/?topic=a%20website%20redesign#lets-talk" onClick={() => sessionStorage.setItem("topic", "a website redesign")}><Br>start a redesign →</Br></Link>
-          <Link to="/work/portfolio-redesign"><Br>see my redesign →</Br></Link>
-        </div>
-      </article>
-
-      <article className="p-svc">
-        <div className="p-entry"><h3>anything you can <b>picture.</b></h3><span>( 02 )</span></div>
-        <p className="p-body">Apps, flyers, social posts, and event graphics. If it isn’t a website redesign, <b>ask anyway</b> — I probably can.</p>
-        <div className="p-links">
-          <Link to="/?topic=a%20request#lets-talk" onClick={() => sessionStorage.setItem("topic", "a request")}><Br>send a request →</Br></Link>
-        </div>
-      </article>
-    </section>
+    <div className={`d-lap${shot === "aimend" ? " d-lap--am" : ""}`} {...hold}>
+      <img loading="lazy" className="d-sh" src={ph(`${R}/silver-service-laptop.webp`)} alt="" draggable={false} />
+      <span className="d-lap__scr">
+        {shot === "aimend"
+          ? <img loading="lazy" src={ph("/images/projects/aimend-clean-dashboard.webp")} alt="AiMEND savings dashboard" />
+          : <><img loading="lazy" src={ph(`${R}/portfolio-new.webp`)} alt={before ? "" : "My redesigned portfolio"} draggable={false} />
+             <img loading="lazy" className={`d-lap__old${before ? " is-on" : ""}`} src={ph(`${R}/portfolio-old.webp`)} alt={before ? "My old portfolio" : ""} draggable={false} /></>}
+      </span>
+      {shot === "redesign" && <span className="d-objcap d-mono">{before ? "( before )" : "( hold the screen: before )"}</span>}
+    </div>
   );
 }
+function Phones({ slug }: { slug: "bridgemind" | "doable" }) {
+  const s = slug === "doable" ? ["discovery", "welcome", "garden"] : ["community", "welcome", "matches"];
+  return <div className="d-trio">{s.map((x) => <img loading="lazy" key={x} src={ph(`${R}/silver-${slug}-${x}.webp`)} alt="" />)}</div>;
+}
 
-/* ───────── 4 · featured work: one project at a time ───────── */
+/* ───────── the stops ───────── */
+type Stop = { id?: string; chap: number; label: string; obj: ReactNode; copy: ReactNode; paper?: boolean };
+const TABS = ["about", "what i do", "work", "talk"];
 const TAG: Record<string, string> = { bridgemind: "( app )", doable: "( app )", aimend: "( prototype )" };
 const BOLD: Record<string, string> = { bridgemind: "international students", doable: "fit the time you have", aimend: "Water-use estimates" };
 function Tagline({ slug, text }: { slug: string; text: string }) {
   const b = BOLD[slug], i = b ? text.indexOf(b) : -1;
   return i < 0 ? <>{text}</> : <>{text.slice(0, i)}<b>{b}</b>{text.slice(i + b.length)}</>;
 }
-function Work() {
-  const projects = ["bridgemind", "doable", "aimend"].map((s) => WORK.find((p) => p.slug === s)!).filter(Boolean);
-  const track = useRef<HTMLDivElement>(null);
-  const [at, setAt] = useState(0);
-  const onScroll = () => {
-    const t = track.current, c = t?.firstElementChild as HTMLElement | null;
-    if (t && c) setAt(Math.max(0, Math.min(projects.length - 1, Math.round(t.scrollLeft / (c.offsetWidth + 16)))));
-  };
-  const go = (i: number) => {
-    const t = track.current, c = t?.children[i] as HTMLElement | undefined;
-    if (t && c) { buzz(); t.scrollTo({ left: c.offsetLeft - t.offsetLeft, behavior: "smooth" }); }
-  };
+
+function Talk() {
+  const [copied, setCopied] = useState(false);
+  const [topic, setTopic] = useState("");
+  useEffect(() => {
+    const pick = () => { const t = sessionStorage.getItem("topic"); if (t) { setTopic(t); sessionStorage.removeItem("topic"); } };
+    pick(); const id = setInterval(pick, 600); return () => clearInterval(id);
+  }, []);
+  const copy = async () => { buzz(); try { await navigator.clipboard.writeText(CONTACT.email); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* shown below anyway */ } };
   return (
-    <section id="work" className="p-sec" aria-labelledby="p-work">
-      <p className="p-paren">( three projects )</p>
-      <h2 id="p-work" className="p-hd">featured <b>work.</b></h2>
-      <div className="p-car" ref={track} onScroll={onScroll} aria-label="Featured projects">
-        {projects.map((p, i) => (
-          <Link key={p.slug} to={`/work/${p.slug}`} className="p-proj" aria-label={`${p.name} case study, ${i + 1} of ${projects.length}`}>
-            <span className="p-proj__art">
-              <span className="p-num p-mono">({i + 1})</span>
-              {p.slug === "aimend"
-                ? <span className="p-proj__lap"><img src={ph(`${R}/silver-service-laptop.webp`)} alt="" loading="lazy" /><span className="p-lap__scr"><img src={ph("/images/projects/aimend-clean-dashboard.webp")} alt="" loading="lazy" /></span></span>
-                : (p.slug === "doable" ? ["discovery", "welcome", "garden"] : ["community", "welcome", "matches"]).map((s) => <img key={s} src={ph(`${R}/silver-${p.slug}-${s}.webp`)} alt="" loading="lazy" />)}
-            </span>
-            <span className="p-entry"><span className="p-proj__name">{p.name}</span><span>{TAG[p.slug]}</span></span>
-            <span className="p-meta">{p.kind}</span>
-            <span className="p-body"><Tagline slug={p.slug} text={p.tagline} /></span>
-            <span className="p-proj__go"><Br>view case study →</Br></span>
-          </Link>
-        ))}
+    <>
+      <h2 className="d-t">let’s <b>talk.</b></h2>
+      <a className="d-send" href={gmail(topic)} target="_blank" rel="noreferrer" onClick={buzz}><Br>email me →</Br></a>
+      <p className="d-mono d-note">{topic ? <>( about: {topic} · </> : "( "}opens gmail · i reply within {CONTACT.replyTime} )</p>
+      <div className="d-find">
+        <button type="button" onClick={copy}><span aria-live="polite">{copied ? "copied ✓" : "copy my email"}</span><span className="d-mono">{CONTACT.email}</span></button>
+        <a href={CONTACT.linkedin} target="_blank" rel="noreferrer"><span>linkedin</span><span aria-hidden="true">↗︎</span></a>
+        <a href={CONTACT.resume} download="Bethany_Finesse_Resume.pdf"><span>résumé.pdf</span><span aria-hidden="true">↓</span></a>
       </div>
-      <div className="p-gallery p-gallery--work">
-        <button type="button" onClick={() => go(at - 1)} disabled={at === 0} aria-label="Previous project"><Br>←</Br></button>
-        <span className="p-mono" aria-live="polite">( {at + 1} / {projects.length} · swipe )</span>
-        <button type="button" onClick={() => go(at + 1)} disabled={at === projects.length - 1} aria-label="Next project"><Br>→</Br></button>
-      </div>
-    </section>
+      <div className="d-sign" role="img" aria-label="bethany finesse."><img src={ph(`${R}/sign-bethany-v9.webp`)} alt="" loading="lazy" /><img src={ph(`${R}/sign-finesse-v9.webp`)} alt="" loading="lazy" /></div>
+    </>
   );
 }
 
-/* ───────── 5 · let's talk ───────── */
-function Talk() {
-  const [topic, setTopic] = useState("");
-  const [copied, setCopied] = useState(false);
-  const [ring, setRing] = useState(0);
-  useEffect(() => {
-    const pick = () => { const t = sessionStorage.getItem("topic"); if (t) { setTopic(t); sessionStorage.removeItem("topic"); } };
-    pick(); const id = setInterval(pick, 600); addEventListener("popstate", pick);
-    return () => { clearInterval(id); removeEventListener("popstate", pick); };
-  }, []);
-  const copy = async () => {
-    buzz();
-    try { await navigator.clipboard.writeText(CONTACT.email); setCopied(true); setTimeout(() => setCopied(false), 1800); } catch { /* address stays visible */ }
-  };
-  return (
-    <section id="lets-talk" className="p-sec p-talk" aria-labelledby="p-talk">
-      <img className={`p-handset${ring ? " is-ring" : ""}`} key={ring} src={ph(`${R}/matte-handset-m.webp`)} alt="" loading="lazy" />
-      <p className="p-paren">( say hi )</p>
-      <h2 id="p-talk" className="p-hd">let’s <b>talk.</b></h2>
-      <a className="p-send" href={gmail(topic)} target="_blank" rel="noreferrer" onClick={() => { buzz(); setRing((n) => n + 1); }}><Br>email me →</Br></a>
-      {topic && <p className="p-mono p-topic">( about: {topic} · <button type="button" onClick={() => setTopic("")}>change</button> )</p>}
-      <p className="p-mono p-note">( opens gmail · i reply within {CONTACT.replyTime} )</p>
-      <p className="p-kick">or find me</p>
-      <div className="p-links p-links--find">
-        <button type="button" onClick={copy}><Br><span aria-live="polite">{copied ? "copied ✓" : "copy my email"}</span></Br></button>
-        <a href={CONTACT.linkedin} target="_blank" rel="noreferrer"><Br>linkedin ↗︎</Br></a>
-        <a href={CONTACT.resume} download="Bethany_Finesse_Resume.pdf"><Br>résumé.pdf ↓</Br></a>
+function useStops(): Stop[] {
+  const exp = assets.data[0].groups as Group[];
+  const lead = assets.data[1].groups as Group[];
+  const awards = assets.data[2].groups[0][1] as Role[];
+  const work = ["bridgemind", "doable", "aimend"].map((s) => WORK.find((p) => p.slug === s)!).filter(Boolean);
+  return [
+    { id: "about", chap: 0, label: "hi", paper: true, obj: <Camera />, copy: <>
+      <p className="d-k2">( hi, i’m bethany )</p>
+      <h2 className="d-t">designer, developer &amp; <b>creative.</b></h2>
+      <p className="d-p">I study <b>computer engineering at the University of North Texas</b> and have been designing since 8th grade. I’m <b>creative and technical</b>. I design websites, flyers, logos — just about anything you can picture. And because I code, I can build the websites and apps I design, too.</p>
+      <p className="d-now">currently · software engineering co-op @ givelify · pr chair @ nsbe · president @ <span className="d-keep">herScript</span></p>
+      <div className="d-links"><a href={CONTACT.linkedin} target="_blank" rel="noreferrer"><Br>linkedin ↗︎</Br></a><a href={gmail("")} target="_blank" rel="noreferrer"><Br>email ↗︎</Br></a></div>
+    </> },
+    { chap: 0, label: "experience", paper: true, obj: <Badge />, copy: <>
+      <h2 className="d-t">Engineering meets <b>design.</b></h2>
+      <Rows rows={[...roleRows(exp), { title: "education", sub: "UNT · Collin College", meta: "degrees", desc: "University of North Texas · B.S. computer engineering. Collin College · A.S. computer science." }]} />
+      <p className="d-mono d-hint">( tap the badge to flip it )</p>
+    </> },
+    { chap: 0, label: "leadership", paper: true, obj: <Player />, copy: <>
+      <h2 className="d-t">Creating <b>community.</b></h2>
+      <Rows rows={roleRows(lead).map((r) => ({ ...r, sub: r.sub }))} />
+    </> },
+    { chap: 0, label: "awards", paper: true, obj: <CamcorderScreen />, copy: <>
+      <h2 className="d-t">Making things <b>happen.</b></h2>
+      <Rows rows={awards.map((a) => ({ title: String(a[0]), meta: String(a[1]), desc: String(a[2]) }))} />
+    </> },
+    { id: "what-i-do", chap: 1, label: "what i do · 01", obj: <Laptop />, copy: <>
+      <h2 className="d-t">website <b>redesigns.</b></h2>
+      <p className="d-p">Your website should be <b>easy to use</b> and look like your brand. I redesign it — and I can build it, too.</p>
+      <div className="d-links">
+        <Link to="/?topic=a%20website%20redesign#lets-talk" onClick={() => sessionStorage.setItem("topic", "a website redesign")}><Br>start a redesign →</Br></Link>
+        <Link to="/work/portfolio-redesign"><Br>see my redesign →</Br></Link>
       </div>
-      <div className="p-foot p-mono"><span>© {new Date().getFullYear()}</span><Link to="/#top">[ back to top ↑ ]</Link></div>
-      <div className="p-sign" role="img" aria-label="bethany finesse.">
-        <img src={ph(`${R}/sign-bethany-v9.webp`)} alt="" loading="lazy" />
-        <img src={ph(`${R}/sign-finesse-v9.webp`)} alt="" loading="lazy" />
-      </div>
-    </section>
-  );
+    </> },
+    { chap: 1, label: "what i do · 02", obj: <div className="d-fan"><img loading="lazy" src={ph(`${R}/silver-doable-garden.webp`)} alt="" /><img loading="lazy" src={ph(`${R}/silver-bridgemind-matches.webp`)} alt="" /></div>, copy: <>
+      <h2 className="d-t">anything you can <b>picture.</b></h2>
+      <p className="d-p">Apps, flyers, social posts, and event graphics. If it isn’t a website redesign, <b>ask anyway</b> — I probably can.</p>
+      <div className="d-links"><Link to="/?topic=a%20request#lets-talk" onClick={() => sessionStorage.setItem("topic", "a request")}><Br>send a request →</Br></Link></div>
+    </> },
+    ...work.map((p, i): Stop => ({
+      id: i === 0 ? "work" : undefined, chap: 2, label: `featured work · ${i + 1}`,
+      obj: <Link to={`/work/${p.slug}`} className="d-objlink" aria-label={`${p.name} case study`}>{p.slug === "aimend" ? <Laptop shot="aimend" /> : <Phones slug={p.slug as "bridgemind" | "doable"} />}</Link>,
+      copy: <>
+        <div className="d-entry"><h2 className="d-t">{p.name}</h2><span>{TAG[p.slug]}</span></div>
+        <p className="d-meta">{p.kind}</p>
+        <p className="d-p"><Tagline slug={p.slug} text={p.tagline} /></p>
+        <div className="d-links"><Link to={`/work/${p.slug}`}><Br>view case study →</Br></Link></div>
+      </>,
+    })),
+    { id: "lets-talk", chap: 3, label: "say hi", obj: <img loading="lazy" className="d-hand" src={ph(`${R}/matte-handset-m.webp`)} alt="" />, copy: <Talk /> },
+  ];
 }
 
 export function PhoneHome() {
+  const stops = useStops();
+  const desk = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState(0);
+  const go = (i: number) => {
+    const d = desk.current; if (!d) return;
+    const n = Math.max(0, Math.min(stops.length - 1, i));
+    d.scrollTo({ left: n * d.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  const onScroll = () => { const d = desk.current; if (d) setAt(Math.round(d.scrollLeft / d.clientWidth)); };
+  const chapAt = stops[at]?.chap ?? 0;
+  const firstOf = (c: number) => stops.findIndex((s) => s.chap === c);
+
+  // the page snaps between the cover and the desk
+  useEffect(() => { document.documentElement.classList.add("d-snap"); return () => document.documentElement.classList.remove("d-snap"); }, []);
+
   return (
-    <div className="p-home">
-      <Cover />
-      <About />
-      <Services />
-      <Work />
-      <Talk />
+    <div className="d-home">
+      <section id="top" className="d-cover" aria-label="intro">
+        <h1>
+          <span className="d-sr">( the portfolio of ) bethany finesse.</span>
+          <img className="d-cover__lead" src={ph(`${INK}/cover-lead-v9.webp`)} alt="" width={912} height={126} />
+          <img className="d-cover__first" src={ph(`${INK}/cover-bethany-v9.webp`)} alt="" width={2777} height={773} fetchPriority="high" />
+          <img className="d-cover__last" src={ph(`${INK}/cover-finesse-v9.webp`)} alt="" width={2642} height={656} fetchPriority="high" />
+        </h1>
+        <img className="d-cover__sig" src={ph(`${INK}/cover-sig-v9.webp`)} alt="( not your average one, of course. )" width={764} height={134} />
+        <button type="button" className="d-cover__go d-mono" onClick={() => document.getElementById("d-desk")?.scrollIntoView({ behavior: "smooth" })}>( scroll ↓ )</button>
+      </section>
+
+      <section id="d-desk" className="d-deskwrap" aria-label="Bethany's desk">
+        <div className="d-desk" ref={desk} onScroll={onScroll}>
+          {stops.map((s, i) => (
+            <article key={i} id={s.id} className={`d-stop${s.paper ? " is-paper" : ""}`} aria-label={`${s.label}, ${i + 1} of ${stops.length}`}>
+              <header className="d-chip">
+                <span className="d-tag">( {s.label} )</span>
+                <span className="d-step">
+                  <button type="button" onClick={() => go(i - 1)} disabled={i === 0} aria-label="Previous">←</button>
+                  <span className="d-mono">{i + 1} / {stops.length}</span>
+                  <button type="button" onClick={() => go(i + 1)} disabled={i === stops.length - 1} aria-label="Next">→</button>
+                </span>
+              </header>
+              <div className="d-obj">{s.obj}</div>
+              <div className="d-copy">{s.copy}</div>
+            </article>
+          ))}
+        </div>
+        <nav className="d-tabs" aria-label="Chapters">
+          {TABS.map((t, c) => (
+            <button key={t} type="button" aria-current={chapAt === c ? "true" : undefined} className={chapAt === c ? "is-on" : undefined} onClick={() => { buzz(); go(firstOf(c)); }}>
+              {chapAt === c ? <>( {t} )</> : t}
+            </button>
+          ))}
+        </nav>
+      </section>
     </div>
   );
 }

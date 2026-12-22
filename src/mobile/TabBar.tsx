@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useRoute } from "../router";
 import { useActiveSection } from "../hooks/useReveal";
+import { PHONE } from "../phone";
 
 const TABS = [
   { id: "about", label: "about" },
-  { id: "what-i-do", label: "services" },
+  { id: "what-i-do", label: "what i do" },
   { id: "work", label: "work" },
   { id: "lets-talk", label: "talk" },
 ];
@@ -15,7 +16,7 @@ export function TabBar() {
   const home = path === "/";
   const active = useActiveSection(TABS.map((t) => t.id), home);
   const current = home ? active : path.startsWith("/work/") ? "work" : "";
-  const idx = TABS.findIndex((t) => t.id === current);
+  void TABS.findIndex((t) => t.id === current);
   // hide while scrolling down (more room to read), show on any scroll up, near the top, or at the very end
   const [away, setAway] = useState(false);
   useEffect(() => {
@@ -32,12 +33,12 @@ export function TabBar() {
     addEventListener("scroll", on, { passive: true });
     return () => { removeEventListener("scroll", on); cancelAnimationFrame(raf); };
   }, []);
+  if (home && PHONE) return null; // the phone homepage has its own chapter tabs on the desk
   return (
     <nav className={`m-tabs${away ? " is-away" : ""}`} aria-label="Sections" onFocus={() => setAway(false)}>
-      <span className="m-tabs__pill" aria-hidden="true" style={{ opacity: idx < 0 ? 0 : 1, transform: `translateX(calc(${Math.max(0, idx)} * (100% + 4px)))` }} />
       {TABS.map((t) => (
         <Link key={t.id} to={`/#${t.id}`} className={current === t.id ? "is-on" : undefined} aria-current={current === t.id ? "true" : undefined}>
-          {t.label}
+          {current === t.id ? `( ${t.label} )` : t.label}
         </Link>
       ))}
     </nav>

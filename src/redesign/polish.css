@@ -1,0 +1,38 @@
+/* Final polish: preserve geometry, animate individual translate/rotate properties. */
+#root .page > .nav {position:fixed; z-index:1000; visibility:visible; opacity:1;}
+#root .page:not(.rd-home) > .nav {background:#282128f2;color:#fff;}
+#root .page:not(.rd-home) > .nav :is(.nav__logo,.nav__link,.nav__cta,.nav__menuword){color:#fff;}
+#root .rd-home .an-header button:hover,#root .rd-home .an-org:hover,#root .rd-home .an-awards button:hover {text-decoration:underline;text-underline-offset:5px;}
+#root .rd-home .an-org[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px;}
+#root .rd-home .an-interaction-hint{font:12px/1.5 'Space Mono',monospace;margin-bottom:14px;}
+.an-chapter-controls{display:flex;align-items:center;gap:12px;font:12px 'Space Mono',monospace;}
+.an-chapter-controls button{min-width:44px;min-height:44px;}
+#root .rd-home .an-about :focus-visible{outline-color:#8a3a5f;}
+#root .rd-home .an-gallery{z-index:30;}
+#root .rd-home .rd-phone.rd-dev{z-index:10;}
+#root .rd-home .rd-link{text-decoration:underline;text-underline-offset:4px;}
+#root .rd-home .rd-proj .rd-dev{transition:translate .35s ease;}
+#root .rd-home .rd-proj:hover .rd-dev{translate:0 -5px;}
+#root .rd-home .rd-send:active{scale:.98;}
+#root .rd-home :is(.rd-form input,.rd-form textarea){transition:background-color .2s,outline-color .2s;}
+.polish-motion-toggle{position:fixed;bottom:12px;right:12px;z-index:1001;background:#702b4c;color:white;border:1px solid #ffffff80;border-radius:4px;padding:8px 12px;font:11px 'Space Mono',monospace;cursor:pointer;}
+@keyframes polish-rise{from{opacity:.25;translate:0 16px}to{opacity:1;translate:0 0}}
+@keyframes polish-float{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes polish-wall{0%,100%{background-position:0 0,center top,0 0}50%{background-position:0 0,calc(50% + 18px) 12px,0 0}}
+@keyframes polish-swing{from{opacity:.5;rotate:-2deg;translate:0 10px}to{opacity:1;rotate:0deg;translate:0 0}}
+@keyframes polish-photo{from{opacity:.45;scale:.985}to{opacity:1;scale:1}}
+@media(prefers-reduced-motion:no-preference){
+ #root .rd-home:not(.polish-paused):not(.polish-offscreen){animation:polish-wall 24s ease-in-out infinite;}
+ #root .rd-home .cover__first{animation:polish-float 9s ease-in-out infinite;}
+ #root .rd-home .cover__last{animation:polish-float 11s ease-in-out infinite -3s;}
+ #root .rd-home .cover__lead,#root .rd-home .cover__sig{animation:polish-rise .65s both;}
+ #root .rd-home .polish-arrived{animation:polish-rise .65s cubic-bezier(.2,.75,.25,1) both;}
+ #root .rd-home .an-stage .an-copy{animation:polish-rise .42s both;}
+ #root .rd-home .an-stage .an-object{animation:polish-swing .75s both;transform-origin:50% 0;}
+ #root .rd-home .an-aperture img{animation:polish-photo .3s both;}
+ #root .rd-home details[open]>p,#root .rd-home .an-awards p{animation:polish-rise .25s both;}
+ #root .rd-home .rd-talk:has(.rd-form:focus-within) .rd-phone{animation:polish-swing .6s both;}
+ #root .rd-home.polish-offscreen :is(.cover__first,.cover__last){animation-play-state:paused;}
+}
+#root .rd-home.polish-paused *,#root .rd-home.polish-paused{animation:none!important;transition:none!important;}
+@media(prefers-reduced-motion:reduce){#root .rd-home *,#root .rd-home{animation:none!important;transition:none!important;scroll-behavior:auto!important;}.polish-motion-toggle{display:none;}}

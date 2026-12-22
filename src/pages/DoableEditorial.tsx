@@ -80,7 +80,7 @@ export function DoableEditorial(){
     <Link to="/#work" className="doable-back">← featured work</Link>
     <p className="doable-kicker">Product design · 2026 Givelify Intern Hackathon</p>
     <h1 id="doable-title">doable.</h1><p className="doable-tagline">Small time. <em>Big impact.</em></p>
-    <p className="doable-body">Volunteering, as easy as giving. A volunteer discovery experience designed for the Givelify ecosystem.</p>
+    <p className="doable-body">Volunteering, as easy as giving. An app that helps you find volunteer shifts that fit your life.</p>
     <p className="doable-award">First place · Team lead · React &amp; Expo</p>
     <div className="doable-actions"><a href="#doable-tour" className="doable-pill">Explore the design <span aria-hidden="true">↓</span></a></div>
    </div>
@@ -92,7 +92,7 @@ export function DoableEditorial(){
   </div></header>
   <section className="doable-chapter doable-story" aria-labelledby="doable-story-title"><div className="doable-inner">
    <div className="doable-split" data-doable-reveal>
-    <div><p className="doable-kicker">02 / Where it started</p><h2 id="doable-story-title">Three days.<em>A little more good.</em></h2><p className="doable-body">At the 2026 Givelify Intern Hackathon, I led our team from research to a working solution built with React and Expo in three days. We wanted to rethink how people discover and commit to volunteering.</p></div>
+    <div><p className="doable-kicker">02 / Where it started</p><h2 id="doable-story-title">Three days.<em>To make volunteering easier.</em></h2><p className="doable-body">At the 2026 Givelify Intern Hackathon, I led our team from research to a working solution built with React and Expo in three days. We wanted to rethink how people discover and commit to volunteering.</p></div>
     <figure className="doable-story-art doable-story-photo"><img src={base+'reflection-givelify.webp'} alt="Bethany wearing her More good together Givelify shirt" width={1440} height={960} loading="lazy" decoding="async"/></figure>
    </div>
    <div className="doable-prompt" data-doable-reveal>
@@ -102,7 +102,7 @@ export function DoableEditorial(){
   </div></section>
   <section className="doable-chapter doable-opportunity" aria-labelledby="doable-opportunity-title"><div className="doable-inner doable-split" data-doable-reveal>
    <div><p className="doable-kicker">04 / The opportunity</p><h2 id="doable-opportunity-title">Finding a way to help <em>shouldn’t be hard.</em></h2>
-    <p className="doable-body">The provided Voice of the Customer statements and problem-area observations pointed to four recurring barriers.</p>
+    <p className="doable-body">Givelify’s customer feedback pointed to four things that keep people from volunteering.</p>
     <p className="doable-body">People want to give more than money, but fragmented discovery, mismatched opportunities and complicated sign-ups can get in the way.</p>
    </div>
    <div className="doable-opportunity-visual"><img src={base+'approved-discovery.webp'} alt="Doable volunteering discovery screen" width={1009} height={2048} loading="lazy" decoding="async"/></div>
@@ -117,7 +117,7 @@ export function DoableEditorial(){
    <div className="doable-process" data-doable-motion><p className="doable-kicker">05 / From insight to intention</p><h2>A little time. <em>A lot of good.</em></h2><p className="doable-body">Our solution was Doable: an app that starts with a person’s availability, skills and interests, then helps them discover a suitable opportunity, volunteer alone or with others, and see their contribution. Instead of asking people to organize their lives around volunteering, we designed volunteering around their lives.</p></div>
   </div></section>
   <section className="doable-chapter doable-personas" aria-labelledby="doable-personas-title"><div className="doable-inner">
-   <div className="doable-persona-intro" data-doable-reveal><p className="doable-kicker">06 / Two ways to give</p><h2 id="doable-personas-title">Meet <em>Dooey &amp; Belle.</em></h2><p className="doable-body">Dooey and Belle bring two volunteering motivations to life: the freedom to give independently and the joy of giving together. These illustrative archetypes shaped the Solo and Crew paths.</p></div>
+   <div className="doable-persona-intro" data-doable-reveal><p className="doable-kicker">06 / Two ways to give</p><h2 id="doable-personas-title">Meet <em>Dooey &amp; Belle.</em></h2><p className="doable-body">Dooey and Belle bring two volunteering motivations to life: the freedom to give independently and the joy of giving together. They’re the two ways to use Doable: Solo and Crew.</p></div>
    <div className="doable-persona-spread" data-doable-reveal>
     <div className="doable-persona solo"><p className="doable-kicker">Meet Dooey.</p><h3>A little <strong>Solo.</strong></h3><p>For the independent giver who wants to help on their own terms.</p><p className="doable-persona-choice">Flexible shifts · Personal interests</p><img className="doable-persona-character" src={base+'dooey.png'} alt="Dooey" loading="lazy"/></div>
     <div className="doable-persona crew"><p className="doable-kicker">Meet Belle.</p><h3>Better as a <strong>Crew.</strong></h3><p>For the social giver who finds motivation in shared experiences.</p><p className="doable-persona-choice">Shared plans · Crew voting</p><img className="doable-persona-character" src={base+'belle.png'} alt="Belle" loading="lazy"/></div>
@@ -127,7 +127,7 @@ export function DoableEditorial(){
   <section id="doable-tour" className={`doable-chapter doable-tour tour-theme-${selected}`} aria-labelledby="doable-tour-title"><div className="doable-inner">
    <div className="doable-section-intro" data-doable-reveal>
     <div><p className="doable-kicker">07 / Product decisions</p><h2 id="doable-tour-title">Designed around <em>real life.</em></h2></div>
-    <p className="doable-body">Each product decision addresses a barrier to volunteering: finding time, recognizing useful skills, discovering relevant opportunities, or coordinating with others. The impact view reinforces the value of giving.</p>
+    <p className="doable-body">Each product decision addresses a barrier to volunteering: finding time, recognizing useful skills, discovering relevant opportunities, or coordinating with others. My Impact shows how your hours add up.</p>
    </div>
    <nav className="doable-tour-index" data-doable-motion aria-label="Product decisions">{features.map((f,i)=><button key={f.id} aria-pressed={selected===i} onClick={()=>jump(i)}>{String(i+1).padStart(2,'0')} / {f.short}</button>)}</nav>
    <div className="doable-tour-grid">
@@ -163,7 +163,7 @@ export function DoableEditorial(){
     </figcaption>
    </figure>
    <div className="doable-project-links" data-doable-motion>
-    <h3>Explore Doable.</h3><p className="doable-body">Doable won first place at the hackathon. Our solution demonstrates how volunteering can fit into everyday life; its effect on real-world volunteer participation has not yet been measured.</p>
+    <h3>Explore Doable.</h3><p className="doable-body">Doable won first place at the hackathon. It shows how volunteering can fit into everyday life. We haven’t measured whether it changes how often people volunteer.</p>
     <div className="doable-project-link-list">
      
      

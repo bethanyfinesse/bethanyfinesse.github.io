@@ -14,7 +14,13 @@ export function Router({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const onPop = () => setPath(window.location.pathname);
     window.addEventListener("popstate", onPop);
-    if (window.location.hash) setTimeout(() => scrollToHash(window.location.hash), 300);
+    // a refresh always starts at the top (the cover); a shared link like /#lets-talk still jumps to its section
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const nav = performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined;
+    if (nav?.type === "reload") {
+      if (window.location.hash) history.replaceState(null, "", window.location.pathname);
+      window.scrollTo({ top: 0 });
+    } else if (window.location.hash) setTimeout(() => scrollToHash(window.location.hash), 300);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
   const go = (to: string) => {

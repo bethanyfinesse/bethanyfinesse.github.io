@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { Motion } from "../redesign/Motion";
 import { BUDGET_BUDDY, CAFE_LUNA, CONTACT, WORK, type WorkProject } from "../content";
 import { Img, Sticker, useInk } from "../components/ui";
 import { ProjectMockup } from "../components/ProjectMockup";
@@ -20,6 +21,7 @@ export function Home() {
   useReveal();
   return (
     <>
+      <Motion />
       <Landing />
       <About />
       <WhatIDo />

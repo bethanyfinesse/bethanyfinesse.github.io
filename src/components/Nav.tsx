@@ -33,7 +33,7 @@ export function Nav() {
 
   return (
     <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
-      <Link to="/#top" className="nav__logo" aria-label="Bethany Finesse — home">BF</Link>
+      <Link to="/#top" className="nav__logo" aria-label="Bethany Finesse — home"><span className="nav__bf">BF</span><span className="nav__word">bethany finesse.</span></Link>
 
       <div className="nav__links" ref={wrap}>
         {NAV.map((n) => (
@@ -50,7 +50,7 @@ export function Nav() {
       <Link to="/#lets-talk" className={`btn btn--primary nav__cta ${current === "lets-talk" ? "is-on" : ""}`}>let's talk <span className="arr" aria-hidden>→</span></Link>
 
       <button className="nav__burger" aria-label={open ? "close menu" : "open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>
-        <span /><span />
+        <span /><span /><em className="nav__menuword">[ menu ]</em>
       </button>
       <div className={`nav__sheet ${open ? "is-open" : ""}`} onClick={() => setOpen(false)}>
         {NAV.map((n, i) => (

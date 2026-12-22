@@ -71,3 +71,13 @@
 @media(max-width:850px){.am-case .am-ecosystem-overview dl{grid-template-columns:1fr;gap:18px}.am-case .am-ecosystem-overview dd{max-width:55ch}.am-case .am-guided-step:not(.is-current) h3{color:var(--am-paper)}}
 @media(max-width:600px){.am-case .am-trio-stage{padding-bottom:0}.am-case .am-trio-center{width:76%}.am-case .am-trio-side{width:46%;top:19%}.am-case .am-trio-stage figcaption{font-size:9px}.am-case .am-trio-left figcaption,.am-case .am-trio-right figcaption{max-width:65px}.am-case .am-trio-right figcaption{margin-left:auto}.am-case .am-trio-center figcaption{margin-top:7px}}
 @media(prefers-reduced-motion:reduce){.am-case .am-motion-ready:not(.am-arrived),.am-case .am-motion-ready:not(.am-arrived) .am-word,.am-case .am-impact-number.am-motion-ready:not(.am-arrived) strong{opacity:1;transform:none}.am-case .am-quiet-prompt::after{transform:none}.am-case .am-trio-stage{transform:none}}
+
+/* every text block arrives as it scrolls in (browsers without scroll timelines simply show it) */
+@keyframes am-arrive { from { opacity: 0; translate: 0 26px; } to { opacity: 1; translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .am-case :is(.am-label, .am-lede, .am-guided-step, .am-section h3, .am-section p, .am-trio-side, .am-trio-center figcaption) {
+      animation: am-arrive linear both; animation-timeline: view(); animation-range: entry 0% entry 45%;
+    }
+  }
+}

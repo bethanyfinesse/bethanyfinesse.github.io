@@ -1,0 +1,291 @@
+/* ==========================================================================
+   Final polish: the header on every page, lighter grain, About affordances,
+   and the homepage motion. Motion only runs when JS adds html.rd-motion
+   (never for "reduce motion" visitors); loops pause off screen or via
+   the "[ pause motion ]" control in the footer row.
+   ========================================================================== */
+
+/* ---------- the header, on every page, in each page's own colors ---------- */
+#root .page { --nav-fg: #282128; --nav-bg: rgba(251, 247, 242, .86); }
+#root .page.rd-home { --nav-fg: #fff; --nav-bg: rgba(110, 40, 72, .92); }
+#root .page[data-route="/work/doable"] { --nav-fg: #1f1a17; --nav-bg: rgba(255, 150, 61, .9); }
+#root .page[data-route="/work/bridgemind"] { --nav-fg: #282128; --nav-bg: rgba(229, 222, 213, .9); }
+#root .page[data-route="/work/aimend"] { --nav-fg: #0e1b1b; --nav-bg: rgba(248, 250, 249, .9); }
+#root .page:is([data-route="/work/cafe-luna"]) { --nav-fg: #f4efe6; --nav-bg: rgba(66, 69, 42, .92); }
+
+#root .page .nav { color: var(--nav-fg); background: var(--nav-bg); box-shadow: none; border: 0; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+#root .page.rd-home .nav:not(.is-scrolled) { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#root .page .nav__logo { color: var(--nav-fg); text-decoration: none; }
+#root .page .nav__bf { display: none; }
+#root .page .nav__word { display: inline; font: 600 18px/1 "Instrument Sans", sans-serif; letter-spacing: -.02em; color: var(--nav-fg); }
+#root .page .nav__links { background: none; border: 0; box-shadow: none; padding: 0; gap: 34px; }
+#root .page .nav__link { color: var(--nav-fg); opacity: 1; font: 500 17px/1 "Instrument Sans", sans-serif; letter-spacing: -.01em; text-decoration: none; text-transform: none; }
+#root .page .nav__link.is-on { color: var(--nav-fg); font-weight: 500; background: none; }
+#root .page .nav__link.is-on::before { content: "( "; }
+#root .page .nav__link.is-on::after { content: " )"; }
+#root .page .nav__sel { display: none; }
+#root .page .nav__cta { background: none; box-shadow: none; border: 0; color: var(--nav-fg); padding: 0; height: auto; outline: 0; font: 600 17px/1 "Instrument Sans", sans-serif; text-transform: none; }
+#root .page .nav__cta::before { content: "[ "; }
+#root .page .nav__cta::after { content: " ]"; }
+#root .page .nav__burger { width: auto; background: none; border: 0; }
+#root .page .nav__burger span { display: none; }
+#root .page .nav__menuword { display: inline; font: 600 16px/1 "Instrument Sans", sans-serif; font-style: normal; color: var(--nav-fg); white-space: nowrap; }
+#root .page .nav__sheet { background: var(--nav-bg); }
+#root .page .nav__sheet a { color: var(--nav-fg); background: none; font-family: "Instrument Sans", sans-serif; font-weight: 500; letter-spacing: -.04em; }
+
+/* ---------- grain: lighter, and the phone now sits under it ---------- */
+#root .rd-home > main::after { opacity: .55; }
+#root .rd-home > main::before { opacity: .15; }
+#root .rd-home .rd-phone { z-index: 15; }
+/* stars moved onto their own layer so they can drift without repainting the page */
+#root .rd-home { background: url(/images/redesign/grain-soft.png) 0 0 / 300px, var(--wine); background-blend-mode: multiply, normal; overflow-x: clip; }
+body:has(.rd-home) { background: #8a3a5f; }
+#root .rd-home .rd-sky { position: absolute; inset: -60px -60px 0 -60px; z-index: 0; pointer-events: none; background: url(/images/redesign/wallpaper-wine.svg) center top / 1060px auto repeat; }
+#root .rd-home > main { z-index: 1; }
+
+/* ---------- about: fix + make clickable things look clickable ---------- */
+#root .rd-home .an-about .an-object { pointer-events: none; }            /* devices never block the tabs again */
+#root .rd-home .an-header { align-items: baseline; gap: 26px; flex-wrap: wrap; }
+#root .rd-home .an-header button { cursor: pointer; padding: 10px 0; }
+#root .rd-home .an-header button[aria-pressed=false]:hover::before { content: "[ "; }
+#root .rd-home .an-header button[aria-pressed=false]:hover::after { content: " ]"; }
+#root .rd-home .an-hint { margin: 0; font: 600 14px/1 "Instrument Sans", sans-serif; letter-spacing: .01em; }
+#root .rd-home .an-hint span { display: inline-block; }
+#root .rd-home .an-cue { font: 600 14px/1 "Instrument Sans", sans-serif; letter-spacing: .01em; opacity: .78; margin-left: auto; margin-right: 12px; white-space: nowrap; transition: opacity .2s; }
+#root .rd-home :is(.an-org, .an-awards button) { cursor: pointer; display: flex; align-items: baseline; width: 100%; }
+#root .rd-home :is(.an-org, .an-awards button):hover .an-cue { opacity: 1; }
+#root .rd-home :is(.an-org, .an-awards button) > span[aria-hidden]:last-child { display: inline-block; min-width: 20px; text-align: center; font-size: 22px; }
+#root .rd-home .an-about summary { cursor: pointer; }
+#root .rd-home .an-gallery { position: relative; z-index: 26; }
+#root .rd-home .an-gallery button { font: 600 16px/1 "Instrument Sans", sans-serif; min-width: 44px; min-height: 44px; cursor: pointer; }
+/* the film roll with the full-length photo, tucked behind the camera on the Hi page */
+
+/* ---------- links: arrows nudge ---------- */
+#root .rd-home :is(.rd-links a, .rd-alt a, .an-links a, .rd-corner a) { display: inline-block; transition: translate .25s ease; }
+#root .rd-home :is(.rd-links a, .rd-alt a, .an-links a, .rd-corner a):hover { translate: 3px 0; }
+#root .rd-home .rd-arr { display: inline-block; transition: translate .25s ease; }
+#root .rd-home .rd-proj:hover .rd-arr { translate: 5px 0; }
+#root .rd-home .rd-proj .rd-dev { transition: translate .4s cubic-bezier(.2, .75, .25, 1); }
+#root .rd-home .rd-proj:hover .rd-dev { translate: 0 -8px; }
+#root .rd-home .rd-pause { background: none; border: 0; color: inherit; font: inherit; cursor: pointer; padding: 10px 0; }
+
+/* ======================= motion ======================= */
+@keyframes rd-word { from { opacity: 0; transform: translateY(.45em); } to { opacity: 1; transform: none; } }
+@keyframes rd-up { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes rd-up-lg { from { opacity: 0; translate: 0 56px; } to { opacity: 1; translate: 0 0; } }
+@keyframes rd-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rd-cover-in { from { opacity: 0; translate: 0 44px; } to { opacity: 1; translate: 0 0; } }
+@keyframes rd-float-a { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -9px; rotate: -.6deg; } }
+@keyframes rd-float-b { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 7px 6px; rotate: .5deg; } }
+@keyframes rd-sky { from { transform: translate3d(-24px, -18px, 0); } to { transform: translate3d(36px, 30px, 0); } }
+@keyframes rd-grain { 0% { background-position: 0 0; } 33% { background-position: -57px 31px; } 66% { background-position: 43px -69px; } 100% { background-position: 0 0; } }
+@keyframes rd-nav-in { from { opacity: 0; translate: 0 -100%; } to { opacity: 1; translate: 0 0; } }
+@keyframes rd-paren { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rd-swing { from { opacity: 0; rotate: -4deg; translate: 0 -26px; } to { opacity: 1; rotate: 0deg; translate: 0 0; } }
+@keyframes rd-flick { 0% { opacity: 0; filter: brightness(1.9); } 30% { opacity: 1; } 45% { opacity: .55; } 100% { opacity: 1; filter: none; } }
+@keyframes rd-pulse { 0%, 100% { scale: 1; opacity: 1; } 50% { scale: 1.45; opacity: .6; } }
+@keyframes rd-nudge { 0%, 100% { translate: 0 0; } 50% { translate: 6px 0; } }
+@keyframes rd-sway { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
+@keyframes rd-ring { 0%, 100% { translate: 0 0; } 15% { translate: -5px 0; } 30% { translate: 5px 0; } 45% { translate: -4px 0; } 60% { translate: 4px 0; } 75% { translate: -2px 0; } }
+@keyframes rd-pop { 0% { opacity: 0; scale: .9; } 60% { opacity: 1; scale: 1.04; } 100% { scale: 1; } }
+
+/* word-by-word headings, everywhere */
+.rd-word { display: inline-block; }
+html.rd-motion #root .rd-home [data-rd]:not(.rd-in) .rd-word { opacity: 0; }
+html.rd-motion #root .rd-home [data-rd].rd-in .rd-word { animation: rd-word .62s cubic-bezier(.22, .8, .24, 1) calc(var(--i, 0) * 75ms + 120ms) both; }
+html.rd-motion #root .rd-home [data-rd].rd-in .rd-paren { animation: rd-fade .6s both; }
+
+/* blocks */
+html.rd-motion #root .rd-home [data-rd="up"]:not(.rd-in), html.rd-motion #root .rd-home [data-rd="sheet"]:not(.rd-in), html.rd-motion #root .rd-home [data-rd="lift"]:not(.rd-in) { opacity: 0; }
+html.rd-motion #root .rd-home [data-rd="up"].rd-in { animation: rd-up .7s cubic-bezier(.22, .8, .24, 1) .1s both; }
+html.rd-motion #root .rd-home [data-rd="sheet"].rd-in { animation: rd-up-lg .9s cubic-bezier(.2, .75, .25, 1) both; }
+html.rd-motion #root .rd-home [data-rd="lift"].rd-in { animation: rd-up-lg 1s cubic-bezier(.2, .75, .25, 1) .15s both; }
+
+/* 1 · cover: words rise in, then drift like paper; stars drift; the grain shimmers like film */
+html.rd-motion #root .rd-home .cover__first { animation: rd-cover-in 1s cubic-bezier(.2, .75, .25, 1) .15s both, rd-float-a 9s ease-in-out 1.3s infinite; }
+html.rd-motion #root .rd-home .cover__last { animation: rd-cover-in 1s cubic-bezier(.2, .75, .25, 1) .32s both, rd-float-b 11s ease-in-out 1.5s infinite; }
+html.rd-motion #root .rd-home :is(.cover__lead, .cover__sig) { animation: rd-fade .9s ease 1s both; }
+html.rd-motion #root .rd-home .rd-sky { animation: rd-sky 38s ease-in-out infinite alternate; }
+html.rd-motion #root .rd-home .landing--cover::after {
+  content: ""; position: absolute; inset: 0; z-index: 21; pointer-events: none;
+  background: url(/images/redesign/grain-strong.png) 0 0 / 200px; opacity: .14; mix-blend-mode: screen;
+  animation: rd-grain .9s steps(3) infinite;
+}
+html.rd-motion #root .rd-home.rd-cover-off :is(.cover__first, .cover__last, .landing--cover::after) { animation-play-state: paused; }
+
+/* header slides down on load; the ( ) fade onto the section you're on */
+html.rd-motion #root .page .nav { animation: rd-nav-in .7s cubic-bezier(.2, .75, .25, 1) .05s both; }
+html.rd-motion #root .page .nav__link.is-on::before, html.rd-motion #root .page .nav__link.is-on::after { animation: rd-paren .35s both; }
+
+/* 2 · about: sheet rises; on every tab the device swings in, the heading rises, the text follows */
+html.rd-motion #root .rd-home .rd-in .an-object { animation: rd-swing .8s cubic-bezier(.2, .75, .25, 1) both; transform-origin: 50% 0; }
+html.rd-motion #root .rd-home .rd-in .an-copy > :not(h2) { animation: rd-up .55s cubic-bezier(.22, .8, .24, 1) .35s both; }
+html.rd-motion #root .rd-home .rd-in .an-copy > :nth-child(n+4) { animation-delay: .45s; }
+html.rd-motion #root .rd-home .an-aperture img { animation: rd-flick .45s ease both; }
+html.rd-motion #root .rd-home .rd-in .an-hint span { animation: rd-nudge 1.2s ease-in-out .9s 3; }
+html.rd-motion #root .rd-home .rd-in :is(.an-org, .an-awards button) > span[aria-hidden]:last-child,
+html.rd-motion #root .rd-home .rd-in .an-about summary::after { animation: rd-pulse 1.1s ease-in-out 1s 2; }
+
+/* 3 · what i do: laptop lifts (then its slider demos itself), phones fan out */
+#root .rd-home .rd-phones figure { transition: translate 1s cubic-bezier(.2, .75, .25, 1) .25s, rotate 1s cubic-bezier(.2, .75, .25, 1) .25s, opacity .6s ease .25s; }
+html.rd-motion #root .rd-home .rd-phones:not(.rd-in) figure:nth-child(1) { translate: 45% 0; rotate: 5deg; opacity: 0; }
+html.rd-motion #root .rd-home .rd-phones:not(.rd-in) figure:nth-child(2) { translate: -45% 0; rotate: -5deg; opacity: 0; }
+
+/* 4 · featured: phones fan out like a hand of cards; the AiMEND laptop opens up as you scroll */
+#root .rd-home .rd-trio img { transition: translate .95s cubic-bezier(.2, .75, .25, 1) .15s, rotate .95s cubic-bezier(.2, .75, .25, 1) .15s, opacity .5s ease .15s; }
+html.rd-motion #root .rd-home .rd-trio:not(.rd-in) img:nth-child(1) { translate: 70% 0; rotate: 8deg; }
+html.rd-motion #root .rd-home .rd-trio:not(.rd-in) img:nth-child(3) { translate: -70% 0; rotate: -8deg; }
+html.rd-motion #root .rd-home .rd-trio:not(.rd-in) img { opacity: 0; }
+html.rd-motion #root .rd-home .rd-lap--work { scale: var(--s, 1); transform-origin: 50% 100%; }
+
+/* 5 · let's talk: the phone sways on its cord (rings when you type); the sign-off rises from the bottom */
+#root .rd-home .rd-phone { transform: none; transform-origin: 99% 0; }
+html.rd-motion #root .rd-home.rd-talk-on .rd-phone { animation: rd-sway 6.5s ease-in-out infinite; }
+html.rd-motion #root .rd-home.rd-talk-on .rd-phone.rd-ring { animation: rd-sway 6.5s ease-in-out infinite, rd-ring .55s ease-in-out; }
+#root .rd-home .rd-wm img { transition: translate 1.1s cubic-bezier(.2, .75, .25, 1), opacity .8s ease; }
+#root .rd-home .rd-wm__f { transition-delay: .12s; }
+html.rd-motion #root .rd-home .rd-wm:not(.rd-in) img { translate: 0 70%; opacity: 0; }
+html.rd-motion #root .rd-home .rd-note--sent { animation: rd-pop .5s ease both; }
+
+/* pause button + off-screen: loops stop */
+html.rd-still #root .rd-home :is(.cover__first, .cover__last, .rd-sky, .rd-phone, .landing--cover)::after,
+html.rd-still #root .rd-home :is(.cover__first, .cover__last, .rd-sky, .rd-phone) { animation-play-state: paused !important; }
+
+/* ======================= more motion ======================= */
+/* cover: the two words part as you scroll away; the notes fade */
+html.rd-motion #root .rd-home .cover__first { transform: translateX(calc(var(--cp, 0) * -6vw)); }
+html.rd-motion #root .rd-home .cover__last { transform: translateX(calc(var(--cp, 0) * 6vw)); }
+html.rd-motion #root .rd-home :is(.cover__lead, .cover__sig) > :not(.cover__sr) { opacity: calc(1 - var(--cp, 0) * 1.4); }
+/* what i do: laptop and phones drift at different speeds (desktop) */
+@media (min-width: 901px) {
+  html.rd-motion #root .rd-home .rd-row--one .rd-lap { top: calc(50% + var(--py, 0px)); }
+  html.rd-motion #root .rd-home .rd-phones { top: calc(50% - var(--py, 0px) * .8); }
+}
+/* about: device tilts toward the cursor */
+@media (pointer: fine) {
+  html.rd-motion #root .rd-home .an-art { transform: perspective(1100px) rotateY(var(--tx, 0deg)) rotateX(var(--ty, 0deg)); transition: transform .5s cubic-bezier(.2, .75, .25, 1); }
+}
+/* brackets are springy: they open when you hover, focus or press */
+#root .rd-home :is(.rd-send, .rd-bk) .rd-k { display: inline-block; transition: translate .35s cubic-bezier(.3, 1.6, .5, 1), color .2s; }
+#root .rd-home .rd-send:hover .rd-k:first-child, #root .rd-home .rd-bk:focus-within .rd-k:first-of-type { translate: -7px 0; }
+#root .rd-home .rd-send:hover .rd-k:last-child, #root .rd-home .rd-bk:focus-within .rd-k:last-of-type { translate: 7px 0; }
+#root .rd-home .rd-send:active { scale: .97; }
+#root .page .nav__link:not(.is-on):hover::before { content: "[ "; }
+#root .page .nav__link:not(.is-on):hover::after { content: " ]"; }
+/* featured: hovering a project spreads its phones a little wider */
+#root .rd-home .rd-proj:hover .rd-trio.rd-in img:nth-child(1) { translate: -9% 0; }
+#root .rd-home .rd-proj:hover .rd-trio.rd-in img:nth-child(3) { translate: 9% 0; }
+#root .rd-home .rd-proj:hover .rd-trio.rd-in img:nth-child(2) { translate: 0 -4%; }
+/* section labels: the parentheses open as the heading arrives */
+@keyframes rd-open { from { letter-spacing: .3em; opacity: 0; } to { letter-spacing: -.02em; opacity: 1; } }
+html.rd-motion #root .rd-home [data-rd].rd-in > .rd-paren { animation: rd-open .8s cubic-bezier(.2, .75, .25, 1) both; }
+
+@media (max-width: 900px) {
+  #root .rd-home .an-hint { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #root .rd-home .rd-sky, #root .page .nav { animation: none !important; }
+}
+
+/* ======================= ink on every word (sharp, not blurry) ======================= */
+#root .page :is(.nav__word, .nav__link, .nav__cta, .nav__menuword),
+#root .rd-home :is(.rd-body, .rd-links > *, .rd-alt a, .an-bio, .an-links a, .an-header button, .rd-send__t),
+#root .rd-home .an-about :is(summary strong, details p, .an-awards p, .an-awards small, .an-education p, .an-org) { filter: url(#ink-body); }
+#root .rd-home :is(.rd-meta, .rd-kick, .rd-pos, .an-kick2, .an-current small, .an-cue, .an-hint, .an-education strong) { filter: url(#ink-xs); }
+#root .rd-home :is(.rd-cap, .rd-mono, .rd-num, .rd-corner, .an-gallery span) { filter: url(#ink-mono); }
+#root .rd-home > main::after { opacity: .62; }      /* the film over everything */
+
+/* ======================= a calmer, smaller scale ======================= */
+#root .rd-home .rd-paren { font-size: 20px; }
+#root .rd-home .rd-hd { font-size: clamp(46px, 5.5vw, 80px); }
+#root .rd-home .rd-sub { font-size: clamp(30px, 3vw, 44px); }
+#root .rd-home .rd-body { font-size: clamp(17px, 1.32vw, 19px); }
+#root .rd-home .rd-body--sm { font-size: clamp(16px, 1.18vw, 17px); }
+#root .rd-home .rd-links { font-size: 16px; }
+#root .rd-home .an-about .an-copy h2 { font-size: clamp(34px, 3.7vw, 54px); }
+#root .rd-home .an-about .an-bio { font-size: clamp(17px, 1.32vw, 19px); }
+#root .rd-home .an-links a { font-size: 16px; }
+#root .rd-home .rd-wid { padding-top: 120px; }
+#root .rd-home .rd-feat { margin-top: 90px; }
+#root .rd-home .rd-grid { row-gap: 80px; margin-top: 56px; }
+
+/* ======================= let's talk, decluttered ======================= */
+#root .rd-home .rd-talk { margin-top: 170px; }
+#root .rd-home .rd-talk .rd-paren { font-size: 22px; }
+#root .rd-home .rd-talk .rd-hd { font-size: clamp(54px, 6.6vw, 96px); }
+#root .rd-home .rd-form { margin-top: 44px; max-width: min(820px, calc(100% - 300px)); }
+#root .rd-home .rd-sent { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.6; }
+#root .rd-home .rd-k { font-size: clamp(38px, 4.2vw, 58px); transform: translateY(-4px); }
+#root .rd-home .rd-bk :is(input, textarea) { font-size: clamp(19px, 2vw, 28px); }
+#root .rd-home .rd-send { margin-top: 28px; }
+#root .rd-home .rd-send__t { font-size: clamp(22px, 2vw, 28px); }
+#root .rd-home .rd-note { font-size: 13px; opacity: .75; margin-top: 8px; }
+#root .rd-home .rd-alt { margin-top: 56px; font-size: 16px; gap: 10px 24px; }
+#root .rd-home .rd-alt .rd-kick { font-size: 13px; }
+#root .rd-home .rd-phone { width: 330px; right: -86px; top: -70px; }
+#root .rd-home .rd-signoff { margin-top: 110px; }
+#root .rd-home .rd-corner { font-size: 13px; }
+@media (max-width: 1100px) { #root .rd-home .rd-phone { width: 270px; right: -80px; } #root .rd-home .rd-form { max-width: calc(100% - 180px); } }
+@media (max-width: 900px) {
+  #root .rd-home .rd-talk { margin-top: 110px; padding-top: 220px; }
+  #root .rd-home .rd-phone { width: 110px; right: -34px; top: -10px; }
+  #root .rd-home .rd-form { max-width: none; }
+}
+@media (max-width: 900px) { #root .rd-home .rd-corner { flex-wrap: wrap; gap: 4px 18px; } #root .rd-home .rd-corner > * { white-space: nowrap; } }
+
+/* ============ texture lives UNDER the content; letters carry their own speckle (ink filters) ============ */
+html #root .rd-home > main::before, html #root .rd-home > main::after { z-index: 0; }
+html #root .rd-home > main > section { z-index: 1; }
+/* the About sheet: paper grain in its own background, under its text (a light white wash keeps it as soft as before) */
+html #root .rd-home .an-about#about {
+  background: linear-gradient(rgba(255, 255, 255, .3), rgba(255, 255, 255, .3)), url(/images/redesign/grain-strong.png) 0 0 / 220px, #fff;
+  background-blend-mode: normal, multiply;
+}
+
+/* Leadership: ink only on the org name, so the "( see photos → )" cue beside it stays crisp like on Awards */
+html body #root .rd-home .an-about button.an-org { filter: none; }
+html body #root .rd-home .an-about .an-org .an-org__name { font: inherit; letter-spacing: inherit; filter: url(#ink-md); }
+/* Experience: a slightly wider ID card */
+html #root .rd-home .an-about .an-object-1 { aspect-ratio: 864 / 1040; }
+/* herScript is always spelled herScript, even inside uppercase labels */
+html #root .an-keepcase { text-transform: none; }
+/* laptop screens: match the render's real screen (measured), so no white strip shows above the picture */
+html #root .rd-home .rd-lap .rd-scr { top: 14.29%; height: 56.61%; left: 25.67%; width: 48.66%; }
+/* AiMEND: show the whole dashboard (nothing cropped off the sides); its own dark teal fills the last sliver */
+html #root .rd-home .rd-lap--work .rd-scr { background: #102021; }
+html #root .rd-home .rd-lap--work .rd-scr img { object-fit: contain; object-position: center top; }
+/* "or find me" points across at the links beside it, not down */
+html #root .rd-home .rd-alt .rd-kick::after { content: " →"; }
+/* About: the "next chapter" step at the end of every chapter (replaces the old click-through hint) */
+html #root .rd-home .an-about .an-next { display: flex; align-items: center; gap: 18px; margin-top: 36px; }
+html #root .rd-home .an-about .an-next__count { font: 400 14px/1 "Space Mono", monospace; letter-spacing: -.04em; opacity: .7; }
+html #root .rd-home .an-about .an-next button { min-height: 44px; font: 600 17px/1 "Instrument Sans", sans-serif; color: var(--sheet-ink); }
+html #root .rd-home .an-about .an-next button:hover { text-decoration: underline; text-underline-offset: 6px; }
+html #root .rd-home .an-about .an-next__arr { display: inline-block; transition: translate .25s ease; }
+html #root .rd-home .an-about .an-next button:hover .an-next__arr { translate: 4px 0; }
+html.rd-motion #root .rd-home .an-about .an-next { animation: rd-up .7s cubic-bezier(.2, .75, .25, 1) .45s both; }
+html.rd-motion #root .rd-home .an-about .an-next__arr { animation: rd-nudge 1.2s ease-in-out 1.4s 2; }
+/* final polish: let the phones' frame hug the phones (no leftover empty card space below them) */
+html #root .rd-home .rd-card--phones { aspect-ratio: auto; padding: 8px 0 24px; }
+html #root .rd-home .rd-wid { padding-bottom: 40px; }
+@media (max-width: 900px) {
+  html #root .rd-home .rd-card--lap .rd-card__cap { flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding: 0 2%; }
+  html #root .rd-home .rd-card--phones { padding: 0 0 8px; }
+  html #root .rd-home .rd-alt .rd-kick { flex-basis: 100%; }
+  html #root .rd-home .rd-alt .rd-kick::after { content: " ↓"; }
+}
+
+/* Hi: original sideways camera, kept straight; the photo fills the screen almost edge to edge */
+html body #root .rd-home .an-about .an-object-0 { transform: none; rotate: none; }
+html body #root .rd-home .an-about .an-object-0 .an-hi-photo { left: 7.4%; top: 17.4%; width: 62.8%; height: 68.4%;
+  object-fit: cover; object-position: 50% 35%; transform: none; clip-path: none; border-radius: .5cqw; }
+html #root .rd-home .an-about .an-next { flex-wrap: wrap; }
+html #root .rd-home .an-about .an-prev:hover .an-prev__arr { translate: -4px 0; }
+html.rd-motion #root .rd-home .an-about .an-prev__arr { animation: none; }
+@media (max-width: 850px) { html #root .rd-home .an-about .an-next { gap: 4px 14px; margin-top: 24px; } }
+
+/* contact: the form is now one big "email me" link (opens a Gmail draft) */
+#root .rd-home .rd-send--mail { margin-top: 8px; text-decoration: none; }
+#root .rd-home .rd-send--mail .rd-send__t { font-size: clamp(34px, 4.2vw, 60px); }
+#root .rd-home .rd-send--mail:hover .rd-k:first-child { translate: -7px 0; }
+#root .rd-home .rd-send--mail:hover .rd-k:last-child { translate: 7px 0; }

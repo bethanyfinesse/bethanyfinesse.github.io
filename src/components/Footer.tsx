@@ -8,7 +8,6 @@ export function Footer() {
       <span className="footer__links">
         <a href={`mailto:${CONTACT.email}`}>email</a>
         <a href={CONTACT.linkedin} target="_blank" rel="noreferrer">linkedin</a>
-        <a href={CONTACT.instagram} target="_blank" rel="noreferrer">instagram</a>
         <a href={CONTACT.github} target="_blank" rel="noreferrer">github</a>
         <Link to="/#top">back to top ↑</Link>
       </span>

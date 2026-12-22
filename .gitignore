@@ -1,7 +1,8 @@
 node_modules
 dist
-.env
-.env.local
+_old
+*.zip
+*.tsbuildinfo
 .DS_Store
-_old/
-.vite/
+.env
+lapcard-focus.png

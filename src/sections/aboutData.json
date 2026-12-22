@@ -1,1 +1,157 @@
-{"extra": ["about-art/extra-0.webp", "about-art/extra-1.webp", "about-art/extra-2.webp"], "badgeShell": "about-art/badgeShell.webp", "filmShell": "about-art/filmShell.webp", "instantShell": "about-art/instantShell.webp", "leadGallery": [["about-art/leadGallery-0-0.webp", "about-art/leadGallery-0-1.webp", "about-art/leadGallery-0-2.webp", "about-art/leadGallery-0-3.webp"], ["about-art/leadGallery-1-0.webp", "about-art/leadGallery-1-1.webp", "about-art/leadGallery-1-2.webp"]], "awardGallery": [[], ["about-art/awardGallery-1-0.webp", "about-art/awardGallery-1-1.webp"], ["about-art/awardGallery-2-0.webp"], ["about-art/awardGallery-3-0.webp"]], "data": [{"title": "Engineering meets design.", "groups": [["Givelify", [["software engineering co-op", "aug 2026 \u2014 now", "product design, ui/ux + the react front end of a new internal platform, built from the ground up.", "react \u00b7 figma \u00b7 git + github", 0], ["software engineering intern", "may \u2014 aug 2026", "redesigned + rebuilt the react front end of an ai-powered internal platform used by 50+ engineers.", "react \u00b7 figma \u00b7 git + github", 0]]], ["Heritage Christian Church", [["graphic designer", "jun 2018 \u2014 now", "flyers, socials and event visuals \u2014 where i learned to design for a real audience.", "photoshop", 0]]]]}, {"title": "Creating community.", "groups": [["herScript", [["president", "jan 2026 \u2014 now", "set the org\u2019s direction, lead the exec board, build partnerships.", "", 1], ["event coordinator", "jun 2025 \u2014 jan 2026", "designed + ran workshops and events for 40+ members.", "", 2]]], ["NSBE", [["pr chair", "jul 2026 \u2014 now", "social strategy + event promo that grows the chapter\u2019s visibility.", "", 3], ["communications ambassador", "jan \u2014 jul 2026", "flyers, graphics, recap videos + chapter photography.", "", 4]]]]}, {"title": "Making things happen.", "groups": [["", [["Doable", "intern hackathon winner", "a more approachable way to organize volunteering opportunities.", "", -1], ["BridgeMind", "1st place \u00b7 hackathon", "an app connecting international students with culturally aware therapists + peers.", "react native \u00b7 expo \u00b7 css", 5], ["Earthy\u2019s Bad Choices", "1st place \u00b7 hackathon \u00b7 built in 4 hours", "a sustainability sim showing how everyday choices hit the planet.", "typescript \u00b7 javascript \u00b7 css", 6], ["Outstanding Chapter of the Year", "chapter award \u00b7 UNT NSBE \u00b7 Region 5", "", "", 7]]]]}]}
+{
+  "extra": [
+    "about-art/extra-0.webp",
+    "about-art/extra-1.webp",
+    "about-art/extra-2.webp"
+  ],
+  "badgeShell": "about-art/badgeShell.webp",
+  "filmShell": "about-art/filmShell.webp",
+  "instantShell": "about-art/instantShell.webp",
+  "leadGallery": [
+    [
+      "about-art/leadGallery-0-0.webp",
+      "about-art/leadGallery-0-1.webp",
+      "about-art/leadGallery-0-2.webp",
+      "about-art/leadGallery-0-3.webp"
+    ],
+    [
+      "about-art/leadGallery-1-0.webp",
+      "about-art/leadGallery-1-1.webp",
+      "about-art/leadGallery-1-2.webp"
+    ]
+  ],
+  "awardGallery": [
+    [
+      "about-art/awardGallery-0-0.webp"
+    ],
+    [
+      "about-art/awardGallery-1-0.webp",
+      "about-art/awardGallery-1-1.webp"
+    ],
+    [
+      "about-art/awardGallery-2-0.webp"
+    ],
+    [
+      "about-art/awardGallery-3-0.webp"
+    ]
+  ],
+  "data": [
+    {
+      "title": "Engineering meets design.",
+      "groups": [
+        [
+          "Givelify",
+          [
+            [
+              "software engineering co-op",
+              "aug 2026 — now",
+              "design and build the front end of a new internal platform from the ground up.",
+              "react · figma · git + github",
+              0
+            ],
+            [
+              "software engineering intern",
+              "may — aug 2026",
+              "redesigned and rebuilt the front end of an AI-powered internal platform.",
+              "react · figma · git + github",
+              0
+            ]
+          ]
+        ],
+        [
+          "Heritage Christian Church",
+          [
+            [
+              "graphic designer",
+              "jun 2018 — now",
+              "design flyers, social posts, and event graphics for church events.",
+              "photoshop",
+              0
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "title": "Creating community.",
+      "groups": [
+        [
+          "herScript",
+          [
+            [
+              "president",
+              "jan 2026 — now",
+              "set the org’s direction, lead the exec board, and build partnerships.",
+              "",
+              1
+            ],
+            [
+              "event coordinator",
+              "jun 2025 — jan 2026",
+              "designed and ran workshops and events for 40+ members.",
+              "",
+              2
+            ]
+          ]
+        ],
+        [
+          "NSBE",
+          [
+            [
+              "pr chair",
+              "jul 2026 — now",
+              "run the chapter’s social media and promote our events.",
+              "",
+              3
+            ],
+            [
+              "communications ambassador",
+              "jan — jul 2026",
+              "designed flyers and graphics, edited recap videos, and photographed chapter events.",
+              "",
+              4
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "title": "Making things happen.",
+      "groups": [
+        [
+          "",
+          [
+            [
+              "Doable",
+              "1st place · Givelify intern hackathon",
+              "led our team to build an app that matches people with volunteer shifts that fit their time.",
+              "",
+              -1
+            ],
+            [
+              "BridgeMind",
+              "1st place · hackathon",
+              "built an app that connects international students with counselors who speak their language.",
+              "react native · expo · css",
+              5
+            ],
+            [
+              "Earthy’s Bad Choices",
+              "1st place · hackathon · built in 4 hours",
+              "built a game that shows how everyday choices affect the planet.",
+              "typescript · javascript · css",
+              6
+            ],
+            [
+              "Outstanding Chapter of the Year",
+              "chapter award · UNT NSBE · Region 5",
+              "our UNT NSBE chapter won Region 5’s Outstanding Chapter of the Year.",
+              "",
+              7
+            ]
+          ]
+        ]
+      ]
+    }
+  ]
+}

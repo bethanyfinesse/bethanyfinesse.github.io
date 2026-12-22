@@ -5,13 +5,13 @@
 
 export const SITE = {
   name: "Bethany Finesse",
-  url: "https://bethanyfinesse.com",
+  url: "https://bethanyfinesse.github.io",
   description:
-    "Bethany Finesse — designer, video editor and front-end developer. I redesign websites so they're actually easy to use, and I can make pretty much anything else you can picture.",
+    "Bethany Finesse — designer and front-end developer. I design websites, flyers, and logos — and I code, so I can build them, too.",
 };
 
 export const CONTACT = {
-  email: "hello@bethanyfinesse.com",
+  email: "ibethanyfinesse@gmail.com",
   linkedin: "https://www.linkedin.com/in/bethanyfinesse",
   instagram: "https://www.instagram.com/bethanyfinesse",
   github: "https://github.com/bethanyfinesse",
@@ -44,27 +44,27 @@ export const ABOUT_SLIDES = [
 ] as const;
 
 export const BIO =
-  "a designer, video editor and front-end developer studying computer science at UNT. mostly, i redesign websites so they're actually easy to use — and i can make pretty much anything else you can picture.";
-export const NOW = "now — co-op @ givelify · pr chair @ nsbe · president @ herScript";
+  "a designer and front-end developer studying computer engineering at UNT. mostly, i redesign websites so they're actually easy to use — and i can make pretty much anything else you can picture.";
+export const NOW = "now — software engineering co-op @ givelify · pr chair @ nsbe · president @ herScript";
 
 export const EXPERIENCE = [
   {
     title: "software engineering co-op", org: "givelify", dates: "aug 2026 — now", tag: "givelify · now",
-    blurb: "product design, ui/ux + the react front end of a new internal platform, built from the ground up.",
+    blurb: "design and build the front end of a new internal platform from the ground up.",
     tools: ["react", "figma", "git + github"],
   },
   {
     title: "software engineering intern", org: "givelify", dates: "may — aug 2026", tag: "givelify · summer '26",
-    blurb: "redesigned + rebuilt the react front end of an ai-powered internal platform used by 50+ engineers.",
+    blurb: "redesigned and rebuilt the front end of an AI-powered internal platform.",
     tools: ["react", "figma", "git + github"],
   },
   {
     title: "graphic designer", org: "heritage christian church", dates: "jun 2018 — now", tag: "heritage · since '18",
-    blurb: "flyers, socials and event visuals — where i learned to design for a real audience.",
+    blurb: "design flyers, social posts and event visuals for the church.",
     tools: ["photoshop"],
   },
 ];
-export const SCHOOL = "unt b.s. computer science, may 2028 · collin college a.s. cs, 2025";
+export const SCHOOL = "unt b.s. computer engineering · collin college a.s. computer science";
 export const TOOLS: { name: string; mono: string; used: string }[] = [
   { name: "javascript", mono: "JS", used: "earthy's bad choices" },
   { name: "typescript", mono: "TS", used: "budget buddy · chatartifact builder" },
@@ -151,11 +151,11 @@ export const OFFERS = [
     key: "redesigns", num: "01", tab: "website redesigns", badge: "★ main", title: "website redesigns.",
     copy: "your site already exists — it's just not working for you. i find what's confusing, redesign it, then build it for real.",
     steps: ["look", "design", "build"], cta: "start a redesign →", topic: "a website redesign",
-    link: { label: "see one i did →", href: "/work/cafe-luna" },
+    link: { label: "see one i did →", href: "/work/portfolio-redesign" },
   },
   {
     key: "anything", num: "02", tab: "anything you can picture", badge: "also", title: "anything you can picture.",
-    copy: "apps, flyers, event graphics, a video edit, something weird. if it's not a redesign, ask anyway — i probably can.",
+    copy: "apps, flyers, social posts and event graphics. if it isn't a website redesign, ask anyway — i probably can.",
     steps: ["tell me", "i sketch it", "i make it"], cta: "send a request →", topic: "a request",
     link: { label: "see what i've made →", href: "/#work" },
   },

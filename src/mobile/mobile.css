@@ -17,7 +17,10 @@
     color: rgba(255, 255, 255, .78); font: 600 15px/1 "Instrument Sans", sans-serif; letter-spacing: -.02em;
     -webkit-tap-highlight-color: transparent; transition: background .2s, color .2s;
   }
-  .m-tabs a.is-on { background: #fff; color: #7a2f52; }
+  .m-tabs a { position: relative; z-index: 1; }
+  .m-tabs a.is-on { color: #7a2f52; }
+  /* the white highlight slides to the tab you're on */
+  .m-tabs__pill { position: absolute; top: 6px; bottom: 6px; left: 6px; width: calc((100% - 12px - 12px) / 4); border-radius: 14px; background: #fff; transition: transform .28s cubic-bezier(.3, 1.2, .5, 1), opacity .2s; }
   /* the top bar keeps only the name; the tab bar does the navigating */
   #root .page .nav { position: absolute; }
   #root .page .nav :is(.nav__burger, .nav__cta, .nav__sheet, .nav__links) { display: none !important; }

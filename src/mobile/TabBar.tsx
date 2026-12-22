@@ -14,8 +14,10 @@ export function TabBar() {
   const home = path === "/";
   const active = useActiveSection(TABS.map((t) => t.id), home);
   const current = home ? active : path.startsWith("/work/") ? "work" : "";
+  const idx = TABS.findIndex((t) => t.id === current);
   return (
     <nav className="m-tabs" aria-label="Sections">
+      <span className="m-tabs__pill" aria-hidden="true" style={{ opacity: idx < 0 ? 0 : 1, transform: `translateX(calc(${Math.max(0, idx)} * (100% + 4px)))` }} />
       {TABS.map((t) => (
         <Link key={t.id} to={`/#${t.id}`} className={current === t.id ? "is-on" : undefined} aria-current={current === t.id ? "true" : undefined}>
           {t.label}

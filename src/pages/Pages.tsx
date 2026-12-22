@@ -1,5 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Motion } from "../redesign/Motion";
+import { PHONE } from "../phone";
+import { PhoneHome } from "../mobile/PhoneHome";
 import { BUDGET_BUDDY, CAFE_LUNA, CONTACT, WORK, type WorkProject } from "../content";
 import { Img, Sticker, useInk } from "../components/ui";
 import { ProjectMockup } from "../components/ProjectMockup";
@@ -19,6 +21,7 @@ const setTitle = (t: string) => { document.title = t; };
 export function Home() {
   useEffect(() => setTitle("Bethany Finesse — designer + developer"), []);
   useReveal();
+  if (PHONE) return <PhoneHome />;
   return (
     <>
       <Motion />

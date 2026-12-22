@@ -6,7 +6,7 @@ import { Rise } from "../redesign/Rise";
 const R = "/images/redesign";
 
 /** Opens a Gmail draft addressed to Bethany (subject filled in when a topic was picked). */
-const gmail = (topic: string) =>
+export const gmail = (topic: string) =>
   `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT.email)}` +
   (topic ? `&su=${encodeURIComponent(`about ${topic}`)}` : "");
 
@@ -52,8 +52,8 @@ export function LetsTalk() {
 
         <div className="rd-alt" data-rd="up">
           <p className="rd-kick">or find me</p>
-          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email} ↗</a>
-          <a href={CONTACT.linkedin} target="_blank" rel="noreferrer">[ linkedin ↗ ]</a>
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email} ↗︎</a>
+          <a href={CONTACT.linkedin} target="_blank" rel="noreferrer">[ linkedin ↗︎ ]</a>
           <a href={CONTACT.resume} download="Bethany_Finesse_Resume.pdf">[ résumé.pdf ↓ ]</a>
         </div>
       </div>

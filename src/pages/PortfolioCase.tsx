@@ -87,7 +87,7 @@ export function PortfolioCase() {
         <div className="pf-compare__frame">
           <img src={"/images/redesign/portfolio-old.webp"} alt="Before: the old portfolio homepage, “I'm Bethany Finesse*”" width={2160} height={1413} />
           <img className="pf-compare__after" src={"/images/redesign/portfolio-new.webp"} alt="After: the new portfolio cover, “the portfolio of bethany finesse.”" width={2160} height={1413} />
-          <span className="pf-compare__line" aria-hidden="true"><span>↔</span></span>
+          <span className="pf-compare__line" aria-hidden="true"><span>↔︎</span></span>
           <input type="range" min={0} max={100} value={pos} onChange={(e) => setPos(Number(e.currentTarget.value))}
             aria-label="Compare the old and new portfolio" aria-valuetext={`${pos}% before, ${100 - pos}% after`} />
           <span className="pf-tag pf-tag--l" aria-hidden="true">before</span>
@@ -171,7 +171,7 @@ export function PortfolioCase() {
         <h2 className="pf-h2">Not your average one, <b>of course.</b></h2>
         <div className="pf-actions">
           <Link to="/?topic=a%20website%20redesign#lets-talk" onClick={() => sessionStorage.setItem("topic", "a website redesign")}>[ start a redesign → ]</Link>
-          <a href="https://bethanyfinesse.github.io/BethanyFinessePortfolio/" target="_blank" rel="noreferrer">[ the old site ↗ ]</a>
+          <a href="https://bethanyfinesse.github.io/BethanyFinessePortfolio/" target="_blank" rel="noreferrer">[ the old site ↗︎ ]</a>
         </div>
       </section>
     </article>

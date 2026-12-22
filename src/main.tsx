@@ -26,6 +26,8 @@ import "./redesign/redesign.css";
 import "./redesign/motion.css";
 import { InkDefs } from "./redesign/InkDefs";
 import { PortfolioCase } from "./pages/PortfolioCase";
+import { TabBar } from "./mobile/TabBar";
+import "./mobile/mobile.css";
 
 function Routes() {
   const { path } = useRoute();
@@ -48,6 +50,7 @@ function Routes() {
       <Nav />
       <main id="main" key={p} className="route">{page}</main>
       <Footer />
+      <TabBar />
     </div>
   );
 }

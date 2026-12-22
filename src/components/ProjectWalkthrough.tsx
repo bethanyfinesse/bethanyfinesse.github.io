@@ -48,8 +48,8 @@ export function ProjectWalkthrough({ project }: { project: WorkProject }) {
               <h3>{caption}</h3>
               {detail && <p className="body">{detail}</p>}
               <p className="sr-only">{alt}</p>
-              <a className="link" href={src} target="_blank" rel="noreferrer" aria-label={`View full-size screen for ${caption.toLowerCase()}`}>View full size ↗</a>
-              {fullSrc && <a className="link featured-tour__source" href={fullSrc} target="_blank" rel="noreferrer" aria-label={`Open original demo frame for ${caption.toLowerCase()}`}>Original demo frame ↗</a>}
+              <a className="link" href={src} target="_blank" rel="noreferrer" aria-label={`View full-size screen for ${caption.toLowerCase()}`}>View full size ↗︎</a>
+              {fullSrc && <a className="link featured-tour__source" href={fullSrc} target="_blank" rel="noreferrer" aria-label={`Open original demo frame for ${caption.toLowerCase()}`}>Original demo frame ↗︎</a>}
             </div>
             <div className="featured-tour__inline" aria-hidden="true">
               <Img src={src} fallback="frame" />

@@ -249,7 +249,7 @@ export function BridgeMindCase({ project }: { project: WorkProject }) {
               <div><dt>32.6%</dt><dd>Screened positive for clinically significant depression</dd></div>
               <div><dt>8.5%</dt><dd>Were receiving counseling or therapy when surveyed</dd></div>
             </dl>
-            <p className="small">Weighted estimates from 44,560 international students at U.S. colleges and universities surveyed between 2015 and 2024. <a className="link" href={studyUrl}>Healthy Minds Study analysis ↗</a></p>
+            <p className="small">Weighted estimates from 44,560 international students at U.S. colleges and universities surveyed between 2015 and 2024. <a className="link" href={studyUrl}>Healthy Minds Study analysis ↗︎</a></p>
             <p className="body">We designed BridgeMind to make language and cultural fit visible before students book. Peer connections and anonymous discussions offer a lower-pressure place to start.</p>
           </section>
           <section className="featured-case__section" id="bridge-case-study">
@@ -304,8 +304,8 @@ export function BridgeMindCase({ project }: { project: WorkProject }) {
             <h2>The outcome</h2>
             <p className="body">Our team won first place at the annual UNT NSBE Hackathon. The prototype brought culturally aware counselor discovery and peer support into a single student-centered experience.</p>
             <div className="bridge-case__links">
-              <a className="link" href="https://github.com/bethanyfinesse/bridgemindapp" target="_blank" rel="noreferrer">View the code ↗</a>
-              <a className="link" href="https://lnkd.in/exPkPeqj" target="_blank" rel="noreferrer">View the hackathon presentation ↗</a>
+              <a className="link" href="https://github.com/bethanyfinesse/bridgemindapp" target="_blank" rel="noreferrer">View the code ↗︎</a>
+              <a className="link" href="https://lnkd.in/exPkPeqj" target="_blank" rel="noreferrer">View the hackathon presentation ↗︎</a>
             </div>
           </section>
         </div>

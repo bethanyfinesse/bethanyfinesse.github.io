@@ -159,7 +159,7 @@ export function DoableEditorial(){
     <blockquote>“Leadership isn’t about having every answer, it’s about <em>creating clarity</em>, listening to different perspectives, keeping the team aligned, and making space for everyone’s strengths to shine.”</blockquote>
     <figcaption className="doable-reflection-credit">
      <img src="/images/experience-headshot.webp" alt="" width={58} height={58} loading="lazy" decoding="async"/>
-     <div><strong>Bethany Finesse</strong><span>From my LinkedIn announcement</span><a href="https://www.linkedin.com/in/bethanyfinesse" target="_blank" rel="noopener noreferrer">Find me on LinkedIn <span aria-hidden="true">↗</span></a></div>
+     <div><strong>Bethany Finesse</strong><span>From my LinkedIn announcement</span><a href="https://www.linkedin.com/in/bethanyfinesse" target="_blank" rel="noopener noreferrer">Find me on LinkedIn <span aria-hidden="true">↗︎</span></a></div>
     </figcaption>
    </figure>
    <div className="doable-project-links" data-doable-motion>
@@ -167,7 +167,7 @@ export function DoableEditorial(){
     <div className="doable-project-link-list">
      
      
-     <a href="https://github.com/bethanyfinesse/Doable" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+     <a href="https://github.com/bethanyfinesse/Doable" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗︎</span></a>
     </div>
    </div>
   </div></section>

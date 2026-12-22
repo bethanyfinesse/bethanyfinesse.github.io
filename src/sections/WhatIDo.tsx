@@ -58,7 +58,7 @@ export function WhatIDo() {
               <img className="rd-scr__shot" src={`${R}/portfolio-old.webp`} alt="My old portfolio homepage" draggable={false} />
               <img className="rd-scr__shot rd-scr__shot--new" src={`${R}/portfolio-new.webp`} alt="My redesigned portfolio homepage" draggable={false} />
               <span className="rd-scr__line" aria-hidden="true" />
-              <span className="rd-scr__knob" aria-hidden="true">↔</span>
+              <span className="rd-scr__knob" aria-hidden="true">↔︎</span>
               <input className="rd-scr__range" type="range" min="0" max="100" value={pos} onChange={(e) => { touched.current = true; setPos(Number(e.currentTarget.value)); }}
                 aria-label="Before and after: my portfolio redesign" aria-valuetext={`${pos}% before, ${100 - pos}% after`} />
               <span aria-hidden="true" className="rd-scr__tag rd-scr__tag--before">Before</span>

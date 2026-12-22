@@ -120,8 +120,8 @@ export function BridgeMindEditorial({ project }: { project: WorkProject }) {
                 <p className="bridge-editorial__label">{feature.number} / feature</p>
                 <h3><RevealWords text={feature.title} /></h3>
                 <p className="body">{feature.text}</p>
-                <div className="bridge-evidence"><strong>{feature.metric}</strong><div><p>{feature.evidence}</p><a href={feature.url} target="_blank" rel="noopener noreferrer">{feature.source} ↗</a></div></div>
-                {feature.extra && <a className="bridge-evidence-extra" href={feature.extra} target="_blank" rel="noopener noreferrer">{feature.extraLabel} ↗</a>}
+                <div className="bridge-evidence"><strong>{feature.metric}</strong><div><p>{feature.evidence}</p><a href={feature.url} target="_blank" rel="noopener noreferrer">{feature.source} ↗︎</a></div></div>
+                {feature.extra && <a className="bridge-evidence-extra" href={feature.extra} target="_blank" rel="noopener noreferrer">{feature.extraLabel} ↗︎</a>}
               </figcaption>
             </figure>
           ))}
@@ -154,10 +154,10 @@ export function BridgeMindEditorial({ project }: { project: WorkProject }) {
             <span className="bridge-editorial__label">FROM LINKEDIN</span>
             <blockquote>“From the start, we reminded each other: we weren’t here to win, we were here to learn and have a good time.”</blockquote>
             <div className="bridge-announcement__author"><img src="/images/experience-headshot.webp" alt="Bethany Finesse" loading="lazy" width="64" height="64" /><div><strong>Bethany Finesse</strong><span>From my LinkedIn hackathon announcement</span></div></div>
-            <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7395203682658799616/" target="_blank" rel="noopener noreferrer">Read the original post on LinkedIn ↗</a>
+            <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7395203682658799616/" target="_blank" rel="noopener noreferrer">Read the original post on LinkedIn ↗︎</a>
           </div>
         </aside>
-        <a className="link bridge-story-github" href="https://github.com/bethanyfinesse/bridgemindapp" target="_blank" rel="noopener noreferrer">Explore the project on GitHub ↗</a>
+        <a className="link bridge-story-github" href="https://github.com/bethanyfinesse/bridgemindapp" target="_blank" rel="noopener noreferrer">Explore the project on GitHub ↗︎</a>
       </section>
       <footer className="featured-case__next"><Link to="/#work" className="link">← all featured work</Link><Link to="/work/aimend" className="link">next · AiMEND →</Link></footer>
     </article>

@@ -1,3 +1,5 @@
+import { usePhone } from "../hooks/usePhone";
+import { MobileHome } from "../mobile/MobileHome";
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { Motion } from "../redesign/Motion";
 import { BUDGET_BUDDY, CAFE_LUNA, CONTACT, WORK, type WorkProject } from "../content";
@@ -18,6 +20,11 @@ const setTitle = (t: string) => { document.title = t; };
 
 export function Home() {
   useEffect(() => setTitle("Bethany Finesse — designer + developer"), []);
+  const phone = usePhone();
+  return phone ? <MobileHome /> : <DesktopHome />;
+}
+
+function DesktopHome() {
   useReveal();
   return (
     <>
@@ -262,7 +269,7 @@ export function BudgetBuddy() {
     <CaseStudy
       back={{ to: "/#work", label: "all work" }}
       title={BUDGET_BUDDY.title} meta="app · 2026" summary={BUDGET_BUDDY.summary} chips={BUDGET_BUDDY.tags}
-      cta={<a className="btn btn--primary" href={CONTACT.github} target="_blank" rel="noreferrer">view the code <span className="arr" aria-hidden>↗</span></a>}
+      cta={<a className="btn btn--primary" href={CONTACT.github} target="_blank" rel="noreferrer">view the code <span className="arr" aria-hidden>↗︎</span></a>}
       tabs={BUDGET_BUDDY.tabs}
       media="browser" url="budget-buddy.app" shots={() => [1, 2, 3, 4].map((n) => `/images/projects/budget-buddy-${n}.png`)}
       sticker="zebra-star"

@@ -14,13 +14,13 @@ export const gmail = (topic: string) =>
 /** Let's talk — one big "email me" link that opens a Gmail draft (wine theme). */
 export function LetsTalk() {
   const [topic, setTopic] = useState("");
-  const phone = useRef<HTMLImageElement>(null);
+  const phone = useRef<HTMLButtonElement>(null);
   const [still, setStill] = useState(false);
   const ringAt = useRef(0);
   // a little "ring" from the phone when someone reaches for the email link (at most every 4s)
   const ring = () => {
     const el = phone.current, now = Date.now();
-    if (!el || now - ringAt.current < 4000) return;
+    if (!el || now - ringAt.current < 700) return;
     ringAt.current = now; el.classList.remove("rd-ring"); void el.offsetWidth; el.classList.add("rd-ring");
   };
   useEffect(() => { document.documentElement.classList.toggle("rd-still", still); }, [still]);
@@ -34,7 +34,13 @@ export function LetsTalk() {
 
   return (
     <section id="lets-talk" className="rd-talk" aria-labelledby="contact-title">
-      <img ref={phone} className="rd-phone" loading="lazy" src={ph(`${R}/matte-handset-m.webp`)} alt="" aria-hidden="true" />
+      <button ref={phone} type="button" className="rd-tphone" data-rd="phone" tabIndex={-1} aria-hidden="true" onClick={() => { ringAt.current = 0; ring(); }}>
+        <span className="rd-tphone__in">
+          <img className="rd-tphone__ph" loading="lazy" src="/about-art/talk-photo-v.webp" alt="" />
+          <span className="rd-tphone__fl" />
+          <img className="rd-tphone__fr" loading="lazy" src="/about-art/talk-phone-v.webp" alt="" />
+        </span>
+      </button>
       <div className="rd-wrap">
         <div className="rd-lockup" data-rd>
           <p className="rd-paren">( Say hi )</p>

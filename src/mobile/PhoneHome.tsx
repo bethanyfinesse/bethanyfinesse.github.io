@@ -51,12 +51,12 @@ function Rows({ rows, open: openProp, onOpen }: { rows: { title: ReactNode; sub?
 const roleRows = (groups: Group[]) => groups.flatMap(([org, roles]) => roles.map((r) => ({ title: String(r[0]), sub: org, meta: String(r[1]), desc: String(r[2]) })));
 
 /* ───────── the objects ───────── */
-function Camera() {
+function Camera({ src = "/about-art/hi-landscape.webp", alt = "Bethany Finesse", pos = "50% 35%" }: { src?: string; alt?: string; pos?: string }) {
   const [snap, setSnap] = useState(0);
   return (
     <button type="button" className={`d-cam${snap ? " is-snap" : ""}`} key={snap} onClick={() => { buzz(); setSnap((n) => n + 1); }} aria-label="Take a picture">
       <img className="d-sh" src={ph(`${R}/silver-extra-1.webp`)} alt="" />
-      <img className="d-cam__ph" src={ph("/about-art/hi-landscape.webp")} alt="Bethany Finesse" />
+      <img className="d-cam__ph" src={ph(src)} alt={alt} style={{ objectPosition: pos }} />
       <span className="d-cam__fl" aria-hidden="true" />
     </button>
   );
@@ -99,7 +99,7 @@ function Player({ photos, n, org, go }: { photos: string[]; n: number; org: stri
     </div>
   );
 }
-function CamcorderScreen({ photos, n, label, go }: { photos: string[]; n: number; label: string; go: (d: number) => void }) {
+function CamcorderScreen({ photos, n, label, go, stepper = true }: { photos: string[]; n: number; label: string; go: (d: number) => void; stepper?: boolean }) {
   const cur = photos[n % Math.max(1, photos.length)];
   return (
     <div className="d-objcol">
@@ -109,7 +109,7 @@ function CamcorderScreen({ photos, n, label, go }: { photos: string[]; n: number
           <span className="d-ccs__scr">{cur && <img loading="lazy" key={cur} className="d-flicker" {...photo(cur)} alt="" />}<span key={`r${n}${label}`} className="d-rec" aria-hidden="true">● REC</span></span>
         </span>
       </button>
-      <Stepper label={label} n={n} total={photos.length} go={go} />
+      {stepper && <Stepper label={label} n={n} total={photos.length} go={go} />}
     </div>
   );
 }
@@ -246,19 +246,20 @@ function useStops(): Stop[] {
         <div className="d-links"><Link to={`/work/${p.slug}`}><Br>View case study →</Br></Link></div>
       </>,
     })),
-    { id: "lets-talk", chap: 3, label: "Say hi", size: "talk", obj: <Handset />, copy: <Talk /> },
+    { id: "lets-talk", chap: 3, label: "Say hi", size: "talk", obj: <TalkPhone />, copy: <Talk /> },
   ];
 }
 
-function Handset() {
-  const [ring, setRing] = useState(0);
-  useEffect(() => {
-    const on = () => setRing((n) => n + 1);
-    addEventListener("d-ring", on); return () => removeEventListener("d-ring", on);
-  }, []);
+/** let's talk: Bethany on the camcorder's flip-out screen; tap it (or Email me) and it starts recording */
+/** let's talk: Bethany's photo on the flip phone; tap it (or Email me) and it buzzes */
+function TalkPhone() {
+  const [n, setN] = useState(0);
+  useEffect(() => { const on = () => setN((v) => v + 1); addEventListener("d-ring", on); return () => removeEventListener("d-ring", on); }, []);
   return (
-    <button type="button" className={`d-hand${ring ? " is-ring" : ""}`} key={ring} onClick={() => { buzz(); setRing((n) => n + 1); }} aria-label="Ring the phone">
-      <img loading="lazy" src={ph(`${R}/matte-handset-m.webp`)} alt="" />
+    <button type="button" className={`d-otogi${n ? " is-buzz" : ""}`} key={n} onClick={() => { buzz(); setN((v) => v + 1); }} aria-label="Bethany's phone">
+      <img className="d-otogi__ph" src={ph("/about-art/talk-photo-2.webp")} alt="Bethany smiling in front of a flower wall" loading="lazy" />
+      <img className="d-otogi__fr" src={ph("/about-art/talk-phone.webp")} alt="" loading="lazy" />
+      <span className="d-otogi__fl" aria-hidden="true" />
     </button>
   );
 }

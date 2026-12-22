@@ -179,7 +179,7 @@ html.d-snap { scroll-snap-type: y mandatory; scroll-padding-top: 0 !important; }
 
 /* how much room the object gets: more where the words are short */
 #root .d-home .is-big .d-obj { flex-basis: 50%; }
-#root .d-home .is-badge .d-obj { flex-basis: 46%; }
+#root .d-home .is-badge .d-obj { flex-basis: 45%; }
 @media (max-height: 760px) { #root .d-home .is-big .d-obj { flex-basis: 44%; } #root .d-home .is-badge .d-obj { flex-basis: 38%; } }
 
 /* objects with ‹ 1 / 7 › under them */
@@ -222,3 +222,40 @@ html.d-snap { scroll-snap-type: y mandatory; scroll-padding-top: 0 !important; }
 #root .d-home .d-trio__2 { transform: translateX(4%) rotate(8deg); }
 #root .d-home .is-talk .d-obj { flex-basis: 27%; }
 #root .d-home .d-sign { width: 62%; padding-top: 10px; }
+
+/* ───── final pass ───── */
+#root .d-home button, #root .d-home a { touch-action: manipulation; }
+#root .d-home .d-stop { overflow: hidden; }
+/* short words → the object takes every bit of space the words don't use (no empty band at the bottom) */
+#root .d-home :is(.is-big, .is-talk) .d-obj { flex: 1 1 auto; min-height: 0; }
+#root .d-home :is(.is-big, .is-talk) .d-copy { flex: 0 0 auto; overflow: visible; -webkit-mask-image: none; mask-image: none; padding-top: 4px; }
+/* laptop: sized by the laptop itself (the image has clear space around it), so nothing visible is ever cut off */
+#root .d-home .d-lap { flex: none; height: auto; max-height: none; max-width: none; width: calc((100vw - 40px) / .676); aspect-ratio: 1344 / 756; }
+#root .d-home .d-lap__scr img { object-fit: cover; object-position: top center; }
+/* phones shuffle: quick and direct */
+#root .d-home .d-trio img { transition: transform .26s cubic-bezier(.2, .8, .3, 1); will-change: transform; }
+/* let's talk: the camcorder screen with Bethany on it */
+#root .d-home .is-talk .d-obj { padding: 4px 22px 0; }
+#root .d-home .is-talk .d-ccs { height: auto; width: 100%; max-height: 100%; }
+#root .d-home .is-talk .d-objcol > button:first-child { max-height: 100%; }
+#root .d-home .d-trio img { height: min(76%, 86vw); }
+#root .d-home .d-lap { width: calc((100vw - 26px) / .676); }
+@media (max-height: 700px) {
+  #root .d-home .d-stop:first-child .d-obj { flex-basis: 26%; }
+  #root .d-home .d-stop:nth-child(4) .d-obj { flex-basis: 27%; }
+  #root .d-home .d-now { margin-top: 8px; }
+}
+
+/* ID photo in full color */
+#root .d-home .d-badge__pr img { filter: none; }
+
+/* camera and talk phone keep their real shape: sized to whichever runs out first, width or height */
+#root .d-home .d-obj:has(> .d-cam, > .d-otogi) { container-type: size; }
+#root .d-home .d-cam { height: auto; width: min(100cqw, 150cqh); max-width: none; max-height: none; }
+#root .d-home .d-otogi { position: relative; display: block; width: min(100cqw, 174cqh); aspect-ratio: 1034 / 594; padding: 0; border: 0; background: none; transform: rotate(-2deg); cursor: pointer; }
+#root .d-home .d-otogi__ph { position: absolute; left: 10.4%; top: 13.2%; width: 55.8%; height: 74.3%; object-fit: cover; object-position: 50% 40%; }
+#root .d-home .d-otogi__fr { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 10px 14px rgba(40, 6, 22, .35)); }
+#root .d-home .d-otogi__fl { position: absolute; left: 10.4%; top: 13.2%; width: 55.8%; height: 74.3%; background: #fff; opacity: 0; pointer-events: none; }
+#root .d-home .d-otogi.is-buzz { animation: d-buzz .34s linear both; }
+#root .d-home .d-otogi.is-buzz .d-otogi__fl { animation: d-flash .5s ease-out both; }
+@keyframes d-buzz { 0%,100% { transform: rotate(-2deg) } 20% { transform: rotate(-2deg) translateX(-4px) } 40% { transform: rotate(-2deg) translateX(4px) } 60% { transform: rotate(-2deg) translateX(-3px) } 80% { transform: rotate(-2deg) translateX(2px) } }

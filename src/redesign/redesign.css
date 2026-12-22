@@ -247,3 +247,30 @@
   #root .rd-home .rd-alt { margin-top: 56px; font-size: 17px; }
   #root .rd-home .rd-signoff { margin-top: 96px; }
 }
+
+/* let's talk: Bethany's photo on an upright phone beside the text.
+   Swings up into place with the screen off, the screen flashes on, then it floats while the section is on screen.
+   Buzzes when Email me is hovered or the phone is clicked. */
+#root .rd-home .rd-tphone { position: absolute; z-index: 5; top: -50px; right: max(70px, 10vw); width: clamp(230px, 20vw, 300px); aspect-ratio: 594 / 1034; padding: 0; border: 0; background: none; cursor: pointer; rotate: 7deg; }
+#root .rd-home .rd-tphone__in { position: absolute; inset: 0; display: block; }
+#root .rd-home .rd-tphone img, #root .rd-home .rd-tphone__fl { position: absolute; display: block; }
+#root .rd-home .rd-tphone__ph, #root .rd-home .rd-tphone__fl { left: 12.5%; top: 10.4%; width: 74.3%; height: 55.8%; }
+#root .rd-home .rd-tphone__ph { object-fit: cover; object-position: 50% 30%; }
+#root .rd-home .rd-tphone__fl { background: #fff; opacity: 0; pointer-events: none; }
+#root .rd-home .rd-tphone__fr { inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 26px 34px rgba(40, 6, 22, .4)); }
+#root .rd-home .rd-tphone.rd-ring { animation: rd-ring .55s ease-in-out; }
+/* entrance */
+html.rd-motion #root .rd-home .rd-tphone { transition: translate 1s cubic-bezier(.2, .75, .25, 1), rotate 1s cubic-bezier(.2, .75, .25, 1), opacity .5s ease; }
+html.rd-motion #root .rd-home .rd-tphone:not(.rd-in) { translate: 40px 140px; rotate: 22deg; opacity: 0; }
+html.rd-motion #root .rd-home .rd-tphone:not(.rd-in) .rd-tphone__ph { filter: brightness(.06); }
+html.rd-motion #root .rd-home .rd-tphone.rd-in .rd-tphone__ph { animation: rd-screen-on .5s ease-out .85s both; }
+html.rd-motion #root .rd-home .rd-tphone.rd-in .rd-tphone__fl { animation: rd-screen-fl .6s ease-out .85s both; }
+@keyframes rd-screen-on { from { filter: brightness(.06); } to { filter: brightness(1); } }
+@keyframes rd-screen-fl { 0% { opacity: 0; } 15% { opacity: .9; } 100% { opacity: 0; } }
+/* idle float, only while the section is on screen */
+html.rd-motion #root .rd-home.rd-talk-on .rd-tphone.rd-in .rd-tphone__in { animation: rd-float 5.5s ease-in-out 1.4s infinite; }
+@keyframes rd-float { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -12px; rotate: -2deg; } }
+html.rd-still #root .rd-home .rd-tphone__in { animation-play-state: paused !important; }
+@media (max-width: 1000px) {
+  #root .rd-home .rd-tphone { position: relative; top: auto; right: auto; display: block; width: 190px; margin: 0 9vw 24px auto; }
+}

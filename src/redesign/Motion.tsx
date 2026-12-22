@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { PHONE } from "../phone";
 
 /**
  * Homepage motion. Everything plays once as it scrolls into view ([data-rd] → .rd-in).
@@ -11,6 +12,9 @@ export function Motion() {
     const page = document.querySelector<HTMLElement>(".rd-home");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (!page || reduce.matches || typeof IntersectionObserver === "undefined") return;
+    // phones get the light version: content is simply there (no reveals, loops or scroll-linked motion),
+    // because those cost a lot of processing on a phone. A few one-time touches live in mobile.css.
+    if (PHONE) { html.classList.add("rd-lite"); return () => html.classList.remove("rd-lite"); }
     html.classList.add("rd-motion");
 
     const arrive = new IntersectionObserver((entries) => entries.forEach((e) => {

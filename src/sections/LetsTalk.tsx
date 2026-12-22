@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { ph } from "../phone";
 import { CONTACT } from "../content";
 import { Link } from "../router";
 import { Rise } from "../redesign/Rise";
@@ -33,7 +34,7 @@ export function LetsTalk() {
 
   return (
     <section id="lets-talk" className="rd-talk" aria-labelledby="contact-title">
-      <img ref={phone} className="rd-phone" src={`${R}/matte-handset-m.webp`} alt="" aria-hidden="true" />
+      <img ref={phone} className="rd-phone" loading="lazy" src={ph(`${R}/matte-handset-m.webp`)} alt="" aria-hidden="true" />
       <div className="rd-wrap">
         <div className="rd-lockup" data-rd>
           <p className="rd-paren">( say hi )</p>
@@ -61,8 +62,8 @@ export function LetsTalk() {
       <div className="rd-signoff">
         <div className="rd-wrap rd-corner"><span>© {new Date().getFullYear()}</span><Link to="/#top">[ back to top ↑ ]</Link><button type="button" className="rd-pause" aria-pressed={still} onClick={() => setStill((v) => !v)}>[ {still ? "play motion" : "pause motion"} ]</button></div>
         <div className="rd-wm" data-rd="wm" role="img" aria-label="bethany finesse.">
-          <img className="rd-wm__b" src={`${R}/sign-bethany-v9.webp`} alt="" />
-          <img className="rd-wm__f" src={`${R}/sign-finesse-v9.webp`} alt="" />
+          <img className="rd-wm__b" loading="lazy" src={ph(`${R}/sign-bethany-v9.webp`)} alt="" />
+          <img className="rd-wm__f" loading="lazy" src={ph(`${R}/sign-finesse-v9.webp`)} alt="" />
         </div>
       </div>
     </section>

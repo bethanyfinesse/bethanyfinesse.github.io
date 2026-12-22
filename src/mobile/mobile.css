@@ -9,7 +9,7 @@
   .m-tabs {
     position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 60;
     display: flex; gap: 4px; height: 62px; padding: 6px; border-radius: 20px;
-    background: rgba(58, 14, 36, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    background: #3a0e24; /* solid: a blur behind a pinned bar is redrawn on every scroll frame */
     box-shadow: 0 10px 30px rgba(30, 4, 16, .35);
   }
   .m-tabs a {
@@ -28,7 +28,12 @@
 
   /* ── speed: no blended film layers (costly to draw on phones); the grain stays, baked into the background ── */
   #root .rd-home > main::before, #root .rd-home > main::after { display: none; }
-  #root .rd-home { background: url(/images/redesign/grain-strong.png) 0 0 / 200px, url(/images/redesign/grain-soft.png) 0 0 / 300px, var(--wine); background-blend-mode: soft-light, multiply, normal; }
+  #root .rd-home { background: url(/m/images/redesign/grain-strong.webp) 0 0 / 100px, url(/m/images/redesign/grain-soft.webp) 0 0 / 300px, var(--wine); background-blend-mode: soft-light, multiply, normal; }
+  #root .rd-home .rd-sky { background-size: 700px auto; }
+  /* case studies: the velvet backdrop at phone size (the 3200px copy is for big screens) */
+  .page::before { background-image: url("/images/velvet-1600.webp") !important; }
+  /* no motion to pause on phones */
+  #root .rd-home .rd-corner .rd-pause { display: none !important; }
   /* the ink texture stays on the headings, brackets and big words; small text is drawn plain (far fewer filters) */
   #root .rd-home :is(.rd-body, .rd-links > *, .rd-alt a, .an-bio, .an-links a, .an-header button, .rd-send__t, .rd-pos, .rd-meta,
     .rd-num, .rd-cap, .rd-mono, .rd-corner, .rd-kick, .an-kick2, .an-gallery span, .rd-link, .an-current small, .an-next button, .an-next span) { filter: none !important; }
@@ -37,7 +42,7 @@
   #root .rd-home .landing--cover { min-height: 0 !important; padding-bottom: 64px !important; }
   #root .rd-home .rd-grid { row-gap: 56px !important; }
   #root .rd-home .rd-wid { padding-top: 72px !important; }
-  #root .rd-home .rd-talk { padding-top: 150px !important; }
+  #root .rd-home .rd-talk { padding-top: 120px !important; }
 
   #root .rd-home .an-about { overflow-anchor: none; }  /* switching chapters never makes the page jump */
   /* ── about: chapters spread across the sheet, every control is a real tap target, swipe to turn the page ── */
@@ -65,6 +70,14 @@
   }
   #root .rd-home .rd-ba button[aria-pressed="true"] { background: #fff; color: #7a2f52; }
 
+  /* ── light motion on phones: one-time, short, and only on things the phone can move cheaply ── */
+  html.rd-lite #root .rd-home .cover__first { animation: rd-cover-in .8s cubic-bezier(.2, .75, .25, 1) .1s both; }
+  html.rd-lite #root .rd-home .cover__last { animation: rd-cover-in .8s cubic-bezier(.2, .75, .25, 1) .22s both; }
+  html.rd-lite #root .rd-home :is(.cover__lead, .cover__sig) { animation: rd-fade .6s ease .5s both; }
+  html.rd-lite #root .rd-home :is(.an-object, .an-copy) { animation: rd-fade .25s ease both; }
+  #root .rd-home :is(.rd-links > a, .rd-alt a, .rd-send, .an-next button, .an-header button, .rd-ba button, .rd-proj):active { transform: scale(.97); transition: transform .1s; }
+  .m-tabs a:active { transform: scale(.96); }
+
   /* ── case studies: same layouts, bigger things to tap ── */
   #root .page main :is(.doable-back, .am-back, a.link[href="/#work"]:first-child) { display: inline-flex; align-items: center; min-height: 44px; }
   #root .page main :is(.doable-inner, .bridge-story, .am-actions, .am-section) > a:is([href="/#work"], [href^="/work/"]),
@@ -85,4 +98,18 @@
   #root .doable-case .doable-tour-inline .doable-decision-screen { width: calc(50% - 5px) !important; flex: none; transform: none !important; }
   #root .doable-case .doable-tour-inline .doable-decision-screens.is-single .doable-decision-screen { width: 62% !important; }
   #root .doable-case .doable-tour-inline .doable-decision-screen img { border-radius: 12px !important; }
+}
+@media (max-width: 700px) {
+  /* AiMEND: text is fully there as you scroll (no half-faded words waiting to "arrive") */
+  #root .am-case .am-motion-ready:not(.am-arrived), #root .am-case .am-motion-ready:not(.am-arrived) .am-word,
+  #root .am-case .am-impact-number.am-motion-ready:not(.am-arrived) strong { opacity: 1; transform: none; }
+  #root .am-case :is(.am-label, .am-lede, .am-guided-step, .am-section h3, .am-section p, .am-trio-side, .am-trio-center figcaption) { animation: none; }
+}
+@media (max-width: 700px) {
+  /* readable minimum on a phone: labels, color names and hex codes are at least 12px */
+  #root .page main :is(.doable-board-label, .doable-color-name, .doable-color-hex, .doable-color-action,
+    .bridge-board-tag, .bridge-type-card small,
+    .am-trio-side figcaption, .am-trio-center figcaption, .am-guided-step .am-label, .am-case button code) { font-size: 12px !important; }
+  /* the tiny "Before / After" tags on the laptop screen: the switch under it says it, bigger */
+  #root .rd-home .rd-scr__tag { display: none; }
 }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { ph, PHONE } from "../phone";
 import { Rise } from "../redesign/Rise";
 import { Link } from "../router";
 import "../redesign/cards.css";
@@ -13,7 +14,7 @@ export function WhatIDo() {
   // once the laptop arrives, the slider sweeps across by itself so people see they can drag it
   useEffect(() => {
     const el = lap.current;
-    if (!el || typeof IntersectionObserver === "undefined" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!el || PHONE || typeof IntersectionObserver === "undefined" || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let raf = 0;
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
@@ -53,10 +54,10 @@ export function WhatIDo() {
         </article>
         <figure className="rd-card rd-card--lap">
           <div className="rd-lap rd-dev" ref={lap} data-rd="lift">
-            <img src={`${R}/silver-service-laptop.webp`} alt="" draggable={false} />
+            <img src={ph(`${R}/silver-service-laptop.webp`)} alt="" draggable={false} />
             <div className="rd-scr" style={{ "--pos": `${pos}%` } as CSSProperties}>
-              <img className="rd-scr__shot" src={`${R}/portfolio-old.webp`} alt="My old portfolio homepage" draggable={false} />
-              <img className="rd-scr__shot rd-scr__shot--new" src={`${R}/portfolio-new.webp`} alt="My redesigned portfolio homepage" draggable={false} />
+              <img className="rd-scr__shot" src={ph(`${R}/portfolio-old.webp`)} alt="My old portfolio homepage" draggable={false} />
+              <img className="rd-scr__shot rd-scr__shot--new" src={ph(`${R}/portfolio-new.webp`)} alt="My redesigned portfolio homepage" draggable={false} />
               <span className="rd-scr__line" aria-hidden="true" />
               <span className="rd-scr__knob" aria-hidden="true">↔︎</span>
               <input className="rd-scr__range" type="range" min="0" max="100" value={pos} onChange={(e) => { touched.current = true; setPos(Number(e.currentTarget.value)); }}
@@ -75,8 +76,8 @@ export function WhatIDo() {
 
       <div className="rd-crow rd-crow--two">
         <div className="rd-card rd-card--phones"><div className="rd-phones rd-dev" data-rd="fan">
-          <figure><figcaption className="rd-cap">( doable )</figcaption><img src={`${R}/silver-doable-garden.webp`} alt="Doable community garden screen" draggable={false} /></figure>
-          <figure><figcaption className="rd-cap">( bridgemind )</figcaption><img src={`${R}/silver-bridgemind-matches.webp`} alt="BridgeMind counselor matches screen" draggable={false} /></figure>
+          <figure><figcaption className="rd-cap">( doable )</figcaption><img src={ph(`${R}/silver-doable-garden.webp`)} alt="Doable community garden screen" draggable={false} /></figure>
+          <figure><figcaption className="rd-cap">( bridgemind )</figcaption><img src={ph(`${R}/silver-bridgemind-matches.webp`)} alt="BridgeMind counselor matches screen" draggable={false} /></figure>
         </div></div>
         <article className="rd-svc" id="service-two" data-rd="up">
           <div className="rd-entry"><h3 className="rd-sub">anything you can <b>picture.</b></h3><p className="rd-pos">( 02 )</p></div>

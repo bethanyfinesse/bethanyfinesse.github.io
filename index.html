@@ -16,8 +16,16 @@
     <meta property="og:image" content="https://bethanyfinesse.github.io/images/og.png" />
     <meta property="og:url" content="https://bethanyfinesse.github.io/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preload" href="/images/velvet-3200.webp" as="image" media="(min-width: 1100px)" />
-    <link rel="preload" href="/images/velvet-1600.webp" as="image" media="(max-width: 1099px)" />
+    <script>
+      // start the cover images right away on the homepage (phones get the phone-sized copies)
+      if (location.pathname === "/") {
+        var m = matchMedia("(max-width: 700px)").matches ? "/m" : "";
+        ["bethany", "finesse"].forEach(function (w) {
+          var l = document.createElement("link"); l.rel = "preload"; l.as = "image"; l.setAttribute("fetchpriority", "high");
+          l.href = m + "/images/ink-home/cover-" + w + "-v9.webp"; document.head.appendChild(l);
+        });
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,4 +1,5 @@
 import { WORK, type WorkProject } from "../content";
+import { ph } from "../phone";
 import { Link } from "../router";
 import { Rise } from "../redesign/Rise";
 
@@ -17,14 +18,14 @@ function Tagline({ slug, text }: { slug: string; text: string }) {
 function Art({ slug }: { slug: string }) {
   if (slug === "aimend") return (
     <div className="rd-card rd-card--wlap"><div className="rd-lap rd-lap--work rd-dev" data-rd="lift">
-      <img src={`${R}/silver-service-laptop.webp`} alt="" loading="lazy" />
-      <div className="rd-scr"><img src="/images/projects/aimend-clean-dashboard.webp" alt="AiMEND savings dashboard" loading="lazy" /></div>
+      <img src={ph(`${R}/silver-service-laptop.webp`)} alt="" loading="lazy" />
+      <div className="rd-scr"><img src={ph("/images/projects/aimend-clean-dashboard.webp")} alt="AiMEND savings dashboard" loading="lazy" /></div>
     </div></div>
   );
   const screens = slug === "doable" ? ["discovery", "welcome", "garden"] : ["community", "welcome", "matches"];
   return (
     <div className="rd-card rd-card--trio"><div className="rd-trio rd-dev" data-rd="fan" role="img" aria-label={`${slug === "doable" ? "Doable" : "BridgeMind"} app screens`}>
-      {screens.map((s) => <img key={s} src={`${R}/silver-${slug}-${s}.webp`} alt="" loading="lazy" />)}
+      {screens.map((s) => <img key={s} src={ph(`${R}/silver-${slug}-${s}.webp`)} alt="" loading="lazy" />)}
     </div></div>
   );
 }

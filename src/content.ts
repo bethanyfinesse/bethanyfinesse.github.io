@@ -11,7 +11,7 @@ export const SITE = {
 };
 
 export const CONTACT = {
-  email: "ibethanyfinesse@gmail.com",
+  email: "hellobethanyfinesse@gmail.com",
   linkedin: "https://www.linkedin.com/in/bethanyfinesse",
   instagram: "https://www.instagram.com/bethanyfinesse",
   github: "https://github.com/bethanyfinesse",

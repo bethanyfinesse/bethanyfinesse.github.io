@@ -153,7 +153,7 @@ export function BridgeMindEditorial({ project }: { project: WorkProject }) {
           <div className="bridge-announcement__quote">
             <span className="bridge-editorial__label">FROM LINKEDIN</span>
             <blockquote>“From the start, we reminded each other: we weren’t here to win, we were here to learn and have a good time.”</blockquote>
-            <div className="bridge-announcement__author"><img src="/images/experience-headshot.webp" alt="Bethany Finesse" loading="lazy" width="64" height="64" /><div><strong>Bethany Finesse</strong><span>From my LinkedIn hackathon announcement</span></div></div>
+            <div className="bridge-announcement__author"><img src="/images/headshot-2026.webp" alt="Bethany Finesse" loading="lazy" width="64" height="64" /><div><strong>Bethany Finesse</strong><span>From my LinkedIn hackathon announcement</span></div></div>
             <a href="https://www.linkedin.com/feed/update/urn:li:ugcPost:7395203682658799616/" target="_blank" rel="noopener noreferrer">Read the original post on LinkedIn ↗︎</a>
           </div>
         </aside>
